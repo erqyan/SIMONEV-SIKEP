@@ -55,6 +55,327 @@
             font-family: 'Outfit', sans-serif;
         }
 
+        /* ================= Module Detail Panel (teal-header tables, EDoc, badges) ================= */
+        .module-detail-panel {
+            background: #fff;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .mdp-toolbar {
+            background: linear-gradient(90deg, #0F4C5C 0%, #1B2F4B 100%);
+            color: #fff;
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mdp-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .mdp-section {
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .mdp-section:last-child {
+            border-bottom: none;
+        }
+        .mdp-section-head {
+            background: #F1F4F5;
+            border-bottom: 1px solid #DDE3E6;
+            padding: 0.55rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #1B2F4B;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .md-table-wrap {
+            overflow-x: auto;
+        }
+        .md-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            color: #22333B;
+        }
+        .md-table thead th {
+            background: #F8FAFB;
+            color: #334155;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 0.6rem 0.85rem;
+            border-bottom: 2px solid #1B2F4B;
+            text-align: left;
+            font-size: 0.72rem;
+        }
+        .md-table tbody td {
+            padding: 0.65rem 0.85rem;
+            border-bottom: 1px solid #E5E7EB;
+            vertical-align: middle;
+        }
+        .md-table tbody tr:nth-child(even) {
+            background: #FAFBFC;
+        }
+        .md-table tbody tr:hover {
+            background: #F1F4F5;
+        }
+        .badge-mdp {
+            display: inline-block;
+            padding: 0.18rem 0.55rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .badge-mdp.done {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+        .badge-mdp.pending {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+        .badge-mdp.failed {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+        .mdp-edoc {
+            background: #fff;
+        }
+        .mdp-edoc-head {
+            padding: 0.55rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #1B2F4B;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-top: 1px solid #E5E7EB;
+            background: #F1F4F5;
+        }
+        .mdp-edoc-body {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: #6B7A85;
+            font-size: 0.85rem;
+        }
+
+        /* EDoc photo tiles (Foto Profil / Formal / Korpri / Akta) */
+        .mdp-edoc-group {
+            background: #fff;
+            border-top: 1px solid #E5E7EB;
+        }
+        .mdp-edoc-group-head {
+            padding: 0.55rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #1B2F4B;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #F1F4F5;
+            border-bottom: 1px solid #DDE3E6;
+        }
+        .mdp-edoc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            padding: 1rem;
+        }
+        .mdp-photo-tile {
+            cursor: pointer;
+            text-align: center;
+        }
+        .mpt-media {
+            height: 120px;
+            border: 1px solid #D1D5DB;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            overflow: hidden;
+            margin-bottom: 0.45rem;
+            transition: box-shadow .15s;
+        }
+        .mdp-photo-tile:hover .mpt-media {
+            box-shadow: 0 0 0 2px rgba(27,47,75,.35);
+        }
+        .mpt-yellow { background: #FFF7DB; color: #8a6d00; }
+        .mpt-blue   { background: #E8F1F8; color: #1B2F4B; }
+        .mpt-plain  { background: #F8FAFB; color: #9AA5AD; font-size: 0.8rem; }
+        .mpt-plain .bi { font-size: 1.6rem; color: #B91C1C; }
+        .mpt-label {
+            font-size: 0.72rem;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        /* Action modal (LOG / Lihat / Ubah / Hapus / EDoc viewer) */
+        .aksi-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,35,52,.55);
+            z-index: 2050;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity .18s;
+        }
+        .aksi-overlay.open { opacity: 1; }
+        .aksi-panel {
+            background: #fff;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 720px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 18px 50px rgba(0,0,0,.25);
+            transform: translateY(8px);
+            transition: transform .18s;
+        }
+        .aksi-overlay.open .aksi-panel { transform: translateY(0); }
+        .aksi-panel-head {
+            background: linear-gradient(90deg, #0F4C5C 0%, #1B2F4B 100%);
+            color: #fff;
+            padding: 0.7rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .aksi-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            opacity: .85;
+        }
+        .aksi-close:hover { opacity: 1; }
+        .aksi-panel-body {
+            padding: 1rem;
+            overflow: auto;
+            flex: 1;
+        }
+        .aksi-panel-foot {
+            padding: 0.7rem 1rem;
+            border-top: 1px solid #E5E7EB;
+            background: #F8FAFB;
+            text-align: right;
+        }
+        .aksi-view-body {
+            font-size: 0.9rem;
+            color: #22333B;
+        }
+        .aksi-view-body p { margin-bottom: 0.75rem; }
+        .btn-hapus-red {
+            background: #B91C1C;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-hapus-red:hover { background: #991B1B; }
+        .edoc-viewer {
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F8FAFB;
+            border: 1px dashed #D1D5DB;
+            border-radius: 6px;
+        }
+        .ev-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6B7A85;
+        }
+        .ev-placeholder .bi { font-size: 2.5rem; color: #B91C1C; }
+
+        .edoc-viewer-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6B7A85;
+            padding: 2rem;
+            text-align: center;
+        }
+        .edoc-viewer-placeholder .bi { font-size: 2.5rem; color: #B91C1C; }
+        .edoc-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .mdp-masa-kerja {
+            background: #fff;
+        }
+        .mdp-masa-kerja-head {
+            padding: 0.55rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #1B2F4B;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-top: 1px solid #E5E7EB;
+            background: #F1F4F5;
+        }
+        .mdp-masa-kerja-body {
+            padding: 0.75rem 1rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .mjk-stat {
+            background: #F8FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            padding: 0.7rem 0.9rem;
+        }
+        .mjk-stat .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #6B7A85;
+            margin-bottom: 0.3rem;
+        }
+        .mjk-stat .value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1B2F4B;
+        }
+
         /* ================= Top Navbar (Teal) ================= */
         .top-navbar {
             background: var(--ma-teal);
@@ -316,6 +637,33 @@
         .submenu-collapse { display: none; }
         .submenu-collapse.show { display: block; }
         .sidebar-submenu-toggle .sidebar-chev { color: #94A3B8; font-size: 0.85rem; }
+        .sidebar-submenu-toggle .sidebar-chev { margin-left: auto; }
+        .menu-header {
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            font-weight: 700;
+            color: #7C8B94;
+            padding: 0.9rem 1.4rem 0.4rem;
+        }
+        .sidebar-sub {
+            padding: 0.5rem 1.4rem 0.5rem 3.4rem;
+            font-size: 0.8rem;
+            gap: 9px;
+        }
+        .sidebar-sub .sidebar-sub-dot {
+            color: #94A3B8;
+            width: 20px;
+            text-align: center;
+            font-size: 0.7rem;
+        }
+        .sidebar-sub i:not(.sidebar-sub-dot):not(.sidebar-chev) {
+            font-size: 0.95rem;
+        }
+        .sidebar-sub.active {
+            background: linear-gradient(90deg, rgba(27,47,75,.30) 0%, rgba(27,47,75,.04) 100%);
+            border-left-color: var(--ma-gold);
+        }
 
         /* ================= Main Content ================= */
         #content-wrapper {
@@ -1598,6 +1946,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
 
         .crumb-gold .cg-text .bi {
@@ -1829,8 +2178,86 @@
         .biodata-table tr.bd-section td { background: #F8FAFB; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; color: #111827; }
         .biodata-table a.bd-link { color: var(--ma-teal); text-decoration: none; }
         .biodata-table a.bd-link:hover { text-decoration: underline; }
+
+        /* Editable Biodata detail */
+        .biodata-detail-edit { position: relative; }
+        .bde-topbar {
+            background: linear-gradient(135deg, #1B2F4B 0%, #2C5282 100%);
+            color: #FFFFFF;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid var(--ma-border);
+            border-bottom: 3px solid var(--ma-gold);
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+        .bde-topbar .bde-title { font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .bde-topbar .bde-title .bde-sub { font-size: 0.74rem; font-weight: 400; color: #C7D2DB; margin-left: 4px; }
+        .biodata-table .bd-input {
+            width: 100%;
+            border: 1px solid var(--ma-border);
+            border-radius: 4px;
+            background: #FFFFFF;
+            color: var(--ma-text-dark);
+            font-size: 0.85rem;
+            padding: 0.45rem 0.6rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .biodata-table .bd-input:focus {
+            border-color: var(--ma-gold);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+        }
+        .biodata-table .bd-input::placeholder { color: #9AA5AB; font-style: italic; font-size: 0.8rem; }
+        .biodata-table .bd-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7A85' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 24px;
+            cursor: pointer;
+        }
+        .biodata-table .bd-textarea {
+            resize: vertical;
+            min-height: 48px;
+        }
+        .bd-split-inputs { display: flex; align-items: center; gap: 6px; }
+        .bd-split-inputs .bd-split-input { width: 50%; }
+        .bd-split-inputs .bd-split-sep { color: var(--ma-text-muted); font-weight: 600; }
+        .biodata-table .bd-date-input {
+            min-height: 38px;
+        }
+        .bd-split-preview {
+            font-size: 0.75rem;
+            color: var(--ma-text-muted);
+            margin-top: 6px;
+            font-style: italic;
+            background: #F8FAFB;
+            border: 1px dashed var(--ma-border);
+            border-radius: 4px;
+            padding: 0.35rem 0.6rem;
+        }
         .biodata-table .not-set { color: #DC2626; font-style: italic; font-size: 0.82rem; }
         .mini-toolbar .mt-btn.active-perbarui { background: #FFFFFF; border-color: var(--ma-teal); color: var(--ma-teal); font-weight: 600; }
+
+        /* ================= Detail view label row + form validation (ref 33-37) ================= */
+        .md-table .md-view-label {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-size: 0.76rem;
+            width: 160px;
+            background: #F8FAFB;
+        }
+        .md-table tr td.md-view-label + td { background: #FFFFFF; }
+        .af-field.invalid-field label { color: #DC2626; }
+        .af-field.invalid-field input,
+        .af-field.invalid-field select { border-color: #DC2626 !important; box-shadow: 0 0 0 2px rgba(220,38,38,.12); }
 
         /* ================= Daftar Alamat (ref 4) ================= */
         .daftar-panel { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; overflow: hidden; margin-bottom: 1.25rem; }
@@ -1846,6 +2273,10 @@
         .daftar-table-wrap { overflow-x: auto; }
         .daftar-table { width: 100%; border-collapse: collapse; min-width: 820px; }
         .daftar-table thead th { background: #1B2F4B; color: #FFFFFF; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; padding: 0.65rem 0.85rem; text-align: left; white-space: nowrap; }
+        /* 176.png Detail Alamat: label column right-aligned bold, value offset */
+        .daftar-table tbody tr:first-child td:first-child { padding-top: 0.75rem; }
+        .daftar-table tbody td:first-child strong { text-align: right; margin-right: 1.2rem; float: right; }
+        .daftar-table tbody tr.da-row-gray td { background: #E9E9E9; }
         .daftar-table tbody td { padding: 0.65rem 0.85rem; border-bottom: 1px solid #E5E7EB; font-size: 0.82rem; color: #111827; vertical-align: middle; }
         .daftar-table tbody tr:hover td { background: #F8FAFB; }
         .daftar-table .aksi i { color: #D97706; font-size: 0.95rem; margin-right: 10px; cursor: pointer; }
@@ -2005,10 +2436,81 @@
             <span>Profil Pegawai</span>
         </a>
 
-        <a href="{{ route('pegawai.index') }}" class="sidebar-link {{ request()->routeIs('pegawai.*') ? 'active' : '' }}">
-            <i class="bi bi-people-fill"></i>
-            <span>Administrasi Pegawai</span>
-            <i class="bi bi-chevron-right sidebar-chev"></i>
+        <div class="menu-header">Menu Administrator</div>
+
+        <!-- Administrasi Pegawai (expands when on any pegawai route) -->
+        <div class="sidebar-group" data-group="pegawai">
+            <a href="{{ route('pegawai.index') }}" class="sidebar-link sidebar-submenu-toggle {{ request()->routeIs('pegawai.*') ? 'active' : '' }}" data-target="sub-pegawai-admin" aria-expanded="{{ request()->routeIs('pegawai.*') ? 'true' : 'false' }}">
+                <i class="bi bi-people-fill"></i>
+                <span>Administrasi Pegawai</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-pegawai-admin" class="submenu-collapse {{ request()->routeIs('pegawai.*') ? 'show' : '' }}">
+                <a href="{{ route('pegawai.index') }}?cari=1" class="sidebar-link sidebar-sub {{ request()->routeIs('pegawai.index') && request()->query('cari') ? 'active' : '' }}">
+                    <i class="bi bi-search"></i>
+                    <span>Cari Pegawai</span>
+                </a>
+                <a href="{{ route('pegawai.index') }}?daftar=1" class="sidebar-link sidebar-sub {{ request()->routeIs('pegawai.index') && request()->query('daftar') ? 'active' : '' }}">
+                    <i class="bi bi-people"></i>
+                    <span>Daftar Hakim/Pegawai</span>
+                </a>
+                <a href="#" class="sidebar-link sidebar-sub sidebar-submenu-toggle" data-target="sub-pegawai-perbaikan" aria-expanded="false">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>Perbaikan</span>
+                    <i class="bi bi-chevron-right sidebar-chev"></i>
+                </a>
+                <div id="sub-pegawai-perbaikan" class="submenu-collapse">
+                    <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Perbaikan Data</span></a>
+                    <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Perbaikan NIP</span></a>
+                </div>
+                <a href="#" class="sidebar-link sidebar-sub sidebar-submenu-toggle" data-target="sub-pegawai-laporan" aria-expanded="false">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                    <span>Laporan</span>
+                    <i class="bi bi-chevron-right sidebar-chev"></i>
+                </a>
+                <div id="sub-pegawai-laporan" class="submenu-collapse">
+                    <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Laporan Rekap</span></a>
+                    <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Laporan Mutasi</span></a>
+                </div>
+                <a href="#" class="sidebar-link sidebar-sub sidebar-submenu-toggle" data-target="sub-pegawai-monitoring" aria-expanded="false">
+                    <i class="bi bi-monitor"></i>
+                    <span>Monitoring Kepeg</span>
+                    <i class="bi bi-chevron-right sidebar-chev"></i>
+                </a>
+                <div id="sub-pegawai-monitoring" class="submenu-collapse">
+                    <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Monitoring Data</span></a>
+                </div>
+                <a href="#" class="sidebar-link sidebar-sub sidebar-submenu-toggle" data-target="sub-pegawai-administrasi" aria-expanded="false">
+                    <i class="bi bi-card-checklist"></i>
+                    <span>Administrasi</span>
+                    <i class="bi bi-chevron-right sidebar-chev"></i>
+                </a>
+                <div id="sub-pegawai-administrasi" class="submenu-collapse">
+                    <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Administrasi Kepegawaian</span></a>
+                </div>
+                <a href="{{ route('monitoring.index') }}" class="sidebar-link sidebar-sub sidebar-submenu-toggle {{ request()->routeIs('monitoring.*') ? 'active' : '' }}" data-target="sub-pegawai-presensi" aria-expanded="{{ request()->routeIs('monitoring.*') ? 'true' : 'false' }}">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>Presensi</span>
+                    <i class="bi bi-chevron-right sidebar-chev"></i>
+                </a>
+                <div id="sub-pegawai-presensi" class="submenu-collapse {{ request()->routeIs('monitoring.*') ? 'show' : '' }}">
+                    <a href="{{ route('monitoring.index') }}" class="sidebar-link sidebar-sub {{ request()->routeIs('monitoring.index') ? 'active' : '' }}"><i class="bi bi-list-ul"></i><span>Daftar Presensi</span></a>
+                    <a href="#" class="sidebar-link sidebar-sub"><i class="bi bi-list-ul"></i><span>Rekap Presensi</span></a>
+                </div>
+            </div>
+        </div>
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-buildings-fill"></i>
+            <span>Laporan Satuan Kerja</span>
+        </a>
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-file-earmark-text"></i>
+            <span>Laporan Pribadi</span>
+        </a>
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-collection"></i>
+            <span>Pendataan Tenaga Non AS</span>
         </a>
     </div>
 
@@ -2078,6 +2580,19 @@
             sidebar.classList.toggle('active');
         });
     }
+
+    // Sidebar submenu toggles (Administrasi Pegawai > Perbaikan/Laporan/Presensi ...)
+    document.querySelectorAll('.sidebar-submenu-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function (e) {
+            var targetId = toggle.getAttribute('data-target');
+            var target = targetId ? document.getElementById(targetId) : null;
+            if (!target) return;
+            e.preventDefault();
+            var expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            target.classList.toggle('show', !expanded);
+        });
+    });
 </script>
 @stack('scripts')
 </body>
