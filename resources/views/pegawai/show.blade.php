@@ -52,39 +52,39 @@
     <div class="section-module" id="module-data-pokok">
         <h2>Data Pokok</h2>
         <div class="module-grid">
-            <a class="module-item" href="#tab-biodata" data-toggle="tab">
+            <a class="module-item" href="#tab-biodata" onclick="event.preventDefault(); openModuleView('#tab-biodata'); history.pushState(null, '', '#tab-biodata');">
                 <div class="mi-icon"><i class="bi bi-file-earmark-person"></i><span class="mi-badge">2</span></div>
                 <div class="mi-label">Biodata</div>
             </a>
-            <a class="module-item" href="#tab-alamat">
+            <a class="module-item" href="#tab-alamat" onclick="event.preventDefault(); openModuleView('#tab-alamat'); history.pushState(null, '', '#tab-alamat');">
                 <div class="mi-icon"><i class="bi bi-house-heart"></i></div>
                 <div class="mi-label">Alamat</div>
             </a>
-            <a class="module-item" href="#tab-kartu">
+            <a class="module-item" href="#tab-kartu" onclick="event.preventDefault(); openModuleView('#tab-kartu'); history.pushState(null, '', '#tab-kartu');">
                 <div class="mi-icon"><i class="bi bi-clipboard2-pulse"></i></div>
                 <div class="mi-label">Kartu</div>
             </a>
-            <a class="module-item" href="#tab-pasangan">
+            <a class="module-item" href="#tab-pasangan" onclick="event.preventDefault(); openModuleView('#tab-pasangan'); history.pushState(null, '', '#tab-pasangan');">
                 <div class="mi-icon"><i class="bi bi-people-fill"></i></div>
                 <div class="mi-label">Pasangan</div>
             </a>
-            <a class="module-item" href="#tab-anak">
+            <a class="module-item" href="#tab-anak" onclick="event.preventDefault(); openModuleView('#tab-anak'); history.pushState(null, '', '#tab-anak');">
                 <div class="mi-icon"><i class="bi bi-people"></i></div>
                 <div class="mi-label">Anak</div>
             </a>
-            <a class="module-item" href="#tab-orangtua">
+            <a class="module-item" href="#tab-orangtua" onclick="event.preventDefault(); openModuleView('#tab-orangtua'); history.pushState(null, '', '#tab-orangtua');">
                 <div class="mi-icon"><i class="bi bi-person-lines-fill"></i></div>
                 <div class="mi-label">Orang Tua</div>
             </a>
-            <a class="module-item" href="#tab-saudara">
+            <a class="module-item" href="#tab-saudara" onclick="event.preventDefault(); openModuleView('#tab-saudara'); history.pushState(null, '', '#tab-saudara');">
                 <div class="mi-icon"><i class="bi bi-diagram-3-fill"></i></div>
                 <div class="mi-label">Saudara</div>
             </a>
-            <a class="module-item" href="#tab-perubahan-nip">
+            <a class="module-item" href="#tab-perubahan-nip" onclick="event.preventDefault(); openModuleView('#tab-perubahan-nip'); history.pushState(null, '', '#tab-perubahan-nip');">
                 <div class="mi-icon"><i class="bi bi-credit-card-2-front"></i></div>
                 <div class="mi-label">Perubahan NIP</div>
             </a>
-            <a class="module-item" href="#tab-perubahan-nama">
+            <a class="module-item" href="#tab-perubahan-nama" onclick="event.preventDefault(); openModuleView('#tab-perubahan-nama'); history.pushState(null, '', '#tab-perubahan-nama');">
                 <div class="mi-icon"><i class="bi bi-person-badge"></i></div>
                 <div class="mi-label">Perubahan Nama</div>
             </a>
@@ -95,35 +95,35 @@
     <div class="section-module" id="module-riwayat">
         <h2>Riwayat Pekerjaan</h2>
         <div class="module-grid">
-            <a class="module-item" href="#tab-cpns">
+            <a class="module-item" href="#tab-cpns" onclick="event.preventDefault(); openModuleView('#tab-cpns'); history.pushState(null, '', '#tab-cpns');">
                 <div class="mi-icon"><i class="bi bi-person-vcard"></i></div>
                 <div class="mi-label">CPNS</div>
             </a>
-            <a class="module-item" href="#tab-pns">
+            <a class="module-item" href="#tab-pns" onclick="event.preventDefault(); openModuleView('#tab-pns'); history.pushState(null, '', '#tab-pns');">
                 <div class="mi-icon"><i class="bi bi-person-check"></i></div>
                 <div class="mi-label">PNS</div>
             </a>
-            <a class="module-item" href="#tab-pangkat">
+            <a class="module-item" href="#tab-pangkat" onclick="event.preventDefault(); openModuleView('#tab-pangkat'); history.pushState(null, '', '#tab-pangkat');">
                 <div class="mi-icon"><i class="bi bi-person-bounding-box"></i></div>
                 <div class="mi-label">Pangkat</div>
             </a>
-            <a class="module-item" href="#tab-jabatan">
+            <a class="module-item" href="#tab-jabatan" onclick="event.preventDefault(); openModuleView('#tab-jabatan'); history.pushState(null, '', '#tab-jabatan');">
                 <div class="mi-icon"><i class="bi bi-person-lines-fill" style="position:relative;"><span class="mi-badge" style="position:absolute;top:-8px;left:100%;margin-left:-4px;">2</span></i></div>
                 <div class="mi-label">Jabatan</div>
             </a>
-            <a class="module-item" href="#tab-pmk">
+            <a class="module-item" href="#tab-pmk" onclick="event.preventDefault(); openModuleView('#tab-pmk'); history.pushState(null, '', '#tab-pmk');">
                 <div class="mi-icon"><i class="bi bi-calendar-month-fill"></i></div>
                 <div class="mi-label">PMK</div>
             </a>
-            <a class="module-item" href="#tab-kgb">
+            <a class="module-item" href="#tab-kgb" onclick="event.preventDefault(); openModuleView('#tab-kgb'); history.pushState(null, '', '#tab-kgb');">
                 <div class="mi-icon"><i class="bi bi-cash-stack" style="color:#0EA5E9;"></i></div>
                 <div class="mi-label">KGB</div>
             </a>
-            <a class="module-item" href="#tab-ppn">
+            <a class="module-item" href="#tab-ppn" onclick="event.preventDefault(); openModuleView('#tab-ppn'); history.pushState(null, '', '#tab-ppn');">
                 <div class="mi-icon"><i class="bi bi-clipboard2-check"></i></div>
                 <div class="mi-label">Persetujuan Menjadi Tenaga Teknis</div>
             </a>
-            <a class="module-item" href="#tab-pensiun">
+            <a class="module-item" href="#tab-pensiun" onclick="event.preventDefault(); openModuleView('#tab-pensiun'); history.pushState(null, '', '#tab-pensiun');">
                 <div class="mi-icon"><i class="bi bi-person-walking"></i></div>
                 <div class="mi-label">Pensiun/Berhenti</div>
             </a>
@@ -133,7 +133,7 @@
     <div class="section-module" id="module-pengembangan">
         <h2>Pengembangan Kompetensi</h2>
         <div class="module-grid">
-            <a class="module-item" href="#tab-riwayat-pengembangan">
+            <a class="module-item" href="#tab-riwayat-pengembangan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-pengembangan'); history.pushState(null, '', '#tab-riwayat-pengembangan');">
                 <div class="mi-icon"><i class="bi bi-graph-up-arrow"></i></div>
                 <div class="mi-label">Pengembangan Kompetensi</div>
             </a>
@@ -4389,12 +4389,15 @@ document.querySelectorAll('.module-item').forEach(function(item){
         if(panel){
             e.preventDefault();
             openModuleView(target);
+            // Update hash without scroll
+            history.pushState(null, '', target);
         }
     });
 });
 
 // Deep-link support: open sub-view from URL hash (e.g. /dashboard#tab-biodata)
-(function(){
+// Also handles hashchange for back/forward navigation
+function handleHash(){
     var hash = window.location.hash;
     if(hash){
         var panel = document.querySelector(hash);
@@ -4403,7 +4406,11 @@ document.querySelectorAll('.module-item').forEach(function(item){
             openModuleView(hash);
         }
     }
-})();
+}
+// Initial load
+handleHash();
+// Listen for hash changes (back/forward, direct links)
+window.addEventListener('hashchange', handleHash);
 
 function simpanUmum(btn, collapseId){
     var form = btn.closest('.form-card');
