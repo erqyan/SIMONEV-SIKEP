@@ -2265,11 +2265,12 @@
         .daftar-head .dh-left { font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; }
         .daftar-head .dh-right { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; }
         .daftar-note { position: relative; padding: 0.7rem 1rem; border-bottom: 1px solid #E5E7EB; text-align: center; font-size: 0.82rem; color: #111827; background: #FFFFFF; min-height: 44px; display: flex; align-items: center; justify-content: center; }
-        .daftar-note .dn-actions { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
-        .daftar-btn { width: 32px; height: 32px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; cursor: pointer; }
+        .daftar-note .dn-actions { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; flex-wrap: wrap; }
+        .daftar-btn { min-width: 32px; height: 32px; padding: 0 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 500; cursor: pointer; gap: 4px; white-space: nowrap; }
         .daftar-btn:hover { background: #F3F4F6; }
-        .daftar-btn.primary { background: #D97706; border-color: #D97706; color: #1B2F4B; }
+        .daftar-btn.primary { background: #D97706; border-color: #D97706; color: #FFFFFF; }
         .daftar-btn.primary:hover { background: #B45309; color: #FFFFFF; }
+        .daftar-btn i { font-size: 0.9rem; }
         .daftar-table-wrap { overflow-x: auto; }
         .daftar-table { width: 100%; border-collapse: collapse; min-width: 820px; }
         .daftar-table thead th { background: #1B2F4B; color: #FFFFFF; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; padding: 0.65rem 0.85rem; text-align: left; white-space: nowrap; }
@@ -2311,6 +2312,9 @@
         .file-edoc-box .edoc-empty { position: absolute; left: 10px; bottom: 10px; font-size: 0.8rem; color: #DC2626; font-style: italic; display: flex; align-items: center; gap: 6px; }
         .file-edoc-box .edoc-empty i { color: #6B7280; font-style: normal; font-size: 1rem; }
         .file-edoc-box .edoc-upload { position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; background: #D97706; border: none; border-radius: 3px; color: #1B2F4B; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; }
+        .file-edoc-box .edoc-btn-group { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .file-edoc-box .edoc-btn-group .edoc-upload { position: static; width: auto; height: auto; padding: 6px 12px; background: #D97706; border: none; border-radius: 3px; color: #FFFFFF; font-size: 0.75rem; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+        .file-edoc-box .edoc-btn-group .edoc-upload:hover { background: #B45309; }
         /* ================= Tambah Riwayat NIP (ref 29-31) ================= */
         .af-dategroup { display: flex; align-items: center; background: #EBEEF0; border-radius: 3px; padding: 0 6px 0 10px; min-height: 32px; }
         .af-field .af-dategroup input { border: none; background: transparent; flex: 1; padding: 0.3rem 0; font-size: 0.85rem; }
@@ -2421,11 +2425,6 @@
     </div>
 
     <div class="sidebar-menu">
-        <a href="{{ route('home') }}" class="sidebar-link {{ request()->routeIs('home') ? 'active' : '' }}">
-            <i class="bi bi-house-door-fill"></i>
-            <span>Home</span>
-        </a>
-
         <a href="{{ route('monitoring.index') }}" class="sidebar-link {{ request()->routeIs('monitoring.*') ? 'active' : '' }}">
             <i class="bi bi-clipboard-data-fill"></i>
             <span>Presensi Online</span>
@@ -2511,6 +2510,96 @@
         <a href="#" class="sidebar-link">
             <i class="bi bi-collection"></i>
             <span>Pendataan Tenaga Non AS</span>
+        </a>
+
+        <div class="menu-header">Pengembangan Kompetensi</div>
+        <div class="sidebar-group" data-group="pengembangan">
+            <a href="#" class="sidebar-link sidebar-submenu-toggle" data-target="sub-pengembangan-pendidikan" aria-expanded="false">
+                <i class="bi bi-book-fill"></i>
+                <span>Pendidikan</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-pengembangan-pendidikan" class="submenu-collapse">
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data Pendidikan</span></a>
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Riwayat Pendidikan</span></a>
+            </div>
+            <a href="#" class="sidebar-link sidebar-submenu-toggle" data-target="sub-pengembangan-tugasbelajar" aria-expanded="false">
+                <i class="bi bi-mortarboard-fill"></i>
+                <span>Tugas Belajar</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-pengembangan-tugasbelajar" class="submenu-collapse">
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data Tugas Belajar</span></a>
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>SK Tugas Belajar</span></a>
+            </div>
+            <a href="#" class="sidebar-link sidebar-submenu-toggle" data-target="sub-pengembangan-pelatihan" aria-expanded="false">
+                <i class="bi bi-calendar-event"></i>
+                <span>Pelatihan</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-pengembangan-pelatihan" class="submenu-collapse">
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data Pelatihan</span></a>
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Sertifikat Pelatihan</span></a>
+            </div>
+            <a href="#" class="sidebar-link sidebar-submenu-toggle" data-target="sub-pengembangan-sertifikasi" aria-expanded="false">
+                <i class="bi bi-badge-tm-fill"></i>
+                <span>Sertifikasi</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-pengembangan-sertifikasi" class="submenu-collapse">
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data Sertifikasi</span></a>
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Sertifikat Kompetensi</span></a>
+            </div>
+        </div>
+
+        <div class="menu-header">Penilaian</div>
+        <div class="sidebar-group" data-group="penilaian">
+            <a href="#" class="sidebar-link sidebar-submenu-toggle" data-target="sub-penilaian-skp" aria-expanded="false">
+                <i class="bi bi-bar-chart-line-fill"></i>
+                <span>SKP</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-penilaian-skp" class="submenu-collapse">
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data SKP</span></a>
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Nilai SKP</span></a>
+            </div>
+            <a href="#" class="sidebar-link sidebar-submenu-toggle" data-target="sub-penilaian-penghargaan" aria-expanded="false">
+                <i class="bi bi-trophy-fill"></i>
+                <span>Penghargaan</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-penilaian-penghargaan" class="submenu-collapse">
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data Penghargaan</span></a>
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>SK Penghargaan</span></a>
+            </div>
+        </div>
+
+        <div class="menu-header">Lain-lain</div>
+        <div class="sidebar-group" data-group="lain-lain">
+            <a href="#" class="sidebar-link sidebar-submenu-toggle" data-target="sub-lain-ihkp" aria-expanded="false">
+                <i class="bi bi-shield-exclamation"></i>
+                <span>Ihkp</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-lain-ihkp" class="submenu-collapse">
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data Ihkp</span></a>
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>SK Ihkp</span></a>
+            </div>
+            <a href="#" class="sidebar-link sidebar-submenu-toggle" data-target="sub-lain-cuti" aria-expanded="false">
+                <i class="bi bi-calendar-x-fill"></i>
+                <span>Cuti/Ijin</span>
+                <i class="bi bi-chevron-right sidebar-chev"></i>
+            </a>
+            <div id="sub-lain-cuti" class="submenu-collapse">
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data Cuti</span></a>
+                <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Data Ijin</span></a>
+            </div>
+        </div>
+
+        <div class="menu-header">Dashboard</div>
+        <a href="{{ route('pembaruan.index') }}" class="sidebar-link {{ request()->routeIs('pembaruan.*') ? 'active' : '' }}">
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Riwayat Pembaruan</span>
         </a>
     </div>
 

@@ -11,9 +11,9 @@ use App\Services\AccessControl;
 
 class SimonevWebController extends Controller
 {
-    public function index(): RedirectResponse
+    public function index(): View
     {
-        return redirect()->route('dashboard');
+        return view('auth.login');
     }
 
     public function login(): View

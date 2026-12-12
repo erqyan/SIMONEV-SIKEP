@@ -111,10 +111,6 @@
                 <div class="mi-icon"><i class="bi bi-person-lines-fill" style="position:relative;"><span class="mi-badge" style="position:absolute;top:-8px;left:100%;margin-left:-4px;">2</span></i></div>
                 <div class="mi-label">Jabatan</div>
             </a>
-            <a class="module-item" href="#tab-pmk" onclick="event.preventDefault(); openModuleView('#tab-pmk'); history.pushState(null, '', '#tab-pmk');">
-                <div class="mi-icon"><i class="bi bi-calendar-month-fill"></i></div>
-                <div class="mi-label">PMK</div>
-            </a>
             <a class="module-item" href="#tab-kgb" onclick="event.preventDefault(); openModuleView('#tab-kgb'); history.pushState(null, '', '#tab-kgb');">
                 <div class="mi-icon"><i class="bi bi-cash-stack" style="color:#0EA5E9;"></i></div>
                 <div class="mi-label">KGB</div>
@@ -136,6 +132,52 @@
             <a class="module-item" href="#tab-riwayat-pengembangan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-pengembangan'); history.pushState(null, '', '#tab-riwayat-pengembangan');">
                 <div class="mi-icon"><i class="bi bi-graph-up-arrow"></i></div>
                 <div class="mi-label">Pengembangan Kompetensi</div>
+            </a>
+            <a class="module-item" href="#tab-riwayat-pendidikan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-pendidikan'); history.pushState(null, '', '#tab-riwayat-pendidikan');">
+                <div class="mi-icon"><i class="bi bi-book-fill"></i></div>
+                <div class="mi-label">Pendidikan</div>
+            </a>
+            <a class="module-item" href="#tab-riwayat-tugas-belajar" onclick="event.preventDefault(); openModuleView('#tab-riwayat-tugas-belajar'); history.pushState(null, '', '#tab-riwayat-tugas-belajar');">
+                <div class="mi-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="mi-label">Tugas Belajar</div>
+            </a>
+            <a class="module-item" href="#tab-riwayat-pelatihan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-pelatihan'); history.pushState(null, '', '#tab-riwayat-pelatihan');">
+                <div class="mi-icon"><i class="bi bi-calendar-event"></i></div>
+                <div class="mi-label">Pelatihan</div>
+            </a>
+            <a class="module-item" href="#tab-riwayat-sertifikasi" onclick="event.preventDefault(); openModuleView('#tab-riwayat-sertifikasi'); history.pushState(null, '', '#tab-riwayat-sertifikasi');">
+                <div class="mi-icon"><i class="bi bi-badge-tm-fill"></i></div>
+                <div class="mi-label">Sertifikasi</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Penilaian -->
+    <div class="section-module" id="module-penilaian">
+        <h2>Penilaian</h2>
+        <div class="module-grid">
+            <a class="module-item" href="#tab-riwayat-skp" onclick="event.preventDefault(); openModuleView('#tab-riwayat-skp'); history.pushState(null, '', '#tab-riwayat-skp');">
+                <div class="mi-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
+                <div class="mi-label">SKP</div>
+            </a>
+            <a class="module-item" href="#tab-riwayat-penghargaan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-penghargaan'); history.pushState(null, '', '#tab-riwayat-penghargaan');">
+                <div class="mi-icon"><i class="bi bi-trophy-fill"></i></div>
+                <div class="mi-label">Penghargaan</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Lain-lain -->
+    <div class="section-module" id="module-lain-lain">
+        <h2>Lain-lain</h2>
+        <div class="module-grid">
+            <a class="module-item" href="#tab-ihkp" onclick="event.preventDefault(); openModuleView('#tab-ihkp'); history.pushState(null, '', '#tab-ihkp');">
+                <div class="mi-icon"><i class="bi bi-shield-exclamation"></i></div>
+                <div class="mi-label">Ihkp</div>
+            </a>
+            <a class="module-item" href="#tab-cuti-ijin" onclick="event.preventDefault(); openModuleView('#tab-cuti-ijin'); history.pushState(null, '', '#tab-cuti-ijin');">
+                <div class="mi-icon"><i class="bi bi-calendar-x-fill"></i></div>
+                <div class="mi-label">Cuti/Ijin</div>
             </a>
         </div>
     </div>
@@ -2241,441 +2283,1160 @@
 
     </div>
 
-    <!-- Jabatan -->
+    <!-- Jabatan (rebuilt per screenshots 44-52) -->
     <div id="tab-jabatan" class="module-view d-none">
+        <!-- LIST -->
+        <div id="jabatan-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> RIWAYAT JABATAN</div>
+                <div class="dh-right">SHOWING <strong>1-2</strong> OF <strong>2</strong> ITEM.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan" onclick="showJabatanForm('jabatan')"><i class="bi bi-plus"></i> Jabatan</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan PLH/PLT" onclick="showJabatanForm('plh')"><i class="bi bi-plus"></i> Jabatan PLH/PLT</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan Non MA" onclick="showJabatanForm('nonma')"><i class="bi bi-plus"></i> Jabatan Non MA</button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Jabatan')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th style="width:48px;">NO</th>
+                            <th style="width:160px;">JABATAN</th>
+                            <th>INSTANSI</th>
+                            <th style="width:110px;">TANGGAL</th>
+                            <th style="width:100px;">TMT</th>
+                            <th style="width:100px;">JENIS MUTASI</th>
+                            <th style="width:100px;">STATUS</th>
+                            <th style="width:80px;">AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Kasie Perdataan dan Kepustakaan</td>
+                            <td>Pengadilan Negeri Yogyakarta</td>
+                            <td>02 Mar 2026</td>
+                            <td>03 Apr 2026</td>
+                            <td>Mutasi Jabatan Struktural</td>
+                            <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="showJabatanView(0)"></i><i class="bi bi-pencil" title="Ubah" onclick="showJabatanEdit(0)"></i><i class="bi bi-journal-text" title="Log Perubahan" onclick="aksiLogJabatan(0)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Jabatan', this)"></i></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Penata Layanan Operasional</td>
+                            <td>Pengadilan Negeri Yogyakarta</td>
+                            <td>02 Okt 2023</td>
+                            <td>02 Okt 2023</td>
+                            <td>Kenaikan Pangkat</td>
+                            <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="showJabatanView(1)"></i><i class="bi bi-pencil" title="Ubah" onclick="showJabatanEdit(1)"></i><i class="bi bi-journal-text" title="Log Perubahan" onclick="aksiLogJabatan(1)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Jabatan', this)"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="daftar-empty"></div>
+        </div>
+        </div><!-- /#jabatan-list -->
 
+        <!-- VIEW -->
         <div id="jabatan-view" class="d-none">
             <div class="mini-toolbar mb-3">
-                <button class="mt-btn" onclick="aksiLog('Detail Jabatan')"><i class="bi bi-journal-text"></i> Log</button>
-                <button class="mt-btn" onclick="aksiLihat('Detail Jabatan', 0)"><i class="bi bi-eye"></i> Lihat</button>
-                <button class="mt-btn" onclick="aksiEkspor('Jabatan')"><i class="bi bi-download"></i> Export</button>
+                <button class="mt-btn danger" onclick="aksiHapus('Jabatan', this)"><i class="bi bi-trash"></i> Hapus</button>
+                <button class="mt-btn" onclick="aksiSKP('Jabatan')"><i class="bi bi-file-text"></i> SKP</button>
+                <button class="mt-btn" onclick="showJabatanEdit(0)"><i class="bi bi-pencil"></i> Perbarui</button>
+                <button class="mt-btn" onclick="aksiLogJabatan(0)"><i class="bi bi-journal-text"></i> Log Perubahan</button>
+                <button class="mt-btn" onclick="location.reload()"><i class="bi bi-arrow-repeat"></i> Refresh</button>
             </div>
 
             <div class="module-detail-panel">
                 <div class="mdp-toolbar">
-                    <div class="mdp-title"><i class="bi bi-briefcase"></i> Detail Jabatan</div>
+                    <div class="mdp-title"><i class="bi bi-person-lines-fill"></i> Detail Jabatan</div>
                 </div>
 
+                <!-- A. INFORMASI JABATAN -->
                 <div class="mdp-section">
-                    <div class="mdp-section-head"><i class="bi bi-person-lines-fill"></i> INFORMASI JABATAN</div>
+                    <div class="mdp-section-head"><i class="bi bi-briefcase"></i> INFORMASI JABATAN</div>
                     <div class="md-table-wrap">
                         <table class="md-table">
                             <tbody>
-                                <tr><td class="md-view-label">JENIS PANGKAT</td><td>PERJABATAN</td></tr>
-                                <tr><td class="md-view-label">JABATAN</td><td>KASIE PERDATAAN DAN KEPUSTAKAAN</td></tr>
-                                <tr><td class="md-view-label">TMT JABATAN</td><td>2026-03-02</td></tr>
-                                <tr><td class="md-view-label">PANGKAT/GOLONGAN</td><td>III/b - Penata Muda Tingkat I</td></tr>
-                                <tr><td class="md-view-label">INSTANSI</td><td>Pengadilan Negeri Yogyakarta</td></tr>
+                                <tr><td class="md-view-label">Jenis Jabatan</td><td>Struktural</td></tr>
+                                <tr><td class="md-view-label">Kelompok Jabatan</td><td>Pelaksana</td></tr>
+                                <tr><td class="md-view-label">Lokasi</td><td>Pengadilan (Struktur Baru)</td></tr>
+                                <tr><td class="md-view-label">Unit Kerja</td><td>Pengadilan Negeri Yogyakarta - Subbagian Kepegawaian, Organisasi, dan Tata Laksana</td></tr>
+                                <tr><td class="md-view-label">Jabatan</td><td>Kasie Perdataan dan Kepustakaan</td></tr>
+                                <tr><td class="md-view-label">Pejabat SK</td><td>Ketua Pengadilan Negeri Yogyakarta</td></tr>
+                                <tr><td class="md-view-label">Tanggal Pelantikan</td><td>02 Maret 2026</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+                <!-- B. INFORMASI SK -->
                 <div class="mdp-section">
-                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> INFORMASI SK</div>
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> INFORMASI SK (Surat Keputusan)</div>
                     <div class="md-table-wrap">
                         <table class="md-table">
                             <tbody>
-                                <tr><td class="md-view-label">NOMOR SK</td><td>157/KPT.W13-U/IV/2026</td></tr>
-                                <tr><td class="md-view-label">TANGGAL SK</td><td>04/04/2026</td></tr>
-                                <tr><td class="md-view-label">PEJABAT PENANDA TANGAN</td><td>KETUA PENGADILAN NGERI YOGYAKARTA</td></tr>
-                                <tr><td class="md-view-label">TMT SK</td><td>03/04/2026</td></tr>
+                                <tr><td class="md-view-label">Nomor SK</td><td>157/KPT.W13-U/IV/2026</td></tr>
+                                <tr><td class="md-view-label">Tanggal SK</td><td>04 April 2026</td></tr>
+                                <tr><td class="md-view-label">Pejabat Penanda Tangan</td><td>Ketua Pengadilan Negeri Yogyakarta</td></tr>
+                                <tr><td class="md-view-label">TMT SK</td><td>03 April 2026</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
+                <!-- eDoc SK -->
                 <div class="mdp-edoc">
-                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> EDOC SK</div>
-                    <div class="mdp-edoc-body">SK Pergerakan Jabatan.pdf</div>
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Jabatan</div>
+                    <div class="mdp-edoc-body">
+                        <div class="edoc-viewer-placeholder">
+                            <i class="bi bi-file-earmark-pdf text-danger" style="font-size: 3rem;"></i>
+                            <div class="mt-2">[Embedded Document Viewer]</div>
+                            <div class="text-muted small">Pratinjau file pindai SK Jabatan Struktural</div>
+                            <div class="edoc-controls mt-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" title="Rotasi"><i class="bi bi-arrow-repeat"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" title="Zoom"><i class="bi bi-zoom-in"></i></button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- C. INFORMASI SPMT -->
                 <div class="mdp-section">
-                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> INFORMASI SPMT</div>
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-check"></i> INFORMASI SPMT (Surat Pernyataan Melaksanakan Tugas)</div>
                     <div class="md-table-wrap">
                         <table class="md-table">
                             <tbody>
-                                <tr><td class="md-view-label">TMT SPMT</td><td><span class="not-set">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">NOMOR SPMT</td><td><span class="not-set">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">TANGGAL SPMT</td><td><span class="not-set">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">PEJABAT PENANDA TANGAN</td><td><span class="not-set">(tidak diset)</span></td></tr>
+                                <tr><td class="md-view-label">TMT SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
+                                <tr><td class="md-view-label">Nomor SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
+                                <tr><td class="md-view-label">Tanggal SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
+                                <tr><td class="md-view-label">Pejabat SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <div class="mdp-edoc-group">
-                    <div class="mdp-edoc-group-head"><i class="bi bi-images"></i> EDOC</div>
-                    <div class="mdp-edoc-grid">
-                        <div class="mdp-photo-tile" data-edoc="Foto Profil" onclick="bukaEdoc(this)">
-                            <div class="mpt-media mpt-yellow">ND</div>
-                            <div class="mpt-label">Foto Profil</div>
-                        </div>
-                        <div class="mdp-photo-tile" data-edoc="Foto Formal" onclick="bukaEdoc(this)">
-                            <div class="mpt-media mpt-plain">[unggah foto]</div>
-                            <div class="mpt-label">Foto Formal</div>
-                        </div>
-                        <div class="mdp-photo-tile" data-edoc="Foto Korpri" onclick="bukaEdoc(this)">
-                            <div class="mpt-media mpt-blue">ND</div>
-                            <div class="mpt-label">Foto Korpri</div>
-                        </div>
-                        <div class="mdp-photo-tile" data-edoc="File Akta Pegawai" onclick="bukaEdoc(this)">
-                            <div class="mpt-media mpt-plain"><i class="bi bi-file-earmark-pdf"></i></div>
-                            <div class="mpt-label">File Akta Pegawai</div>
-                        </div>
+                <!-- eDoc SPMT -->
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SPMT</div>
+                    <div class="mdp-edoc-body">
+                        <div class="edoc-empty"><i class="bi bi-file-earmark-text"></i> <span class="text-danger fst-italic">(Tidak ada edoc)</span></div>
                     </div>
                 </div>
 
+                <!-- D. INFORMASI TMT (dengan Jenis Mutasi) -->
                 <div class="mdp-section">
-                    <div class="mdp-section-head"><i class="bi bi-arrow-left-right"></i> INFORMASI TMT</div>
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT (Terhitung Mulai Tanggal)</div>
                     <div class="md-table-wrap">
                         <table class="md-table">
                             <tbody>
-                                <tr><td class="md-view-label">JENIS MUTASI</td><td>Mutasi Jabatan Struktural</td></tr>
-                                <tr><td class="md-view-label">TMT SK</td><td>03/04/2026</td></tr>
-                                <tr><td class="md-view-label">KPPN</td><td>KPPN YOGYAKARTA</td></tr>
-                                <tr><td class="md-view-label">LOKASI TASPEL</td><td>YOGYAKARTA</td></tr>
+                                <tr><td class="md-view-label">Jenis Mutasi</td><td>Mutasi Jabatan Struktural</td></tr>
+                                <tr><td class="md-view-label">TMT SK / TMT Jabatan</td><td>03 April 2026</td></tr>
+                                <tr><td class="md-view-label">KPPN</td><td>KPPN Yogyakarta</td></tr>
+                                <tr><td class="md-view-label">Lokasi Taspen</td><td>Yogyakarta</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
+                <!-- E. INFORMASI PANGKAT SAAT JABATAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-award"></i> INFORMASI PANGKAT SAAT JABATAN</div>
+                    <div class="md-table-wrap">
+                        <table class="md-table">
+                            <tbody>
+                                <tr><td class="md-view-label">Pangkat/Golongan</td><td>III/b - Penata Muda Tingkat I</td></tr>
+                                <tr><td class="md-view-label">Gaji Pokok</td><td>Rp 2.854.000,00</td></tr>
+                                <tr><td class="md-view-label">Masa Kerja</td><td>11 Tahun 08 Bulan</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
             </div>
         </div><!-- /#jabatan-view -->
 
-        <div id="jabatan-detail">
-        <div class="mini-toolbar mb-3">
-            <button class="mt-btn" onclick="aksiTambah()"><i class="bi bi-plus"></i> Tambah</button>
-            <button class="mt-btn" onclick="aksiLog('Detail Jabatan')"><i class="bi bi-journal-text"></i> Log</button>
-            <button class="mt-btn" onclick="aksiLihat('Detail Jabatan', 0)"><i class="bi bi-eye"></i> Lihat</button>
-            <button class="mt-btn" onclick="aksiEkspor('Jabatan')"><i class="bi bi-download"></i> Export</button>
-        </div>
-
-        <div class="module-detail-panel">
-            <div class="mdp-toolbar">
-                <div class="mdp-title"><i class="bi bi-person-lines-fill"></i> Detail Jabatan</div>
+        <!-- EDIT -->
+        <div id="jabatan-edit" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showJabatanView(0)"><i class="bi bi-eye"></i> Batal</button>
+                <button class="mt-btn" onclick="aksiLogJabatan(0)"><i class="bi bi-journal-text"></i> Log Perubahan</button>
+                <button class="mt-btn" onclick="simpanJabatanEdit()"><i class="bi bi-save"></i> Simpan Perubahan</button>
             </div>
 
-            <div class="mdp-section">
-                <div class="mdp-section-head"><i class="bi bi-person-lines-fill"></i> Riwayat Jabatan</div>
-                <div class="md-table-wrap">
-                    <table class="md-table">
-                        <thead>
-                            <tr>
-                                <th style="width:48px;">NO</th>
-                                <th style="width:140px;">JABATAN</th>
-                                <th>INSTANSI</th>
-                                <th style="width:100px;">TANGGAL</th>
-                                <th style="width:90px;">TMT</th>
-                                <th style="width:100px;">STATUS</th>
-                                <th style="width:80px;">AKSI</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Penata Layanan Operasional</td>
-                                <td>Pengadilan Negeri Yogyakarta</td>
-                                <td>02 Okt 2023</td>
-                                <td>02 Okt</td>
-                                <td><span class="badge-mdp done">Selesai</span></td>
-                                <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="aksiLihat('Detail Jabatan', 0)"></i><i class="bi bi-pencil" title="Ubah" onclick="aksiUbah('Detail Jabatan', 0)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Detail Jabatan', this)"></i></td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Analis Tata Laksana</td>
-                                <td>Pengadilan Negeri Yogyakarta</td>
-                                <td>01 Agu 2022</td>
-                                <td>01 Agu</td>
-                                <td><span class="badge-mdp done">Selesai</span></td>
-                                <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="aksiLihat('Detail Jabatan', 1)"></i><i class="bi bi-pencil" title="Ubah" onclick="aksiUbah('Detail Jabatan', 1)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Detail Jabatan', this)"></i></td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar">
+                    <div class="mdp-title"><i class="bi bi-pencil"></i> Perbarui Jabatan</div>
                 </div>
-            </div>
 
-            <div class="mdp-edoc-group">
-                <div class="mdp-edoc-group-head"><i class="bi bi-images"></i> EDOC</div>
-                <div class="mdp-edoc-grid">
-                    <div class="mdp-photo-tile" data-edoc="Foto Profil" onclick="bukaEdoc(this)">
-                        <div class="mpt-media mpt-yellow">ND</div>
-                        <div class="mpt-label">Foto Profil</div>
-                    </div>
-                    <div class="mdp-photo-tile" data-edoc="Foto Formal" onclick="bukaEdoc(this)">
-                        <div class="mpt-media mpt-plain">[unggah foto]</div>
-                        <div class="mpt-label">Foto Formal</div>
-                    </div>
-                    <div class="mdp-photo-tile" data-edoc="Foto Korpri" onclick="bukaEdoc(this)">
-                        <div class="mpt-media mpt-blue">ND</div>
-                        <div class="mpt-label">Foto Korpri</div>
-                    </div>
-                    <div class="mdp-photo-tile" data-edoc="File Akta Pegawai" onclick="bukaEdoc(this)">
-                        <div class="mpt-media mpt-plain"><i class="bi bi-file-earmark-pdf"></i></div>
-                        <div class="mpt-label">File Akta Pegawai</div>
+                <!-- A. INFORMASI JABATAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-briefcase"></i> INFORMASI JABATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS JABATAN <span class="required">*</span></label>
+                                <select class="jabatan-field" data-field="jenis_jabatan" required>
+                                    <option value="" selected>Pilih Jenis Jabatan</option>
+                                    <option>Struktural</option>
+                                    <option>Fungsional</option>
+                                    <option>Pelaksana</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>KELOMPOK JABATAN <span class="required">*</span></label>
+                                <select class="jabatan-field" data-field="kelompok_jabatan" required>
+                                    <option value="" selected>Pilih Kelompok</option>
+                                    <option>Eselon I</option>
+                                    <option>Eselon II</option>
+                                    <option>Eselon III</option>
+                                    <option>Eselon IV</option>
+                                    <option>Pelaksana</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>LOKASI <span class="required">*</span></label>
+                                <select class="jabatan-field" data-field="lokasi" required>
+                                    <option value="" selected>Pilih Lokasi</option>
+                                    <option>Pengadilan (Struktur Baru)</option>
+                                    <option>Pengadilan Tinggi</option>
+                                    <option>Pengadilan Negeri</option>
+                                    <option>Mahkamah Agung</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>UNIT KERJA <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="unit_kerja" placeholder="Pengadilan Negeri Yogyakarta - Subbagian Kepegawaian, Organisasi, dan Tata Laksana">
+                            </div>
+                            <div class="af-field">
+                                <label>JABATAN <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="jabatan" placeholder="Kasie Perdataan dan Kepustakaan">
+                            </div>
+                            <div class="af-field">
+                                <label>PEJABAT SK <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="pejabat_sk" placeholder="Ketua Pengadilan Negeri Yogyakarta">
+                            </div>
+                            <div class="af-field">
+                                <label>TANGGAL PELANTIKAN <span class="required">*</span></label>
+                                <input type="date" class="jabatan-field" data-field="tgl_pelantikan">
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="mdp-masa-kerja">
-                <div class="mdp-masa-kerja-head"><i class="bi bi-calendar-check"></i> Masa Kerja</div>
-                <div class="mdp-masa-kerja-body">
-                    <div class="mjk-stat"><div class="label">Total Masa Kerja</div><div class="value">11 Thn 08 Bln</div></div>
-                    <div class="mjk-stat"><div class="label">Masa Kerja CPNS</div><div class="value">0 Thn 09 Bln</div></div>
-                    <div class="mjk-stat"><div class="label">Masa Kerja PNS</div><div class="value">10 Thn 11 Bln</div></div>
+                <!-- B. INFORMASI SK -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> INFORMASI SK (Surat Keputusan)</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>NOMOR SK <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="nomor_sk" placeholder="157/KPT.W13-U/IV/2026">
+                            </div>
+                            <div class="af-field">
+                                <label>TANGGAL SK <span class="required">*</span></label>
+                                <input type="date" class="jabatan-field" data-field="tanggal_sk">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>PEJABAT PENANDA TANGAN <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="pejabat_penanda" placeholder="Ketua Pengadilan Negeri Yogyakarta">
+                            </div>
+                            <div class="af-field">
+                                <label>TMT SK <span class="required">*</span></label>
+                                <input type="date" class="jabatan-field" data-field="tmt_sk">
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="mdp-section">
-                <div class="mdp-section-head"><i class="bi bi-briefcase"></i> Riwayat Tugas</div>
-                <div class="md-table-wrap">
-                    <table class="md-table">
-                        <thead>
-                            <tr>
-                                <th style="width:48px;">NO</th>
-                                <th style="width:140px;">JENIS TUGAS</th>
-                                <th>URAIAN</th>
-                                <th style="width:90px;">TAHUN</th>
-                                <th style="width:100px;">STATUS</th>
-                                <th style="width:80px;">AKSI</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>UTAMA</td>
-                                <td>Penyusunan Data Kepegawaian dan Organisasi</td>
-                                <td>2024</td>
-                                <td><span class="badge-mdp done">Selesai</span></td>
-                                <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="aksiLihat('Riwayat Tugas', 0)"></i><i class="bi bi-pencil" title="Ubah" onclick="aksiUbah('Riwayat Tugas', 0)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Riwayat Tugas', this)"></i></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- eDoc SK Jabatan -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Jabatan</div>
+                    <div class="af-field">
+                        <label>SK JABATAN (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Jabatan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Jabatan</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="mdp-section">
-                <div class="mdp-section-head"><i class="bi bi-mortarboard"></i> Riwayat Pendidikan</div>
-                <div class="md-table-wrap">
-                    <table class="md-table">
-                        <thead>
-                            <tr>
-                                <th style="width:48px;">NO</th>
-                                <th style="width:120px;">TINGK PENDIDIKAN</th>
-                                <th>URAIAN</th>
-                                <th style="width:90px;">TAHUN</th>
-                                <th style="width:100px;">STATUS</th>
-                                <th style="width:80px;">AKSI</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>S-1</td>
-                                <td>S-1 Manajemen, STMIK AKAKOM</td>
-                                <td>2020</td>
-                                <td><span class="badge-mdp done">Selesai</span></td>
-                                <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="aksiLihat('Riwayat Pendidikan', 0)"></i><i class="bi bi-pencil" title="Ubah" onclick="aksiUbah('Riwayat Pendidikan', 0)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Riwayat Pendidikan', this)"></i></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- eDoc SPMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SPMT</div>
+                    <div class="af-field">
+                        <label>SPMT (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SPMT"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SPMT</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        </div><!-- /#jabatan-detail -->
 
-    </div>
-
-    <!-- PMK -->
-    <div id="tab-pmk" class="module-view d-none">
-        <div class="mini-toolbar mb-3">
-            <button class="mt-btn" onclick="aksiTambah()"><i class="bi bi-plus"></i> Tambah</button>
-            <button class="mt-btn" onclick="aksiLog('Detail PMK')"><i class="bi bi-journal-text"></i> Log</button>
-            <button class="mt-btn" onclick="aksiLihat('Detail PMK', 0)"><i class="bi bi-eye"></i> Lihat</button>
-            <button class="mt-btn" onclick="aksiEkspor('Detail PMK')"><i class="bi bi-download"></i> Export</button>
-        </div>
-
-        <div class="module-detail-panel">
-            <div class="mdp-toolbar">
-                <div class="mdp-title"><i class="bi bi-calendar-month-fill"></i> Detail PMK</div>
-            </div>
-
-            <div class="mdp-section">
-                <div class="mdp-section-head"><i class="bi bi-calendar-month-fill"></i> Riwayat PMK</div>
-                <div class="md-table-wrap">
-                    <table class="md-table">
-                        <thead>
-                            <tr>
-                                <th style="width:48px;">NO</th>
-                                <th>URAIAN</th>
-                                <th style="width:100px;">PERIODE</th>
-                                <th style="width:100px;">TANGGAL</th>
-                                <th style="width:100px;">STATUS</th>
-                                <th style="width:80px;">AKSI</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="6">Tidak ada data yang ditemukan.</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- eDoc SK Lainnya -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Lainnya</div>
+                    <div class="af-field">
+                        <label>SK LAINNYA (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="mdp-masa-kerja">
-                <div class="mdp-masa-kerja-head"><i class="bi bi-calendar-check"></i> Masa Kerja</div>
-                <div class="mdp-masa-kerja-body">
-                    <div class="mjk-stat"><div class="label">Total Masa Kerja</div><div class="value">11 Thn 08 Bln</div></div>
-                    <div class="mjk-stat"><div class="label">Masa Kerja CPNS</div><div class="value">0 Thn 09 Bln</div></div>
-                    <div class="mjk-stat"><div class="label">Masa Kerja PNS</div><div class="value">10 Thn 11 Bln</div></div>
+                <!-- C. INFORMASI SPMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-check"></i> INFORMASI SPMT (Surat Pernyataan Melaksanakan Tugas)</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SPMT</label>
+                                <input type="date" class="jabatan-field" data-field="tmt_spmt">
+                            </div>
+                            <div class="af-field">
+                                <label>NOMOR SPMT</label>
+                                <input type="text" class="jabatan-field" data-field="nomor_spmt" placeholder="Nomor SPMT">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TANGGAL SPMT</label>
+                                <input type="date" class="jabatan-field" data-field="tanggal_spmt">
+                            </div>
+                            <div class="af-field">
+                                <label>PEJABAT SPMT</label>
+                                <input type="text" class="jabatan-field" data-field="pejabat_spmt" placeholder="Pejabat SPMT">
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- D. INFORMASI TMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT (Terhitung Mulai Tanggal)</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS MUTASI <span class="required">*</span></label>
+                                <select class="jabatan-field" data-field="jenis_mutasi" required>
+                                    <option value="" selected>Pilih Jenis Mutasi</option>
+                                    <option>Mutasi Jabatan Struktural</option>
+                                    <option>Kenaikan Pangkat</option>
+                                    <option>Mutasi Pindah</option>
+                                    <option>Promosi</option>
+                                    <option>Rotasi</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>TMT SK / TMT JABATAN</label>
+                                <input type="date" class="jabatan-field" data-field="tmt_jabatan">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>KPPN</label>
+                                <input type="text" class="jabatan-field" data-field="kppn" placeholder="KPPN Yogyakarta">
+                            </div>
+                            <div class="af-field">
+                                <label>LOKASI TASPEN</label>
+                                <input type="text" class="jabatan-field" data-field="lokasi_taspen" placeholder="Yogyakarta">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E. INFORMASI PANGKAT SAAT JABATAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-award"></i> INFORMASI PANGKAT SAAT JABATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>PANGKAT/GOLONGAN</label>
+                                <input type="text" class="jabatan-field" data-field="pangkat_golongan" placeholder="III/b - Penata Muda Tingkat I">
+                            </div>
+                            <div class="af-field">
+                                <label>GAJI POKOK</label>
+                                <input type="text" class="jabatan-field" data-field="gaji_pokok" placeholder="Rp 2.854.000,00">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>MASA KERJA</label>
+                                <input type="text" class="jabatan-field" data-field="masa_kerja" placeholder="11 Tahun 08 Bulan" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div><!-- /#jabatan-edit -->
+
+        <!-- FORM -->
+        <div id="jabatan-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showJabatanList()"><i class="bi bi-arrow-left"></i> Kembali</button>
             </div>
 
-            <div class="mdp-edoc">
-                <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> EDOC</div>
-                <div class="mdp-edoc-body">(Tidak ada edoc)</div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar">
+                    <div class="mdp-title"><i class="bi bi-plus"></i> Tambah Jabatan</div>
+                </div>
+
+                <!-- A. INFORMASI JABATAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-briefcase"></i> INFORMASI JABATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS JABATAN <span class="required">*</span></label>
+                                <select class="jabatan-field" data-field="jenis_jabatan" required>
+                                    <option value="" selected>Pilih Jenis Jabatan</option>
+                                    <option>Struktural</option>
+                                    <option>Fungsional</option>
+                                    <option>Pelaksana</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>KELOMPOK JABATAN <span class="required">*</span></label>
+                                <select class="jabatan-field" data-field="kelompok_jabatan" required>
+                                    <option value="" selected>Pilih Kelompok</option>
+                                    <option>Eselon I</option>
+                                    <option>Eselon II</option>
+                                    <option>Eselon III</option>
+                                    <option>Eselon IV</option>
+                                    <option>Pelaksana</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>LOKASI <span class="required">*</span></label>
+                                <select class="jabatan-field" data-field="lokasi" required>
+                                    <option value="" selected>Pilih Lokasi</option>
+                                    <option>Pengadilan (Struktur Baru)</option>
+                                    <option>Pengadilan Tinggi</option>
+                                    <option>Pengadilan Negeri</option>
+                                    <option>Mahkamah Agung</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>UNIT KERJA <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="unit_kerja" placeholder="Pengadilan Negeri Yogyakarta - Subbagian Kepegawaian, Organisasi, dan Tata Laksana">
+                            </div>
+                            <div class="af-field">
+                                <label>JABATAN <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="jabatan" placeholder="Kasie Perdataan dan Kepustakaan">
+                            </div>
+                            <div class="af-field">
+                                <label>PEJABAT SK <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="pejabat_sk" placeholder="Ketua Pengadilan Negeri Yogyakarta">
+                            </div>
+                            <div class="af-field">
+                                <label>TANGGAL PELANTIKAN <span class="required">*</span></label>
+                                <input type="date" class="jabatan-field" data-field="tgl_pelantikan">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. INFORMASI SK -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> INFORMASI SK (Surat Keputusan)</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>NOMOR SK <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="nomor_sk" placeholder="157/KPT.W13-U/IV/2026">
+                            </div>
+                            <div class="af-field">
+                                <label>TANGGAL SK <span class="required">*</span></label>
+                                <input type="date" class="jabatan-field" data-field="tanggal_sk">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>PEJABAT PENANDA TANGAN <span class="required">*</span></label>
+                                <input type="text" class="jabatan-field" data-field="pejabat_penanda" placeholder="Ketua Pengadilan Negeri Yogyakarta">
+                            </div>
+                            <div class="af-field">
+                                <label>TMT SK <span class="required">*</span></label>
+                                <input type="date" class="jabatan-field" data-field="tmt_sk">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SK Jabatan -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Jabatan</div>
+                    <div class="af-field">
+                        <label>SK JABATAN (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Jabatan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Jabatan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SPMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SPMT</div>
+                    <div class="af-field">
+                        <label>SPMT (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SPMT"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SPMT</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SK Lainnya -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Lainnya</div>
+                    <div class="af-field">
+                        <label>SK LAINNYA (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. INFORMASI SPMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-check"></i> INFORMASI SPMT (Surat Pernyataan Melaksanakan Tugas)</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SPMT</label>
+                                <input type="date" class="jabatan-field" data-field="tmt_spmt">
+                            </div>
+                            <div class="af-field">
+                                <label>NOMOR SPMT</label>
+                                <input type="text" class="jabatan-field" data-field="nomor_spmt" placeholder="Nomor SPMT">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TANGGAL SPMT</label>
+                                <input type="date" class="jabatan-field" data-field="tanggal_spmt">
+                            </div>
+                            <div class="af-field">
+                                <label>PEJABAT SPMT</label>
+                                <input type="text" class="jabatan-field" data-field="pejabat_spmt" placeholder="Pejabat SPMT">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. INFORMASI TMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT (Terhitung Mulai Tanggal)</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS MUTASI <span class="required">*</span></label>
+                                <select class="jabatan-field" data-field="jenis_mutasi" required>
+                                    <option value="" selected>Pilih Jenis Mutasi</option>
+                                    <option>Mutasi Jabatan Struktural</option>
+                                    <option>Kenaikan Pangkat</option>
+                                    <option>Mutasi Pindah</option>
+                                    <option>Promosi</option>
+                                    <option>Rotasi</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>TMT SK / TMT JABATAN</label>
+                                <input type="date" class="jabatan-field" data-field="tmt_jabatan">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>KPPN</label>
+                                <input type="text" class="jabatan-field" data-field="kppn" placeholder="KPPN Yogyakarta">
+                            </div>
+                            <div class="af-field">
+                                <label>LOKASI TASPEN</label>
+                                <input type="text" class="jabatan-field" data-field="lokasi_taspen" placeholder="Yogyakarta">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E. INFORMASI PANGKAT SAAT JABATAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-award"></i> INFORMASI PANGKAT SAAT JABATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>PANGKAT/GOLONGAN</label>
+                                <input type="text" class="jabatan-field" data-field="pangkat_golongan" placeholder="III/b - Penata Muda Tingkat I">
+                            </div>
+                            <div class="af-field">
+                                <label>GAJI POKOK</label>
+                                <input type="text" class="jabatan-field" data-field="gaji_pokok" placeholder="Rp 2.854.000,00">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>MASA KERJA</label>
+                                <input type="text" class="jabatan-field" data-field="masa_kerja" placeholder="11 Tahun 08 Bulan" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanJabatan()"><i class="bi bi-save"></i> Simpan Jabatan</button>
             </div>
-        </div>
+        </div><!-- /#jabatan-form -->
+
+        <!-- PLH/PLT FORM (per screenshots 53-54) -->
+        <div id="jabatan-plh-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showJabatanList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+                <button class="mt-btn" onclick="aksiLogJabatan(0)"><i class="bi bi-journal-text"></i> Log Perubahan</button>
+            </div>
+
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar">
+                    <div class="mdp-title"><i class="bi bi-person-badge"></i> Tambah Jabatan PLH/PLT</div>
+                </div>
+
+                <!-- A. INFORMASI JABATAN PLH/PLT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-person-badge"></i> INFORMASI JABATAN PLH/PLT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS JABATAN <span class="required">*</span></label>
+                                <select class="jabatan-plh-field" data-field="jenis_jabatan_plh" required>
+                                    <option value="" selected>Pilih Jenis</option>
+                                    <option>PLH (Pelaksana Harian)</option>
+                                    <option>PLT (Pelaksana Tugas)</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>JABATAN YANG DIPANGKU <span class="required">*</span></label>
+                                <input type="text" class="jabatan-plh-field" data-field="jabatan_dipangku" placeholder="Kasie Perdataan dan Kepustakaan" required>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>PEJABAT YANG DIGANTI <span class="required">*</span></label>
+                                <input type="text" class="jabatan-plh-field" data-field="pejabat_diganti" placeholder="Nama pejabat yang diganti" required>
+                            </div>
+                            <div class="af-field">
+                                <label>NIP PEJABAT YANG DIGANTI</label>
+                                <input type="text" class="jabatan-plh-field" data-field="nip_pejabat_diganti" placeholder="18 digit NIP" maxlength="18">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. INFORMASI TMT PLH/PLT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT PLH/PLT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT MULAI <span class="required">*</span></label>
+                                <input type="date" class="jabatan-plh-field" data-field="tmt_mulai" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TMT SELESAI</label>
+                                <input type="date" class="jabatan-plh-field" data-field="tmt_selesai">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>LAMA MENJABAT (BULAN)</label>
+                                <input type="number" class="jabatan-plh-field" data-field="lama_menjabat" placeholder="Otomatis dihitung" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. DASAR HUKUM (SK) -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> DASAR HUKUM (Surat Keputusan)</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>NOMOR SK <span class="required">*</span></label>
+                                <input type="text" class="jabatan-plh-field" data-field="nomor_sk_plh" placeholder="Nomor SK PLH/PLT" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TANGGAL SK <span class="required">*</span></label>
+                                <input type="date" class="jabatan-plh-field" data-field="tanggal_sk_plh" required>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>PEJABAT PENANDA TANGAN <span class="required">*</span></label>
+                                <input type="text" class="jabatan-plh-field" data-field="pejabat_penanda_plh" placeholder="Pejabat penanda tangan SK" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TMT SK <span class="required">*</span></label>
+                                <input type="date" class="jabatan-plh-field" data-field="tmt_sk_plh" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SK PLH/PLT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK PLH/PLT</div>
+                    <div class="af-field">
+                        <label>SK PLH/PLT (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK PLH/PLT"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK PLH/PLT</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SK Pelantikan -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Pelantikan</div>
+                    <div class="af-field">
+                        <label>SK PELANTIKAN (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Pelantikan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Pelantikan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SK Lainnya -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Lainnya</div>
+                    <div class="af-field">
+                        <label>SK LAINNYA (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanJabatanPLH()"><i class="bi bi-save"></i> Simpan Jabatan PLH/PLT</button>
+            </div>
+        </div><!-- /#jabatan-plh-form -->
+
+        <!-- NON MA FORM (per screenshots 55-58) -->
+        <div id="jabatan-nonma-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showJabatanList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+                <button class="mt-btn" onclick="aksiLogJabatan(0)"><i class="bi bi-journal-text"></i> Log Perubahan</button>
+            </div>
+
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar">
+                    <div class="mdp-title"><i class="bi bi-building"></i> Tambah Jabatan Non MA</div>
+                </div>
+
+                <!-- A. INFORMASI INSTANSI NON MA -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-building"></i> INFORMASI INSTANSI NON MA</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS INSTANSI <span class="required">*</span></label>
+                                <select class="jabatan-nonma-field" data-field="jenis_instansi" required>
+                                    <option value="" selected>Pilih Jenis Instansi</option>
+                                    <option>Kementerian/Lembaga</option>
+                                    <option>BUMN/BUMD</option>
+                                    <option>Lembaga Swasta</option>
+                                    <option>Organisasi Internasional</option>
+                                    <option>Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>NAMA INSTANSI <span class="required">*</span></label>
+                                <input type="text" class="jabatan-nonma-field" data-field="nama_instansi" placeholder="Kementerian Keuangan / PT. PLN / dll" required>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>UNIT KERJA / BAGIAN <span class="required">*</span></label>
+                                <input type="text" class="jabatan-nonma-field" data-field="unit_kerja_nonma" placeholder="Biro Kepegawaian / Direktorat SDM / dll" required>
+                            </div>
+                            <div class="af-field">
+                                <label>ALAMAT INSTANSI</label>
+                                <textarea class="jabatan-nonma-field" data-field="alamat_instansi" rows="2" placeholder="Jl. Jend. Gatot Subroto No. 1, Jakarta Pusat"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. INFORMASI JABATAN NON MA -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-person-badge"></i> INFORMASI JABATAN NON MA</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JABATAN <span class="required">*</span></label>
+                                <input type="text" class="jabatan-nonma-field" data-field="jabatan_nonma" placeholder="Kepala Biro / Direktur / Manager SDM" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TINGKAT JABATAN</label>
+                                <select class="jabatan-nonma-field" data-field="tingkat_jabatan_nonma">
+                                    <option value="">Pilih Tingkat</option>
+                                    <option>Eselon I</option>
+                                    <option>Eselon II</option>
+                                    <option>Eselon III</option>
+                                    <option>Eselon IV</option>
+                                    <option>Pelaksana</option>
+                                    <option>Direktur</option>
+                                    <option>Komisaris</option>
+                                    <option>Manager</option>
+                                    <option>Staf</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>STATUS KEPEGAWAIAN</label>
+                                <select class="jabatan-nonma-field" data-field="status_kepegawaian_nonma">
+                                    <option value="">Pilih Status</option>
+                                    <option>PNS Disetel</option>
+                                    <option>PNS Tidak Disetel</option>
+                                    <option>Kontrak</option>
+                                    <option>Magang</option>
+                                    <option>Honorer</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. INFORMASI TMT NON MA -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT NON MA</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT MULAI <span class="required">*</span></label>
+                                <input type="date" class="jabatan-nonma-field" data-field="tmt_mulai_nonma" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TMT SELESAI</label>
+                                <input type="date" class="jabatan-nonma-field" data-field="tmt_selesai_nonma">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>LAMA MENJABAT (BULAN)</label>
+                                <input type="number" class="jabatan-nonma-field" data-field="lama_menjabat_nonma" placeholder="Otomatis dihitung" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. DASAR HUKUM / SK NON MA -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> DASAR HUKUM / SK PENGANGKATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>NOMOR SK <span class="required">*</span></label>
+                                <input type="text" class="jabatan-nonma-field" data-field="nomor_sk_nonma" placeholder="Nomor SK Pengangkatan" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TANGGAL SK <span class="required">*</span></label>
+                                <input type="date" class="jabatan-nonma-field" data-field="tanggal_sk_nonma" required>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>PEJABAT PENANDA TANGAN <span class="required">*</span></label>
+                                <input type="text" class="jabatan-nonma-field" data-field="pejabat_penanda_nonma" placeholder="Menteri / Dirut / Pejabat Berwenang" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TMT SK <span class="required">*</span></label>
+                                <input type="date" class="jabatan-nonma-field" data-field="tmt_sk_nonma" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SK Pengangkatan -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Pengangkatan</div>
+                    <div class="af-field">
+                        <label>SK PENGANGKATAN (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Pengangkatan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Pengangkatan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SK Pelepasan -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Pelepasan</div>
+                    <div class="af-field">
+                        <label>SK PELEPASAN (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Pelepasan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Pelepasan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDoc SK Lainnya -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Lainnya</div>
+                    <div class="af-field">
+                        <label>SK LAINNYA (eDoc)</label>
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanJabatanNonMA()"><i class="bi bi-save"></i> Simpan Jabatan Non MA</button>
+            </div>
+        </div><!-- /#jabatan-nonma-form -->
+
     </div>
 
     <!-- KGB -->
     <div id="tab-kgb" class="module-view d-none">
-        <div class="mini-toolbar mb-3">
-            <button class="mt-btn" onclick="aksiTambah()"><i class="bi bi-plus"></i> Tambah</button>
-            <button class="mt-btn" onclick="aksiLog('Detail KGB')"><i class="bi bi-journal-text"></i> Log</button>
-            <button class="mt-btn" onclick="aksiLihat('Detail KGB', 0)"><i class="bi bi-eye"></i> Lihat</button>
-            <button class="mt-btn" onclick="aksiEkspor('Detail KGB')"><i class="bi bi-download"></i> Export</button>
+        <!-- LIST -->
+        <div id="kgb-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> KGB</div>
+                <div class="dh-right">SHOWING <strong>0-0</strong> OF <strong>0</strong> ITEM.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn primary" title="Tambah KGB" onclick="showKgbForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('KGB')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>JENIS KGB</th>
+                            <th>TANGGAL SK KGB</th>
+                            <th>NOMOR SK KGB</th>
+                            <th>NOMOR PERTEK BKN</th>
+                            <th>TANGGAL PERTEK BKN</th>
+                            <th>MULAI TMT KGB</th>
+                            <th>MASA KERJA</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="10">Tidak ada data yang ditemukan.</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
+        </div><!-- /#kgb-list -->
 
-        <div class="module-detail-panel">
-            <div class="mdp-toolbar">
-                <div class="mdp-title"><i class="bi bi-cash-stack" style="color:#0EA5E9;"></i> Detail KGB</div>
+        <!-- FORM TAMBAH -->
+        <div id="kgb-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showKgbList()"><i class="bi bi-arrow-left"></i> Kembali</button>
             </div>
-
-            <div class="mdp-section">
-                <div class="mdp-section-head"><i class="bi bi-cash-stack"></i> Riwayat KGB</div>
-                <div class="md-table-wrap">
-                    <table class="md-table">
-                        <thead>
-                            <tr>
-                                <th style="width:48px;">NO</th>
-                                <th style="width:120px;">JENIS KGB</th>
-                                <th>URAIAN</th>
-                                <th style="width:100px;">TAHUN</th>
-                                <th style="width:100px;">STATUS</th>
-                                <th style="width:80px;">AKSI</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>KGB</td>
-                                <td>Kursi Gaji Bulanan Tahun 2025</td>
-                                <td>2025</td>
-                                <td><span class="badge-mdp done">Selesai</span></td>
-                                <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="aksiLihat('Detail KGB', 0)"></i><i class="bi bi-pencil" title="Ubah" onclick="aksiUbah('Detail KGB', 0)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Detail KGB', this)"></i></td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah KGB</div></div>
+                <div class="alamat-form-cols">
+                    <div class="alamat-card">
+                        <div class="af-field"><label>JENIS KGB <span class="required">*</span></label><select class="kgb-field" required><option value="">Pilih Jenis KGB</option><option>KGB Berkala</option><option>KGB Penyesuaian</option><option>KGB Perpanjangan</option></select></div>
+                        <div class="af-field"><label>NOMOR SK KGB <span class="required">*</span></label><input type="text" class="kgb-field" required></div>
+                        <div class="af-field"><label>TANGGAL SK KGB <span class="required">*</span></label><input type="date" class="kgb-field" required></div>
+                        <div class="af-field"><label>NOMOR PERTEK BKN <span class="required">*</span></label><input type="text" class="kgb-field" required></div>
+                        <div class="af-field"><label>TANGGAL PERTEK BKN <span class="required">*</span></label><input type="date" class="kgb-field" required></div>
+                        <div class="af-field"><label>MULAI TMT KGB <span class="required">*</span></label><input type="date" class="kgb-field" required></div>
+                        <div class="af-grid cols-2">
+                            <div class="af-field"><label>MASA KERJA TAHUN <span class="required">*</span></label><input type="number" class="kgb-field" required></div>
+                            <div class="af-field"><label>MASA KERJA BULAN <span class="required">*</span></label><input type="number" class="kgb-field" required></div>
+                        </div>
+                    </div>
+                    <div class="alamat-card">
+                        <div class="af-field">
+                            <label>SK KGB <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <div class="af-field">
+                            <label>PERTEK BKN <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <div class="af-field">
+                            <label>SK LAINNYA <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <div class="mdp-masa-kerja">
-                <div class="mdp-masa-kerja-head"><i class="bi bi-calendar-check"></i> Masa Kerja</div>
-                <div class="mdp-masa-kerja-body">
-                    <div class="mjk-stat"><div class="label">Total Masa Kerja</div><div class="value">11 Thn 08 Bln</div></div>
-                    <div class="mjk-stat"><div class="label">Masa Kerja CPNS</div><div class="value">0 Thn 09 Bln</div></div>
-                    <div class="mjk-stat"><div class="label">Masa Kerja PNS</div><div class="value">10 Thn 11 Bln</div></div>
-                </div>
-            </div>
-
-            <div class="mdp-edoc">
-                <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> EDOC</div>
-                <div class="mdp-edoc-body">(Tidak ada edoc)</div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanKgb()"><i class="bi bi-save"></i> Simpan</button>
             </div>
         </div>
     </div>
 
     <!-- Persetujuan Menjadi Tenaga Teknis -->
     <div id="tab-ppn" class="module-view d-none">
-        <div class="mini-toolbar mb-3">
-            <button class="mt-btn" onclick="aksiTambah()"><i class="bi bi-plus"></i> Tambah</button>
-            <button class="mt-btn" onclick="aksiLog('Detail PPN')"><i class="bi bi-journal-text"></i> Log</button>
-            <button class="mt-btn" onclick="aksiLihat('Detail PPN', 0)"><i class="bi bi-eye"></i> Lihat</button>
-            <button class="mt-btn" onclick="aksiEkspor('Detail PPN')"><i class="bi bi-download"></i> Export</button>
-        </div>
-
-        <div class="module-detail-panel">
-            <div class="mdp-toolbar">
-                <div class="mdp-title"><i class="bi bi-clipboard2-check"></i> Persetujuan Menjadi Tenaga Teknis</div>
+        <!-- LIST -->
+        <div id="ppn-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Persetujuan Menjadi Tenaga Teknis</div>
+                <div class="dh-right">SHOWING <strong>0-0</strong> OF <strong>0</strong> ITEM.</div>
             </div>
-
-            <div class="mdp-section">
-                <div class="mdp-section-head"><i class="bi bi-clipboard2-check"></i> Riwayat PPN</div>
-                <div class="md-table-wrap">
-                    <table class="md-table">
-                        <thead>
-                            <tr>
-                                <th style="width:48px;">NO</th>
-                                <th style="width:160px;">JENIS KEPUTUSAN</th>
-                                <th>URAIAN</th>
-                                <th style="width:100px;">TAHUN</th>
-                                <th style="width:100px;">STATUS</th>
-                                <th style="width:80px;">AKSI</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Belum ada data</td></tr>
-                        </tbody>
-                    </table>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn primary" title="Tambah PPN" onclick="showPpnForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('PPN')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>JENIS KEPUTUSAN</th>
+                            <th>NOMOR SK</th>
+                            <th>TANGGAL SK</th>
+                            <th>TMT</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="7">Tidak ada data yang ditemukan.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#ppn-list -->
 
-            <div class="mdp-edoc">
-                <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> EDOC</div>
-                <div class="mdp-edoc-body">(Tidak ada edoc)</div>
+        <!-- FORM TAMBAH -->
+        <div id="ppn-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showPpnList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Persetujuan Menjadi Tenaga Teknis</div></div>
+                <div class="alamat-form-cols">
+                    <div class="alamat-card">
+                        <div class="af-field"><label>JENIS KEPUTUSAN <span class="required">*</span></label><select class="ppn-field" required><option value="">Pilih Jenis Keputusan</option><option>Persetujuan Menjadi Tenaga Teknis</option><option>Penolakan Menjadi Tenaga Teknis</option></select></div>
+                        <div class="af-field"><label>NOMOR SK <span class="required">*</span></label><input type="text" class="ppn-field" required></div>
+                        <div class="af-field"><label>TANGGAL SK <span class="required">*</span></label><input type="date" class="ppn-field" required></div>
+                        <div class="af-field"><label>TMT <span class="required">*</span></label><input type="date" class="ppn-field" required></div>
+                        <div class="af-field"><label>JABATAN PENANDA TANGAN SK <span class="required">*</span></label><input type="text" class="ppn-field" required></div>
+                        <div class="af-field"><label>PERATURAN GAJI <span class="required">*</span></label><select class="ppn-field" required><option>Peraturan Pemerintah Republik Indonesia Nomor 42 Tahun 2010</option></select></div>
+                        <div class="af-field"><label>GAJI POKOK <span class="required">*</span></label><input type="text" class="ppn-field" placeholder="Rp." required></div>
+                        <div class="af-grid cols-3">
+                            <div class="af-field"><label>PANGKAT/GOLONGAN <span class="required">*</span></label><select class="ppn-field" required><option>III/b</option></select></div>
+                            <div class="af-field"><label>MASA KERJA TAHUN <span class="required">*</span></label><input type="number" class="ppn-field" required></div>
+                            <div class="af-field"><label>MASA KERJA BULAN <span class="required">*</span></label><input type="number" class="ppn-field" required></div>
+                        </div>
+                    </div>
+                    <div class="alamat-card">
+                        <div class="af-field">
+                            <label>SK <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <div class="af-field">
+                            <label>SK LAINNYA <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanPpn()"><i class="bi bi-save"></i> Simpan</button>
             </div>
         </div>
     </div>
 
     <!-- Pensiun/Berhenti -->
     <div id="tab-pensiun" class="module-view d-none">
-        <div class="mini-toolbar mb-3">
-            <button class="mt-btn" onclick="aksiTambah()"><i class="bi bi-plus"></i> Tambah</button>
-            <button class="mt-btn" onclick="aksiLog('Detail Pensiun')"><i class="bi bi-journal-text"></i> Log</button>
-            <button class="mt-btn" onclick="aksiLihat('Detail Pensiun', 0)"><i class="bi bi-eye"></i> Lihat</button>
-            <button class="mt-btn" onclick="aksiEkspor('Detail Pensiun')"><i class="bi bi-download"></i> Export</button>
-        </div>
-
-        <div class="module-detail-panel">
-            <div class="mdp-toolbar">
-                <div class="mdp-title"><i class="bi bi-person-walking"></i> Pensiun/Berhenti</div>
+        <!-- LIST -->
+        <div id="pensiun-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Pensiun/Berhenti</div>
+                <div class="dh-right">SHOWING <strong>0-0</strong> OF <strong>0</strong> ITEM.</div>
             </div>
-
-            <div class="mdp-section">
-                <div class="mdp-section-head"><i class="bi bi-person-walking"></i> Riwayat Pensiun/Berhenti</div>
-                <div class="md-table-wrap">
-                    <table class="md-table">
-                        <thead>
-                            <tr>
-                                <th style="width:48px;">NO</th>
-                                <th style="width:140px;">JENIS</th>
-                                <th>ALASAN</th>
-                                <th style="width:100px;">TMT</th>
-                                <th style="width:100px;">STATUS</th>
-                                <th style="width:80px;">AKSI</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="empty-row"><td colspan="6">Belum ada data</td></tr>
-                        </tbody>
-                    </table>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn primary" title="Tambah Pensiun/Berhenti" onclick="showPensiunForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Pensiun')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>JENIS</th>
+                            <th>NOMOR SK</th>
+                            <th>TANGGAL SK</th>
+                            <th>TMT</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="7">Tidak ada data yang ditemukan.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#pensiun-list -->
 
-            <div class="mdp-edoc">
-                <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> EDOC</div>
-                <div class="mdp-edoc-body">(Tidak ada edoc)</div>
+        <!-- FORM TAMBAH -->
+        <div id="pensiun-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showPensiunList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Pensiun/Berhenti</div></div>
+                <div class="alamat-form-cols">
+                    <div class="alamat-card">
+                        <div class="af-field"><label>JENIS <span class="required">*</span></label><select class="pensiun-field" id="pensiun-jenis" required onchange="togglePensiunFields()"><option value="">Pilih Jenis</option><option value="Pensiun">Pensiun</option><option value="Berhenti">Berhenti</option><option value="Meninggal Dunia">Meninggal Dunia</option></select></div>
+                        <div class="af-field"><label>NOMOR SK <span class="required">*</span></label><input type="text" class="pensiun-field" required></div>
+                        <div class="af-field"><label>TANGGAL SK <span class="required">*</span></label><input type="date" class="pensiun-field" required></div>
+                        <div class="af-field"><label>TMT <span class="required">*</span></label><input type="date" class="pensiun-field" required></div>
+                        <div class="af-field" id="pensiun-alasan-wrap" style="display:none;"><label>ALASAN <span class="required">*</span></label><textarea class="pensiun-field" rows="2" required></textarea></div>
+                        <div class="af-field" id="pensiun-pejabat-wrap" style="display:none;"><label>PEJABAT PENETAP <span class="required">*</span></label><input type="text" class="pensiun-field" required></div>
+                    </div>
+                    <div class="alamat-card">
+                        <div class="af-field">
+                            <label>SK PENSIUN/BERHENTI <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <div class="af-field">
+                            <label>SK LAINNYA <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanPensiun()"><i class="bi bi-save"></i> Simpan</button>
             </div>
         </div>
     </div>
@@ -3079,6 +3840,90 @@
         </div>
     </div>
 
+    <!-- Pendidikan -->
+    <div id="tab-riwayat-pendidikan" class="module-view d-none">
+        <!-- LIST -->
+        <div id="pendidikan-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Pendidikan</div>
+                <div class="dh-right">SHOWING <strong>0-0</strong> OF <strong>0</strong> ITEM.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn primary" title="Tambah Pendidikan" onclick="showPendidikanForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Pendidikan')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>TINGKAT PENDIDIKAN</th>
+                            <th>JURUSAN</th>
+                            <th>NAMA SEKOLAH/PT</th>
+                            <th>TANGGAL IJAZAH</th>
+                            <th>NOMOR IJAZAH</th>
+                            <th>NOMOR SK</th>
+                            <th>TANGGAL SK</th>
+                            <th>PEJABAT PENETAP</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="11">Tidak ada data yang ditemukan.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#pendidikan-list -->
+
+        <!-- FORM TAMBAH -->
+        <div id="pendidikan-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showPendidikanList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Pendidikan</div></div>
+                <div class="alamat-form-cols">
+                    <div class="alamat-card">
+                        <div class="af-field"><label>TINGKAT PENDIDIKAN <span class="required">*</span></label><select class="pendidikan-field" id="pendidikan-tingkat" required onchange="togglePendidikanFields()"><option value="">Pilih Tingkat Pendidikan</option><option value="SD">SD</option><option value="SMP">SMP</option><option value="SMA">SMA</option><option value="D1">D1</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option></select></div>
+                        <div class="af-field"><label>JURUSAN <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
+                        <div class="af-field"><label>NAMA SEKOLAH/PT <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
+                        <div class="af-field"><label>TANGGAL IJAZAH <span class="required">*</span></label><input type="date" class="pendidikan-field" required></div>
+                        <div class="af-field"><label>NOMOR IJAZAH <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
+                        <div class="af-field" id="pendidikan-nomor-sk-wrap"><label>NOMOR SK <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
+                        <div class="af-field" id="pendidikan-tanggal-sk-wrap"><label>TANGGAL SK <span class="required">*</span></label><input type="date" class="pendidikan-field" required></div>
+                        <div class="af-field" id="pendidikan-pejabat-wrap" style="display:none;"><label>PEJABAT PENETAP <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
+                    </div>
+                    <div class="alamat-card">
+                        <div class="af-field">
+                            <label>IJAZAH <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <div class="af-field">
+                            <label>TRANSKRIP NILAI <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <div class="af-field">
+                            <label>SK <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <div class="af-field">
+                            <label>SK LAINNYA <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanPendidikan()"><i class="bi bi-save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Collapsible forms -->
     <div class="collapse" id="collapse-biodata">
         <div class="form-card mb-4">
@@ -3283,11 +4128,14 @@ function openModuleView(target){
         'tab-pns': 'Detail PNS',
         'tab-pangkat': 'Detail Pangkat',
         'tab-jabatan': 'Detail Jabatan',
-        'tab-pmk': 'Detail PMK',
         'tab-kgb': 'Detail KGB',
         'tab-riwayat-penghargaan': 'Detail Riwayat Penghargaan',
         'tab-riwayat-prestasi': 'Detail Riwayat Prestasi',
         'tab-riwayat-pengembangan': 'Detail Riwayat Pengembangan',
+        'tab-riwayat-pendidikan': 'Detail Pendidikan',
+        'tab-riwayat-tugas-belajar': 'Detail Tugas Belajar',
+        'tab-riwayat-pelatihan': 'Detail Pelatihan',
+        'tab-riwayat-sertifikasi': 'Detail Sertifikasi',
         'tab-ppn': 'Detail PPN',
         'tab-pensiun': 'Detail Pensiun'
     };
@@ -3305,18 +4153,14 @@ function openModuleView(target){
     if(id === 'tab-cpns'){ showCpnsList(true); }
     if(id === 'tab-pns'){ showPnsList(true); }
     if(id === 'tab-pangkat'){ showPangkatList(true); }
-    if(id === 'tab-jabatan'){
-        var jview = document.getElementById('jabatan-view');
-        var jdetail = document.getElementById('jabatan-detail');
-        if(jview && jdetail){ jview.classList.remove('d-none'); jdetail.classList.add('d-none'); }
-    }
-    if(id === 'tab-pmk'){ showDetailPanel('pmk', true); }
-    if(id === 'tab-kgb'){ showDetailPanel('kgb', true); }
+    if(id === 'tab-jabatan'){ showJabatanList(true); }
+    if(id === 'tab-kgb'){ showKgbList(true); }
     if(id === 'tab-riwayat-penghargaan'){ showRiwayatPenghargaanList(true); }
     if(id === 'tab-riwayat-prestasi'){ showRiwayatPrestasiList(true); }
     if(id === 'tab-riwayat-pengembangan'){ showRiwayatPengembanganList(true); }
-    if(id === 'tab-ppn'){ showDetailPanel('ppn', true); }
-    if(id === 'tab-pensiun'){ showDetailPanel('pensiun', true); }
+    if(id === 'tab-riwayat-pendidikan'){ showPendidikanList(true); }
+    if(id === 'tab-ppn'){ showPpnList(true); }
+    if(id === 'tab-pensiun'){ showPensiunList(true); }
     window.scrollTo({top: 0, behavior:'smooth'});
 }
 
@@ -3693,6 +4537,38 @@ function aksiLog(sect){
         '');
 }
 
+function aksiLogJabatan(idx){
+    // Sample log data for jabatan - in real app this would come from server
+    var jabatanLogs = [
+        { no: 1, aksi: 'Tambah', pegawai: 'Novita Diastuti', ts_pegawai: '04 Des 2026 09:15', validator: 'Admin Kepegawaian', ts_validator: '04 Des 2026 10:30', keterangan: 'Input jabatan baru Kasie Perdataan dan Kepustakaan' },
+        { no: 2, aksi: 'Ubah', pegawai: 'Novita Diastuti', ts_pegawai: '03 Des 2026 14:22', validator: 'Admin Kepegawaian', ts_validator: '03 Des 2026 15:45', keterangan: 'Perubahan TMT jabatan dari 02 Mar ke 03 Mar 2026' },
+        { no: 3, aksi: 'Validasi', pegawai: 'Admin Kepegawaian', ts_pegawai: '02 Des 2026 11:00', validator: 'Kepala Subbagian Kepegawaian', ts_validator: '02 Des 2026 11:30', keterangan: 'Validasi jabatan struktural' },
+        { no: 4, aksi: 'Lihat', pegawai: 'Admin Kepegawaian', ts_pegawai: '01 Nov 2026 10:05', validator: '-', ts_validator: '-', keterangan: 'Melihat detail jabatan' }
+    ];
+    var rows = jabatanLogs.map(function(l){
+        return '<tr>' +
+            '<td style="width:50px;text-align:center;">' + l.no + '</td>' +
+            '<td style="width:100px;">' + l.aksi + '</td>' +
+            '<td>' + l.pegawai + '</td>' +
+            '<td style="width:160px;">' + l.ts_pegawai + '</td>' +
+            '<td>' + l.validator + '</td>' +
+            '<td style="width:160px;">' + l.ts_validator + '</td>' +
+            '<td>' + l.keterangan + '</td>' +
+        '</tr>';
+    }).join('');
+    var html = '<table class="daftar-table" style="margin:0;">' +
+        '<thead><tr>' +
+            '<th style="width:50px;">No</th>' +
+            '<th style="width:100px;">Aksi</th>' +
+            '<th>Pegawai</th>' +
+            '<th style="width:160px;">Timestamp Pegawai</th>' +
+            '<th>Validator</th>' +
+            '<th style="width:160px;">Timestamp Validator</th>' +
+            '<th>Keterangan</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table>';
+    openModalPanel('LOG PERUBAHAN JABATAN #' + (idx + 1), html, '');
+}
+
 function aksiLihat(sect, idx){
     var panel = document.querySelector('.module-view:not(.d-none)');
     var table = panel ? panel.querySelector('.md-table') || panel.querySelector('.daftar-table') : null;
@@ -4012,6 +4888,299 @@ function simpanPns(){
 function simpanPnsEdit(){
     showPnsView(0);
     showAlert('Perubahan PNS berhasil disimpan.');
+}
+
+function showJabatanList(silent){
+    ['jabatan-view','jabatan-edit','jabatan-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('jabatan-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Jabatan');
+}
+
+function showJabatanView(idx){
+    ['jabatan-list','jabatan-edit','jabatan-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var view = document.getElementById('jabatan-view');
+    if(view) view.classList.remove('d-none');
+    setCrumbDetail('Detail Jabatan');
+}
+
+function showJabatanEdit(idx){
+    ['jabatan-list','jabatan-view','jabatan-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var edit = document.getElementById('jabatan-edit');
+    if(edit) edit.classList.remove('d-none');
+    setCrumbDetail('Detail Jabatan');
+}
+
+function showJabatanForm(type){
+    type = type || 'jabatan';
+    ['jabatan-list','jabatan-view','jabatan-edit','jabatan-form','jabatan-plh-form','jabatan-nonma-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var titles = {
+        'jabatan': 'Tambah Jabatan',
+        'plh': 'Tambah Jabatan PLH/PLT',
+        'nonma': 'Tambah Jabatan Non MA'
+    };
+    var formMap = {
+        'jabatan': 'jabatan-form',
+        'plh': 'jabatan-plh-form',
+        'nonma': 'jabatan-nonma-form'
+    };
+    var formId = formMap[type] || 'jabatan-form';
+    var form = document.getElementById(formId);
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Jabatan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">'+(titles[type] || 'Tambah Jabatan')+'</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function simpanJabatan(){
+    var form = document.getElementById('jabatan-form');
+    var ok = true;
+    form.querySelectorAll('.jabatan-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showJabatanList();
+    showAlert('Jabatan baru berhasil disimpan.');
+}
+
+function simpanJabatanPLH(){
+    var form = document.getElementById('jabatan-plh-form');
+    var ok = true;
+    form.querySelectorAll('.jabatan-plh-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showJabatanList();
+    showAlert('Jabatan PLH/PLT baru berhasil disimpan.');
+}
+
+function simpanJabatanNonMA(){
+    var form = document.getElementById('jabatan-nonma-form');
+    var ok = true;
+    form.querySelectorAll('.jabatan-nonma-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showJabatanList();
+    showAlert('Jabatan Non MA baru berhasil disimpan.');
+}
+
+function simpanJabatanEdit(){
+    showJabatanView(0);
+    showAlert('Perubahan Jabatan berhasil disimpan.');
+}
+
+function showKgbList(silent){
+    ['kgb-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('kgb-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat KGB');
+}
+
+function showKgbForm(){
+    ['kgb-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('kgb-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">KGB</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah KGB</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function simpanKgb(){
+    var form = document.getElementById('kgb-form');
+    var ok = true;
+    form.querySelectorAll('.kgb-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showKgbList();
+    showAlert('KGB baru berhasil disimpan.');
+}
+
+function showPpnList(silent){
+    ['ppn-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('ppn-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Persetujuan Menjadi Tenaga Teknis');
+}
+
+function showPpnForm(){
+    ['ppn-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('ppn-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Persetujuan Menjadi Tenaga Teknis</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Persetujuan Menjadi Tenaga Teknis</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function simpanPpn(){
+    var form = document.getElementById('ppn-form');
+    var ok = true;
+    form.querySelectorAll('.ppn-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showPpnList();
+    showAlert('Persetujuan Menjadi Tenaga Teknis baru berhasil disimpan.');
+}
+
+function showPensiunList(silent){
+    ['pensiun-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('pensiun-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Pensiun/Berhenti');
+}
+
+function showPensiunForm(){
+    ['pensiun-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('pensiun-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Pensiun/Berhenti</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Pensiun/Berhenti</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function togglePensiunFields(){
+    var jenis = document.getElementById('pensiun-jenis').value;
+    var alasanWrap = document.getElementById('pensiun-alasan-wrap');
+    var pejabatWrap = document.getElementById('pensiun-pejabat-wrap');
+    if(jenis === 'Berhenti' || jenis === 'Meninggal Dunia'){
+        if(alasanWrap) alasanWrap.style.display = 'block';
+        if(pejabatWrap) pejabatWrap.style.display = 'block';
+    } else {
+        if(alasanWrap) alasanWrap.style.display = 'none';
+        if(pejabatWrap) pejabatWrap.style.display = 'none';
+    }
+}
+
+function simpanPensiun(){
+    var form = document.getElementById('pensiun-form');
+    var ok = true;
+    form.querySelectorAll('.pensiun-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(f.offsetParent === null) return; // skip hidden fields
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showPensiunList();
+    showAlert('Pensiun/Berhenti baru berhasil disimpan.');
+}
+
+function showPendidikanList(silent){
+    ['pendidikan-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('pendidikan-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Pendidikan');
+}
+
+function showPendidikanForm(){
+    ['pendidikan-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('pendidikan-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Pendidikan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Pendidikan</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function togglePendidikanFields(){
+    var tingkat = document.getElementById('pendidikan-tingkat').value;
+    var nomorSkWrap = document.getElementById('pendidikan-nomor-sk-wrap');
+    var tanggalSkWrap = document.getElementById('pendidikan-tanggal-sk-wrap');
+    var pejabatWrap = document.getElementById('pendidikan-pejabat-wrap');
+    // Untuk S1, S2, S3, D4: tampilkan Nomor SK, Tanggal SK, Pejabat Penetap
+    var showExtra = ['S1','S2','S3','D4'].includes(tingkat);
+    if(nomorSkWrap) nomorSkWrap.style.display = showExtra ? 'block' : 'none';
+    if(tanggalSkWrap) tanggalSkWrap.style.display = showExtra ? 'block' : 'none';
+    if(pejabatWrap) pejabatWrap.style.display = showExtra ? 'block' : 'none';
+}
+
+function simpanPendidikan(){
+    var form = document.getElementById('pendidikan-form');
+    var ok = true;
+    form.querySelectorAll('.pendidikan-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(f.offsetParent === null) return; // skip hidden fields
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showPendidikanList();
+    showAlert('Pendidikan baru berhasil disimpan.');
 }
 
 function showPangkatList(silent){
