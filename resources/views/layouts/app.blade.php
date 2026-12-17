@@ -2551,11 +2551,6 @@
     </div>
 
     <div class="sidebar-menu">
-        <a href="{{ route('monitoring.index') }}" class="sidebar-link {{ request()->routeIs('monitoring.*') ? 'active' : '' }}">
-            <i class="bi bi-clipboard-data-fill"></i>
-            <span>Presensi Online</span>
-        </a>
-
         <a href="{{ route('dashboard') }}" class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
             <i class="bi bi-person-badge-fill"></i>
             <span>Profil Pegawai</span>
@@ -2612,15 +2607,6 @@
                 </a>
                 <div id="sub-pegawai-administrasi" class="submenu-collapse">
                     <a href="#" class="sidebar-link sidebar-sub"><i class="sidebar-sub-dot">•</i><span>Administrasi Kepegawaian</span></a>
-                </div>
-                <a href="{{ route('monitoring.index') }}" class="sidebar-link sidebar-sub sidebar-submenu-toggle {{ request()->routeIs('monitoring.*') ? 'active' : '' }}" data-target="sub-pegawai-presensi" aria-expanded="{{ request()->routeIs('monitoring.*') ? 'true' : 'false' }}">
-                    <i class="bi bi-calendar-check"></i>
-                    <span>Presensi</span>
-                    <i class="bi bi-chevron-right sidebar-chev"></i>
-                </a>
-                <div id="sub-pegawai-presensi" class="submenu-collapse {{ request()->routeIs('monitoring.*') ? 'show' : '' }}">
-                    <a href="{{ route('monitoring.index') }}" class="sidebar-link sidebar-sub {{ request()->routeIs('monitoring.index') ? 'active' : '' }}"><i class="bi bi-list-ul"></i><span>Daftar Presensi</span></a>
-                    <a href="#" class="sidebar-link sidebar-sub"><i class="bi bi-list-ul"></i><span>Rekap Presensi</span></a>
                 </div>
             </div>
         </div>
