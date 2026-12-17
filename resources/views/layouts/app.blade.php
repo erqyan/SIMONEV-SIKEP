@@ -2358,6 +2358,100 @@
         .daftar-btn.bkn-check:hover { background: #D1FAE5; }
         .daftar-btn.bkn-sync { background: #EFF6FF; border-color: #3B82F6; color: #1E40AF; }
         .daftar-btn.bkn-sync:hover { background: #DBEAFE; }
+
+        /* ================= Tugas Belajar (ref 80-82) ================= */
+        .tugasbelajar-form-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+        @media (max-width: 991.98px) { .tugasbelajar-form-cols { grid-template-columns: 1fr; } }
+        .tb-card { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; }
+        .tb-card-body { padding: 1.25rem; }
+        .tb-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+        .tb-field label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+        .tb-field label .required { color: #DC2626; }
+        .tb-field input, .tb-field select { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+        .tb-field input:focus, .tb-field select:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
+        .tb-input-wrap { display: flex; align-items: stretch; gap: 0; }
+        .tb-input-wrap input { border-radius: 3px 0 0 3px; }
+        .tb-btn-cal { border: 1px solid #D1D5DB; border-left: none; background: #F3F4F6; padding: 0 0.75rem; font-size: 0.82rem; cursor: pointer; border-radius: 0 3px 3px 0; }
+        .tb-btn-cal:hover { background: #E5E7EB; }
+        .tb-daterange { display: flex; align-items: center; gap: 0.5rem; }
+        .tb-daterange input { flex: 1; }
+        .tb-daterange span { color: #6B7280; font-size: 0.85rem; white-space: nowrap; }
+        .tb-field.tb-file .file-edoc-box { min-height: 140px; margin-top: 0; }
+
+        /* ================= Pelatihan (ref 86-88) ================= */
+        .pelatihan-form-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+        @media (max-width: 991.98px) { .pelatihan-form-cols { grid-template-columns: 1fr; } }
+        .pl-card { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; }
+        .pl-card-body { padding: 1.25rem; }
+        .pl-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+        .pl-field label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+        .pl-field label .required { color: #DC2626; }
+        .pl-field input, .pl-field select { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+        .pl-field input:focus, .pl-field select:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
+        .pl-field.pl-file .file-edoc-box { min-height: 140px; margin-top: 0; }
+
+        /* ================= Sertifikasi (ref 89-90) ================= */
+        .sertifikasi-form-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+        @media (max-width: 991.98px) { .sertifikasi-form-cols { grid-template-columns: 1fr; } }
+        .sr-card { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; }
+        .sr-card-body { padding: 1.25rem; }
+        .sr-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+        .sr-field label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+        .sr-field label .required { color: #DC2626; }
+        .sr-field input, .sr-field select { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+        .sr-field input:focus, .sr-field select:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
+        .sr-field.sr-file .file-edoc-box { min-height: 140px; margin-top: 0; }
+
+        /* ================= SKP / Penilaian (ref 98-99) ================= */
+        .skp-form-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+        @media (max-width: 991.98px) { .skp-form-cols { grid-template-columns: 1fr; } }
+        .skp-card { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; }
+        .skp-card-body { padding: 1.25rem; }
+        .skp-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+        .skp-field label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+        .skp-field label .required { color: #DC2626; }
+        .skp-field input, .skp-field select { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+        .skp-field input:focus, .skp-field select:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
+        .skp-daterange { display: flex; align-items: center; gap: 0.5rem; }
+        .skp-daterange input { flex: 1; }
+        .skp-daterange span { color: #6B7280; font-size: 0.85rem; white-space: nowrap; }
+        .skp-field.skp-file .file-edoc-box { min-height: 140px; margin-top: 0; }
+
+        /* ================= Penghargaan (ref 111-113) ================= */
+        .penghargaan-form-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+        @media (max-width: 991.98px) { .penghargaan-form-cols { grid-template-columns: 1fr; } }
+        .ph-card { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; }
+        .ph-card-body { padding: 1.25rem; }
+        .ph-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+        .ph-field label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+        .ph-field label .required { color: #DC2626; }
+        .ph-field input, .ph-field select { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+        .ph-field input:focus, .ph-field select:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
+        .ph-field.ph-file .file-edoc-box { min-height: 140px; margin-top: 0; }
+
+        /* ================= IHKP / LHKPN-LHKASN (ref 134-135) ================= */
+        .ihkp-form-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+        @media (max-width: 991.98px) { .ihkp-form-cols { grid-template-columns: 1fr; } }
+        .ihkp-card { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; }
+        .ihkp-card-body { padding: 1.25rem; }
+        .ihkp-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+        .ihkp-field label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+        .ihkp-field label .required { color: #DC2626; }
+        .ihkp-field input, .ihkp-field select { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+        .ihkp-field input:focus, .ihkp-field select:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
+        .ihkp-field.ihkp-file .file-edoc-box { min-height: 140px; margin-top: 0; }
+
+        /* ================= Cuti / Ijin (ref 137-139) ================= */
+        .cuti-ijin-form-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+        @media (max-width: 991.98px) { .cuti-ijin-form-cols { grid-template-columns: 1fr; } }
+        .ci-card { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; }
+        .ci-card-body { padding: 1.25rem; }
+        .ci-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+        .ci-field label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+        .ci-field label .required { color: #DC2626; }
+        .ci-field input, .ci-field select, .ci-field textarea { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+        .ci-field input:focus, .ci-field select:focus, .ci-field textarea:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
+        .ci-field.ci-file .file-edoc-box { min-height: 140px; margin-top: 0; }
     </style>
     @stack('styles')
 </head>

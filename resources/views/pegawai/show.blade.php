@@ -3441,131 +3441,139 @@
         </div>
     </div>
 
-    <!-- Riwayat Penghargaan -->
+    <!-- Penghargaan (ref screenshot 111-113) -->
     <div id="tab-riwayat-penghargaan" class="module-view d-none">
-        <div id="riwayat-penghargaan-list">
+        <!-- LIST -->
+        <div id="penghargaan-list">
         <div class="daftar-panel">
             <div class="daftar-head">
-                <div class="dh-left"><i class="bi bi-list-ul"></i> RIWAYAT PENGHARGAAN</div>
-                <div class="dh-right">SHOWING <strong>1-3</strong> OF <strong>3</strong> ITEMS.</div>
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Riwayat Penghargaan</div>
+                <div class="dh-right">SHOWING <strong>1-2</strong> OF <strong>2</strong> ITEM.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showRiwayatPenghargaanForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn bkn-sync" title="Sinkronisasi Data Dengan BKN" onclick="openPenghargaanSyncModal()">Sinkronisasi Data Dengan BKN</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Penghargaan" onclick="showPenghargaanForm()"><i class="bi bi-plus"></i></button>
                     <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
-                    <button type="button" class="daftar-btn" title="Export"><i class="bi bi-download"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Penghargaan')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
             <div class="daftar-table-wrap">
                 <table class="daftar-table">
                     <thead>
                         <tr>
-                            <th style="width:48px;">NO</th>
-                            <th>ASAL PENGHARGAAN</th>
+                            <th>NO</th>
+                            <th>NAMA TANDA JASA</th>
                             <th>NAMA PENGHARGAAN</th>
-                            <th>NO SK <i class="bi bi-arrow-down-up" style="font-size:0.7rem; margin-left:4px;"></i></th>
-                            <th>TAHUN PENETAPAN</th>
+                            <th>JENIS TANDA KEHORMATAN</th>
+                            <th>TAHUN</th>
                             <th>STATUS VALIDASI</th>
                             <th>AKSI</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr class="da-row-gray">
                             <td>1</td>
-                            <td>Mahkamah Agung RI</td>
-                            <td>Dharma Karya Satya</td>
-                            <td>07/A/KP.02.01/2023</td>
+                            <td>Satya Lencana Karya Satya</td>
+                            <td>Satya Lencana Karya Satya 20 Tahun</td>
+                            <td>Tanda Kehormatan</td>
                             <td>2023</td>
                             <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
                             <td>2</td>
-                            <td>Kementerian Sekretariat Negara</td>
-                            <td>Medali Satyalancana Dharma Karya Satya 10 Tahun</td>
-                            <td>02/TK.03.01/2018</td>
-                            <td>2018</td>
+                            <td>Bintang Jasa Utama</td>
+                            <td>Bintang Jasa Utama Kelas III</td>
+                            <td>Tanda Kehormatan</td>
+                            <td>2020</td>
                             <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>Pengadilan Negeri Yogyakarta</td>
-                            <td>Pegawai Terbaik Tahun 2024</td>
-                            <td>125/KEP/2024</td>
-                            <td>2024</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <div class="daftar-empty"></div>
         </div>
-        </div><!-- /#riwayat-penghargaan-list -->
+        </div><!-- /#penghargaan-list -->
 
-        <div id="riwayat-penghargaan-form" class="d-none">
-            <div class="alamat-form-cols">
-                <div class="alamat-card">
-                    <div class="af-grid cols-2">
-                        <div class="af-field">
-                            <label>Nama Penghargaan <span class="required">*</span></label>
-                            <input type="text" placeholder="Nama Penghargaan" data-edit-col="2">
-                        </div>
-                        <div class="af-field">
-                            <label>Asal Penghargaan <span class="required">*</span></label>
-                            <select required data-edit-col="1">
-                                <option value="" selected>Pilih Asal Penghargaan</option>
-                                <option>Pemerintah (Pusat)</option>
-                                <option>Pemerintah (Daerah)</option>
-                                <option>Mahkamah Agung RI</option>
-                                <option>Kementerian Sekretariat Negara</option>
-                                <option>Instansi</option>
-                                <option>Lainnya</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="af-grid cols-2">
-                        <div class="af-field">
-                            <label>No SK <span class="required">*</span></label>
-                            <input type="text" placeholder="No SK" data-edit-col="3">
-                        </div>
-                        <div class="af-field">
-                            <label>Tahun Penetapan <span class="required">*</span></label>
-                            <input type="text" placeholder="Tahun Penetapan" data-edit-col="4">
+        <!-- FORM TAMBAH -->
+        <div id="penghargaan-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showPenghargaanList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Penghargaan</div></div>
+                <div class="penghargaan-form-cols">
+                    <!-- Kartu Kiri: Form Fields -->
+                    <div class="ph-card">
+                        <div class="ph-card-body">
+                            <div class="ph-field">
+                                <label>Nama Tanda Jasa <span class="required">*</span></label>
+                                <input type="text" class="penghargaan-field" id="ph-nama-tanda-jasa" required placeholder="Nama Tanda Jasa">
+                            </div>
+                            <div class="ph-field">
+                                <label>Nama Penghargaan <span class="required">*</span></label>
+                                <input type="text" class="penghargaan-field" id="ph-nama-penghargaan" required placeholder="Nama Penghargaan">
+                            </div>
+                            <div class="ph-field">
+                                <label>Tahun <span class="required">*</span></label>
+                                <input type="number" class="penghargaan-field" id="ph-tahun" required placeholder="Tahun" min="1945" max="2030">
+                            </div>
+                            <div class="ph-field">
+                                <label>Negara</label>
+                                <input type="text" class="penghargaan-field" id="ph-negara" placeholder="Negara">
+                            </div>
                         </div>
                     </div>
-                    <div class="af-field" style="margin-bottom:0;">
-                        <label>Keterangan</label>
-                        <textarea rows="2" placeholder="Ketikkan keterangan"></textarea>
+
+                    <!-- Kartu Kanan: Dokumen -->
+                    <div class="ph-card">
+                        <div class="ph-card-body">
+                            <div class="ph-field">
+                                <label>Nomor SK <span class="required">*</span></label>
+                                <input type="text" class="penghargaan-field" id="ph-nomor-sk" required placeholder="Nomor SK">
+                            </div>
+                            <div class="ph-field">
+                                <label>Tanggal SK <span class="required">*</span></label>
+                                <input type="date" class="penghargaan-field" id="ph-tgl-sk" required>
+                            </div>
+                            <div class="ph-field">
+                                <label>Nomor Urut</label>
+                                <input type="text" class="penghargaan-field" id="ph-nomor-urut" placeholder="Nomor Urut">
+                            </div>
+                            <div class="ph-field ph-file">
+                                <label>Sertifikat <span class="required">*</span></label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="alamat-card">
-                    <div class="af-grid cols-2">
-                        <div class="af-field">
-                            <label>Tanggal Penetapan</label>
-                            <input type="date">
-                        </div>
-                        <div class="af-field">
-                            <label>Valid Sampai</label>
-                            <input type="date">
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanPenghargaan()"><i class="bi bi-save"></i> Simpan</button>
+            </div>
+        </div>
+
+        <!-- Modal Sinkronisasi Penghargaan (ref screenshot 113) -->
+        <div class="modal fade" id="modal-penghargaan-sync" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="border-radius:8px; border:none;">
+                    <div class="modal-header" style="background:linear-gradient(90deg,#1B2F4B 0%,#2C5282 100%); color:#fff; border:none; border-radius:8px 8px 0 0; padding:1rem 1.5rem;">
+                        <h5 class="modal-title mb-0"><i class="bi bi-cloud-arrow-up me-2"></i>Sinkronisasi Riwayat Penghargaan dari SIKEP ke SIASN</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="padding:2rem 1.5rem; text-align:center;">
+                        <div style="font-size:4rem; color:#10B981; margin-bottom:1rem;"><i class="bi bi-check-circle-fill"></i></div>
+                        <h5 class="fw-bold mb-1" style="color:#1B2F4B;">Sinkronisasi Sukses</h5>
+                        <p class="text-muted mb-3">Data penghargaan telah berhasil disinkronkan ke SIASN.</p>
+                        <div style="background:#F1F4F5; padding:1rem; border-radius:6px; font-size:0.85rem; color:#374151;">
+                            <i class="bi bi-clock me-1"></i> <strong>21 Sep 2026, 03.15 WIB</strong>
                         </div>
                     </div>
-                    <div class="af-field">
-                        <label>Sertifikat</label>
-                        <div class="file-edoc-box">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
-                        </div>
-                    </div>
-                    <div class="af-field" style="margin-bottom:0;">
-                        <label>Sekolah / Asal Pemberi</label>
-                        <input type="text" placeholder="Opsional">
+                    <div class="modal-footer" style="border:none; padding:1rem 1.5rem; justify-content:center;">
+                        <button type="button" class="btn btn-teal" data-bs-dismiss="modal"><i class="bi bi-check me-1"></i> Tutup</button>
                     </div>
                 </div>
             </div>
-            <button type="button" class="btn-simpan-green" onclick="simpanRiwayatPenghargaan()"><i class="bi bi-save"></i> Simpan</button>
         </div>
     </div>
 
@@ -3847,7 +3855,7 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list-ul"></i> Riwayat Pendidikan</div>
-                <div class="dh-right">SHOWING <strong>0-0</strong> OF <strong>0</strong> ITEM.</div>
+                <div class="dh-right">SHOWING <strong>1-5</strong> OF <strong>5</strong> ITEM.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
@@ -3876,7 +3884,66 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td colspan="10">Tidak ada data yang ditemukan.</td></tr>
+                        <tr class="da-row-gray">
+                            <td>1</td>
+                            <td>S1</td>
+                            <td>STMIK AKAKOM Yogyakarta</td>
+                            <td>Teknik Informatika</td>
+                            <td>15 Agustus 2020</td>
+                            <td></td>
+                            <td>S.Kom</td>
+                            <td><span class="badge-terverifikasi">Ya</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>D3</td>
+                            <td>STMIK AKAKOM Yogyakarta</td>
+                            <td>Manajemen Informatika</td>
+                            <td>20 Juli 2013</td>
+                            <td></td>
+                            <td></td>
+                            <td><span class="badge-terverifikasi">Ya</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>3</td>
+                            <td>SMA</td>
+                            <td>SMAN 1 Cawas Klaten</td>
+                            <td>IPA</td>
+                            <td>30 Mei 2008</td>
+                            <td></td>
+                            <td></td>
+                            <td><span class="badge-terverifikasi">Ya</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>SMP</td>
+                            <td>SMP 1 Karangdowo</td>
+                            <td></td>
+                            <td>25 Mei 2005</td>
+                            <td></td>
+                            <td></td>
+                            <td><span class="badge-terverifikasi">Ya</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>5</td>
+                            <td>SD</td>
+                            <td>SDN 5 Kampung Jawa</td>
+                            <td></td>
+                            <td>31 Mei 2002</td>
+                            <td></td>
+                            <td></td>
+                            <td><span class="badge-terverifikasi">Ya</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -3956,6 +4023,947 @@
                     </div>
                 </div>
                 <button type="button" class="btn-simpan-green mt-3" onclick="simpanPendidikan()"><i class="bi bi-save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tugas Belajar (ref screenshot 80-82) -->
+    <div id="tab-riwayat-tugas-belajar" class="module-view d-none">
+        <!-- LIST -->
+        <div id="tugasbelajar-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Riwayat Tugas Belajar</div>
+                <div class="dh-right">SHOWING <strong>1-1</strong> OF <strong>1</strong> ITEM.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn bkn-check" title="Check Data di BKN" onclick="checkDataBKN('Tugas Belajar')">Check Data di BKN</button>
+                    <button type="button" class="daftar-btn bkn-sync" title="Sinkronisasi Data Dengan BKN" onclick="sinkronDataBKN('Tugas Belajar')">Sinkronisasi Data Dengan BKN</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Tugas Belajar" onclick="showTugasBelajarForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Tugas Belajar')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>TIPE</th>
+                            <th>TINGKAT PENDIDIKAN</th>
+                            <th>NOMOR ST BELAJAR</th>
+                            <th>TANGGAL ST BELAJAR</th>
+                            <th>STATUS</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="da-row-gray">
+                            <td>1</td>
+                            <td>Tugas Belajar Biaya Mandiri</td>
+                            <td>S-1</td>
+                            <td>w13/u1886/KP.01.1/X/2018</td>
+                            <td>16 Oktober 2018</td>
+                            <td><span class="badge-mdp done">Lulus</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#tugasbelajar-list -->
+
+        <!-- FORM TAMBAH -->
+        <div id="tugasbelajar-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showTugasBelajarList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Tugas Belajar</div></div>
+                <div class="tugasbelajar-form-cols">
+                    <!-- Kartu Kiri: Form Fields -->
+                    <div class="tb-card">
+                        <div class="tb-card-body">
+                            <div class="tb-field">
+                                <label>Tipe <span class="required">*</span></label>
+                                <select class="tugasbelajar-field" id="tb-tipe" required><option value="">Pilih Tipe</option><option value="Tugas Belajar Biaya Mandiri">Tugas Belajar Biaya Mandiri</option><option value="Tugas Belajar">Tugas Belajar</option><option value="Ujian Dinas Tingkat II">Ujian Dinas Tingkat II</option><option value="Surat Keterangan">Surat Keterangan</option></select>
+                            </div>
+                            <div class="tb-field">
+                                <label>Tanggal Pengajuan</label>
+                                <div class="tb-input-wrap"><input type="text" class="tugasbelajar-field" placeholder="Pilih Tanggal" readonly><button type="button" class="tb-btn-cal"><i class="bi bi-calendar3"></i></button></div>
+                            </div>
+                            <div class="tb-field">
+                                <label>Tingkat Pendidikan</label>
+                                <select class="tugasbelajar-field" id="tb-tingkat"><option value="">Pilih Tingkat Pendidikan</option><option value="PASCASARJANA">PASCASARJANA</option><option value="SARJANA">SARJANA</option><option value="DIPLOMA">DIPLOMA</option></select>
+                            </div>
+                            <div class="tb-field">
+                                <label>Jurusan</label>
+                                <select class="tugasbelajar-field" id="tb-jurusan"><option value="">Pilih Jurusan</option><option value="S-2 ILMU HUKUM">S-2 ILMU HUKUM</option></select>
+                            </div>
+                            <div class="tb-field">
+                                <label>Perguruan Tinggi</label>
+                                <select class="tugasbelajar-field" id="tb-pt"><option value="">Pilih Perguruan Tinggi</option><option value="UNIVERSITAS TERBUKA">UNIVERSITAS TERBUKA</option></select>
+                            </div>
+                            <div class="tb-field">
+                                <label>Tanggal Mulai - Tanggal Selesai <span class="required">*</span></label>
+                                <div class="tb-daterange">
+                                    <input type="date" class="tugasbelajar-field" id="tb-tgl-mulai" required>
+                                    <span>s/d</span>
+                                    <input type="date" class="tugasbelajar-field" id="tb-tgl-selesai" required>
+                                </div>
+                            </div>
+                            <div class="tb-field">
+                                <label>Jabatan Penandatangan ST Belajar</label>
+                                <select class="tugasbelajar-field" id="tb-jabatan-ttd"><option value="">Pilih Jabatan</option><option value="Rektor">Rektor</option><option value="Wakil Rektor">Wakil Rektor</option><option value="Direktur">Direktur</option></select>
+                            </div>
+                            <div class="tb-field">
+                                <label>Nomor ST Belajar <span class="required">*</span></label>
+                                <input type="text" class="tugasbelajar-field" id="tb-nomor-st" required>
+                            </div>
+                            <div class="tb-field">
+                                <label>Status</label>
+                                <select class="tugasbelajar-field" id="tb-status"><option value="">Pilih Status</option><option value="Lulus">Lulus</option><option value="Belum Lulus">Belum Lulus</option><option value="Berhenti">Berhenti</option></select>
+                            </div>
+                            <div class="tb-field">
+                                <label>Tanggal ST Belajar <span class="required">*</span></label>
+                                <div class="tb-input-wrap"><input type="date" class="tugasbelajar-field" id="tb-tgl-st" required></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Kanan: Dokumen -->
+                    <div class="tb-card">
+                        <div class="tb-card-body">
+                            <div class="tb-field tb-file">
+                                <label>Dokumen ST Belajar</label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                            <div class="tb-field tb-file">
+                                <label>Dokumen Makalah <span style="color:#DC2626;">* Untuk usulan Penyesuaian ijazah/Ujian Dinas</span></label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanTugasBelajar()"><i class="bi bi-save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pelatihan (ref screenshot 86-88) -->
+    <div id="tab-riwayat-pelatihan" class="module-view d-none">
+        <!-- LIST -->
+        <div id="pelatihan-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Riwayat Pelatihan</div>
+                <div class="dh-right">SHOWING <strong>1-1</strong> OF <strong>1</strong> ITEM.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn bkn-sync" title="Sinkronisasi Data Dengan BKN" onclick="openPelatihanSyncModal()">Sinkronisasi Data Dengan BKN</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Pelatihan" onclick="showPelatihanForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Pelatihan')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>JALUR PELATIHAN</th>
+                            <th>NAMA PELATIHAN</th>
+                            <th>INSTITUSI PENYELENGGARA</th>
+                            <th>NOMOR SERTIFIKAT</th>
+                            <th>TANGGAL SERTIFIKAT</th>
+                            <th>SESUAI DATA BKN</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="da-row-gray">
+                            <td>1</td>
+                            <td>Pelatihan Struktural Kepemimpinan</td>
+                            <td>DIKLAT PRAJABATAN TINGKAT II</td>
+                            <td>Pusat Pendidikan dan Pelatihan Manajemen dan Kepemimpinan</td>
+                            <td>00003080/DIKLAT PRAJABATAN IV/005/3210/LAN/2016</td>
+                            <td>25 April 2016</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#pelatihan-list -->
+
+        <!-- FORM TAMBAH -->
+        <div id="pelatihan-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showPelatihanList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Pelatihan</div></div>
+                <div class="pelatihan-form-cols">
+                    <!-- Kartu Kiri: Form Fields -->
+                    <div class="pl-card">
+                        <div class="pl-card-body">
+                            <div class="pl-field">
+                                <label>Jalur Pelatihan <span class="required">*</span></label>
+                                <select class="pelatihan-field" id="pl-jalur" required><option value="">Pilih Jalur Pelatihan</option><option value="Pelatihan Struktural Kepemimpinan">Pelatihan Struktural Kepemimpinan</option><option value="Pelatihan Fungsional">Pelatihan Fungsional</option><option value="Pelatihan Teknis">Pelatihan Teknis</option><option value="Pelatihan Lainnya">Pelatihan Lainnya</option></select>
+                            </div>
+                            <div class="pl-field">
+                                <label>Nama Pelatihan <span class="required">*</span></label>
+                                <input type="text" class="pelatihan-field" id="pl-nama" required placeholder="Nama pelatihan">
+                            </div>
+                            <div class="pl-field">
+                                <label>Instansi Penyelenggara <span class="required">*</span></label>
+                                <input type="text" class="pelatihan-field" id="pl-instansi" required placeholder="Instansi penyelenggara">
+                            </div>
+                            <div class="pl-field">
+                                <label>Nomor Sertifikat <span class="required">*</span></label>
+                                <input type="text" class="pelatihan-field" id="pl-nomor-sertifikat" required placeholder="Nomor sertifikat">
+                            </div>
+                            <div class="pl-field">
+                                <label>Tanggal Sertifikat <span class="required">*</span></label>
+                                <input type="date" class="pelatihan-field" id="pl-tgl-sertifikat" required>
+                            </div>
+                            <div class="pl-field">
+                                <label>Jumlah Jam</label>
+                                <input type="number" class="pelatihan-field" id="pl-jumlah-jam" placeholder="Jumlah jam">
+                            </div>
+                            <div class="pl-field">
+                                <label>Tahun Pelatihan</label>
+                                <input type="number" class="pelatihan-field" id="pl-tahun" placeholder="Tahun">
+                            </div>
+                            <div class="pl-field">
+                                <label>Tempat Pelaksanaan</label>
+                                <input type="text" class="pelatihan-field" id="pl-tempat" placeholder="Tempat pelaksanaan">
+                            </div>
+                            <div class="pl-field">
+                                <label>Biaya</label>
+                                <input type="text" class="pelatihan-field" id="pl-biaya" placeholder="Biaya (Rp)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Kanan: Dokumen -->
+                    <div class="pl-card">
+                        <div class="pl-card-body">
+                            <div class="pl-field pl-file">
+                                <label>Dokumen Sertifikat <span class="required">*</span></label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                            <div class="pl-field pl-file">
+                                <label>Dokumen Surat Tugas</label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                            <div class="pl-field pl-file">
+                                <label>Dokumen Lainnya</label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanPelatihan()"><i class="bi bi-save"></i> Simpan</button>
+            </div>
+        </div>
+
+        <!-- Modal Sinkronisasi Pelatihan (ref screenshot 87) -->
+        <div class="modal fade" id="modal-pelatihan-sync" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="border-radius:8px; border:none;">
+                    <div class="modal-header" style="background:linear-gradient(90deg,#1B2F4B 0%,#2C5282 100%); color:#fff; border:none; border-radius:8px 8px 0 0; padding:1rem 1.5rem;">
+                        <h5 class="modal-title mb-0"><i class="bi bi-cloud-arrow-up me-2"></i>Sinkronisasi Riwayat Pelatihan dari SIKEP ke SIASN</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="padding:2rem 1.5rem; text-align:center;">
+                        <div style="font-size:4rem; color:#10B981; margin-bottom:1rem;"><i class="bi bi-check-circle-fill"></i></div>
+                        <h5 class="fw-bold mb-1" style="color:#1B2F4B;">Sinkronisasi Sukses</h5>
+                        <p class="text-muted mb-3">Data pelatihan telah berhasil disinkronkan ke SIASN.</p>
+                        <div style="background:#F1F4F5; padding:1rem; border-radius:6px; font-size:0.85rem; color:#374151;">
+                            <i class="bi bi-clock me-1"></i> <strong>17 Sep 2026, 15.20 WIB</strong>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border:none; padding:1rem 1.5rem; justify-content:center;">
+                        <button type="button" class="btn btn-teal" data-bs-dismiss="modal"><i class="bi bi-check me-1"></i> Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sertifikasi (ref screenshot 89-90) -->
+    <div id="tab-riwayat-sertifikasi" class="module-view d-none">
+        <!-- LIST -->
+        <div id="sertifikasi-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Riwayat Sertifikasi</div>
+                <div class="dh-right">SHOWING <strong>1-1</strong> OF <strong>1</strong> ITEM.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn bkn-sync" title="Sinkronisasi Data Dengan BKN" onclick="openSertifikasiSyncModal()">Sinkronisasi Data Dengan BKN</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Sertifikasi" onclick="showSertifikasiForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Sertifikasi')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>JENIS SERTIFIKASI</th>
+                            <th>NAMA SERTIFIKASI</th>
+                            <th>INSTITUSI PENYELENGGARA</th>
+                            <th>NOMOR SERTIFIKAT</th>
+                            <th>TANGGAL SERTIFIKAT</th>
+                            <th>MASA BERLAKU</th>
+                            <th>SESUAI DATA BKN</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="da-row-gray">
+                            <td>1</td>
+                            <td>Sertifikasi Keahlian</td>
+                            <td>Analis Sistem Informasi</td>
+                            <td>Badan Nasional Sertifikasi Profesi (BNSP)</td>
+                            <td>SERT-2023-001234</td>
+                            <td>15 Maret 2023</td>
+                            <td>14 Maret 2028</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#sertifikasi-list -->
+
+        <!-- FORM TAMBAH -->
+        <div id="sertifikasi-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showSertifikasiList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Sertifikasi</div></div>
+                <div class="sertifikasi-form-cols">
+                    <!-- Kartu Kiri: Form Fields -->
+                    <div class="sr-card">
+                        <div class="sr-card-body">
+                            <div class="sr-field">
+                                <label>Jenis Sertifikasi <span class="required">*</span></label>
+                                <select class="sertifikasi-field" id="sr-jenis" required><option value="">Pilih Jenis Sertifikasi</option><option value="Sertifikasi Keahlian">Sertifikasi Keahlian</option><option value="Sertifikasi Profesi">Sertifikasi Profesi</option><option value="Sertifikasi Kompetensi">Sertifikasi Kompetensi</option><option value="Sertifikasi Lainnya">Sertifikasi Lainnya</option></select>
+                            </div>
+                            <div class="sr-field">
+                                <label>Nama Sertifikasi <span class="required">*</span></label>
+                                <input type="text" class="sertifikasi-field" id="sr-nama" required placeholder="Nama sertifikasi">
+                            </div>
+                            <div class="sr-field">
+                                <label>Instansi Penyelenggara <span class="required">*</span></label>
+                                <input type="text" class="sertifikasi-field" id="sr-instansi" required placeholder="Instansi penyelenggara">
+                            </div>
+                            <div class="sr-field">
+                                <label>Nomor Sertifikat <span class="required">*</span></label>
+                                <input type="text" class="sertifikasi-field" id="sr-nomor" required placeholder="Nomor sertifikat">
+                            </div>
+                            <div class="sr-field">
+                                <label>Tanggal Sertifikat <span class="required">*</span></label>
+                                <input type="date" class="sertifikasi-field" id="sr-tgl-sertifikat" required>
+                            </div>
+                            <div class="sr-field">
+                                <label>Masa Berlaku (Tahun) <span class="required">*</span></label>
+                                <input type="number" class="sertifikasi-field" id="sr-masa-berlaku" required placeholder="5" min="1" max="20">
+                            </div>
+                            <div class="sr-field">
+                                <label>Tanggal Berakhir <span class="required">*</span></label>
+                                <input type="date" class="sertifikasi-field" id="sr-tgl-berakhir" required>
+                            </div>
+                            <div class="sr-field">
+                                <label>Level/Kualifikasi</label>
+                                <select class="sertifikasi-field" id="sr-level"><option value="">Pilih Level</option><option value="Ahli Muda">Ahli Muda</option><option value="Ahli Madya">Ahli Madya</option><option value="Ahli Utama">Ahli Utama</option></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Kanan: Dokumen -->
+                    <div class="sr-card">
+                        <div class="sr-card-body">
+                            <div class="sr-field sr-file">
+                                <label>Dokumen Sertifikat <span class="required">*</span></label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                            <div class="sr-field sr-file">
+                                <label>Dokumen Kartu Sertifikasi</label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanSertifikasi()"><i class="bi bi-save"></i> Simpan</button>
+            </div>
+        </div>
+
+        <!-- Modal Sinkronisasi Sertifikasi (ref screenshot 90) -->
+        <div class="modal fade" id="modal-sertifikasi-sync" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="border-radius:8px; border:none;">
+                    <div class="modal-header" style="background:linear-gradient(90deg,#1B2F4B 0%,#2C5282 100%); color:#fff; border:none; border-radius:8px 8px 0 0; padding:1rem 1.5rem;">
+                        <h5 class="modal-title mb-0"><i class="bi bi-cloud-arrow-up me-2"></i>Sinkronisasi Riwayat Sertifikasi dari SIKEP ke SIASN</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="padding:2rem 1.5rem; text-align:center;">
+                        <div style="font-size:4rem; color:#10B981; margin-bottom:1rem;"><i class="bi bi-check-circle-fill"></i></div>
+                        <h5 class="fw-bold mb-1" style="color:#1B2F4B;">Sinkronisasi Sukses</h5>
+                        <p class="text-muted mb-3">Data sertifikasi telah berhasil disinkronkan ke SIASN.</p>
+                        <div style="background:#F1F4F5; padding:1rem; border-radius:6px; font-size:0.85rem; color:#374151;">
+                            <i class="bi bi-clock me-1"></i> <strong>17 Sep 2026, 15.25 WIB</strong>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border:none; padding:1rem 1.5rem; justify-content:center;">
+                        <button type="button" class="btn btn-teal" data-bs-dismiss="modal"><i class="bi bi-check me-1"></i> Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SKP / Penilaian (ref screenshot 98-99) -->
+    <div id="tab-riwayat-skp" class="module-view d-none">
+        <!-- LIST -->
+        <div id="skp-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> RIWAYAT SKP</div>
+                <div class="dh-right">SHOWING <strong>1-12</strong> OF <strong>12</strong> ITEMS.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn bkn-sync" title="Sinkronisasi Data Penilaian Periodik dengan E-KINERJA" onclick="openSkpSyncModal()">Sinkronisasi Data Penilaian Periodik dengan E-KINERJA</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah SKP" onclick="showSkpForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('SKP')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>TAHUN SKP</th>
+                            <th>PREDIKAT / NILAI KINERJA PEGAWAI</th>
+                            <th>PEJABAT PENILAI</th>
+                            <th>PENILAIAN PERIODIK</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="da-row-gray">
+                            <td>1</td>
+                            <td>2025</td>
+                            <td><span class="text-success fw-bold">98.50 / SB</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2024</td>
+                            <td><span class="text-success fw-bold">97.20 / SB</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>3</td>
+                            <td>2023</td>
+                            <td><span class="text-success fw-bold">96.80 / SB</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>2022</td>
+                            <td><span class="text-success fw-bold">95.60 / SB</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>5</td>
+                            <td>2021</td>
+                            <td><span class="text-success fw-bold">94.30 / SB</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>2020</td>
+                            <td><span class="text-success fw-bold">93.10 / B</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>7</td>
+                            <td>2019</td>
+                            <td><span class="text-success fw-bold">92.50 / B</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>2018</td>
+                            <td><span class="text-success fw-bold">91.80 / B</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>9</td>
+                            <td>2017</td>
+                            <td><span class="text-success fw-bold">90.20 / B</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>2016</td>
+                            <td><span class="text-success fw-bold">89.60 / B</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>11</td>
+                            <td>2015</td>
+                            <td><span class="text-success fw-bold">88.40 / C</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>2014</td>
+                            <td><span class="text-success fw-bold">87.20 / C</span></td>
+                            <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
+                            <td><span class="text-muted">Belum</span></td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#skp-list -->
+
+        <!-- FORM TAMBAH -->
+        <div id="skp-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showSkpList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah SKP</div></div>
+                <div class="skp-form-cols">
+                    <!-- Kartu Kiri: Form Fields -->
+                    <div class="skp-card">
+                        <div class="skp-card-body">
+                            <div class="skp-field">
+                                <label>Tahun SKP <span class="required">*</span></label>
+                                <select class="skp-field" id="skp-tahun" required><option value="">Pilih Tahun</option></select>
+                            </div>
+                            <div class="skp-field">
+                                <label>Predikat <span class="required">*</span></label>
+                                <select class="skp-field" id="skp-predikat" required><option value="">Pilih Predikat</option><option value="SB">SB (Sangat Baik)</option><option value="B">B (Baik)</option><option value="C">C (Cukup)</option><option value="K">K (Kurang)</option></select>
+                            </div>
+                            <div class="skp-field">
+                                <label>Nilai Kinerja <span class="required">*</span></label>
+                                <input type="number" class="skp-field" id="skp-nilai" required placeholder="0.00" step="0.01" min="0" max="100">
+                            </div>
+                            <div class="skp-field">
+                                <label>Pejabat Penilai <span class="required">*</span></label>
+                                <input type="text" class="skp-field" id="skp-pejabat-penilai" required placeholder="Nama pejabat penilai">
+                            </div>
+                            <div class="skp-field">
+                                <label>NIP Pejabat Penilai</label>
+                                <input type="text" class="skp-field" id="skp-nip-penilai" placeholder="NIP pejabat penilai">
+                            </div>
+                            <div class="skp-field">
+                                <label>Jabatan Pejabat Penilai</label>
+                                <input type="text" class="skp-field" id="skp-jabatan-penilai" placeholder="Jabatan pejabat penilai">
+                            </div>
+                            <div class="skp-field">
+                                <label>Pejabat Atasan Penilai</label>
+                                <input type="text" class="skp-field" id="skp-pejabat-atasan" placeholder="Nama pejabat atasan penilai">
+                            </div>
+                            <div class="skp-field">
+                                <label>Periode Penilaian <span class="required">*</span></label>
+                                <div class="skp-daterange">
+                                    <input type="date" class="skp-field" id="skp-periode-mulai" required>
+                                    <span>s/d</span>
+                                    <input type="date" class="skp-field" id="skp-periode-selesai" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Kanan: Dokumen -->
+                    <div class="skp-card">
+                        <div class="skp-card-body">
+                            <div class="skp-field skp-file">
+                                <label>Dokumen SKP <span class="required">*</span></label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                            <div class="skp-field skp-file">
+                                <label>Dokumen Penilaian Periodik</label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanSkp()"><i class="bi bi-save"></i> Simpan</button>
+            </div>
+        </div>
+
+        <!-- Modal Sinkronisasi SKP (ref screenshot 99) -->
+        <div class="modal fade" id="modal-skp-sync" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="border-radius:8px; border:none;">
+                    <div class="modal-header" style="background:linear-gradient(90deg,#1B2F4B 0%,#2C5282 100%); color:#fff; border:none; border-radius:8px 8px 0 0; padding:1rem 1.5rem;">
+                        <h5 class="modal-title mb-0"><i class="bi bi-cloud-arrow-up me-2"></i>Sinkronisasi Data Penilaian Periodik dari E-KINERJA</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="padding:2rem 1.5rem; text-align:center;">
+                        <div style="font-size:4rem; color:#10B981; margin-bottom:1rem;"><i class="bi bi-check-circle-fill"></i></div>
+                        <h5 class="fw-bold mb-1" style="color:#1B2F4B;">Sinkronisasi Sukses</h5>
+                        <p class="text-muted mb-3">Data penilaian periodik telah berhasil disinkronkan dari E-KINERJA.</p>
+                        <div style="background:#F1F4F5; padding:1rem; border-radius:6px; font-size:0.85rem; color:#374151;">
+                            <i class="bi bi-clock me-1"></i> <strong>21 Sep 2026, 03.10 WIB</strong>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border:none; padding:1rem 1.5rem; justify-content:center;">
+                        <button type="button" class="btn btn-teal" data-bs-dismiss="modal"><i class="bi bi-check me-1"></i> Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IHKP / LHKPN-LHKASN (ref screenshot 134-135) -->
+    <div id="tab-ihkp" class="module-view d-none">
+        <!-- LIST -->
+        <div id="ihkp-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> RIWAYAT LHKPN/LHKASN</div>
+                <div class="dh-right">SHOWING <strong>1-7</strong> OF <strong>7</strong> ITEMS.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn primary" title="Tambah Riwayat LHKPN/LHKASN" onclick="showIhkpForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('IHKP')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>TAHUN</th>
+                            <th>STATUS PELAPORAN</th>
+                            <th>TANGGAL KIRIM LAPORAN</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="da-row-gray">
+                            <td>1</td>
+                            <td>2025</td>
+                            <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
+                            <td>04 Maret 2026</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2024</td>
+                            <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
+                            <td>13 Maret 2025</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>3</td>
+                            <td>2023</td>
+                            <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
+                            <td>09 Januari 2024</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>2022</td>
+                            <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
+                            <td>24 Januari 2023</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>5</td>
+                            <td>2021</td>
+                            <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
+                            <td>06 Januari 2022</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>2020</td>
+                            <td><span class="text-warning fw-bold">Terverifikasi Lengkap</span></td>
+                            <td>11 Agustus 2020</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>7</td>
+                            <td>2020</td>
+                            <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
+                            <td>18 Januari 2021</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#ihkp-list -->
+
+        <!-- FORM TAMBAH -->
+        <div id="ihkp-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showIhkpList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Riwayat LHKPN/LHKASN</div></div>
+                <div class="ihkp-form-cols">
+                    <!-- Kartu Kiri: Form Fields -->
+                    <div class="ihkp-card">
+                        <div class="ihkp-card-body">
+                            <div class="ihkp-field">
+                                <label>Tahun <span class="required">*</span></label>
+                                <select class="ihkp-field" id="ihkp-tahun" required><option value="">Pilih Tahun</option></select>
+                            </div>
+                            <div class="ihkp-field">
+                                <label>Status Pelaporan <span class="required">*</span></label>
+                                <select class="ihkp-field" id="ihkp-status-pelaporan" required><option value="">Pilih Status Pelaporan</option><option value="Sudah Lapor - TePat">Sudah Lapor - TePat</option><option value="Terverifikasi Lengkap">Terverifikasi Lengkap</option><option value="Belum Lapor">Belum Lapor</option></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Kanan: Dokumen -->
+                    <div class="ihkp-card">
+                        <div class="ihkp-card-body">
+                            <div class="ihkp-field">
+                                <label>Tanggal Kirim Laporan <span class="required">*</span></label>
+                                <input type="date" class="ihkp-field" id="ihkp-tgl-kirim" required>
+                            </div>
+                            <div class="ihkp-field ihkp-file">
+                                <label>Dokumen LHKPN/LHKASN <span class="required">*</span></label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanIhkp()"><i class="bi bi-save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cuti / Ijin (ref screenshot 137-139) -->
+    <div id="tab-cuti-ijin" class="module-view d-none">
+        <!-- LIST -->
+        <div id="cuti-ijin-list">
+        <div class="daftar-panel">
+            <div class="daftar-head">
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Riwayat Cuti/Ijin</div>
+                <div class="dh-right">SHOWING <strong>1-5</strong> OF <strong>5</strong> ITEMS.</div>
+            </div>
+            <div class="daftar-note">
+                <span></span>
+                <div class="dn-actions">
+                    <button type="button" class="daftar-btn primary" title="Tambah Cuti/Ijin" onclick="showCutiIjinForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('CutiIjin')"><i class="bi bi-download"></i></button>
+                </div>
+            </div>
+            <div class="daftar-table-wrap">
+                <table class="daftar-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>JENIS CUTI/IJIN</th>
+                            <th>TANGGAL MULAI - SELESAI</th>
+                            <th>JUMLAH HARI</th>
+                            <th>ALASAN</th>
+                            <th>NOMOR SK</th>
+                            <th>TANGGAL SK</th>
+                            <th>STATUS VALIDASI</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="da-row-gray">
+                            <td>1</td>
+                            <td>Cuti Tahunan</td>
+                            <td>01 Januari 2025 - 15 Januari 2025</td>
+                            <td>15</td>
+                            <td>Libur tahunan</td>
+                            <td>123/KEP/2025</td>
+                            <td>20 Desember 2024</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Cuti Sakit</td>
+                            <td>10 Maret 2025 - 12 Maret 2025</td>
+                            <td>3</td>
+                            <td>Sakit</td>
+                            <td>456/KEP/2025</td>
+                            <td>10 Maret 2025</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>3</td>
+                            <td>Cuti Melahirkan</td>
+                            <td>01 Mei 2024 - 31 Juli 2024</td>
+                            <td>92</td>
+                            <td>Melahirkan</td>
+                            <td>789/KEP/2024</td>
+                            <td>15 April 2024</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Cuti Alasan Penting</td>
+                            <td>20 Juni 2024 - 22 Juni 2024</td>
+                            <td>3</td>
+                            <td>Menikah</td>
+                            <td>101/KEP/2024</td>
+                            <td>15 Juni 2024</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                        <tr class="da-row-gray">
+                            <td>5</td>
+                            <td>Ijin Belajar</td>
+                            <td>01 September 2023 - 31 Agustus 2025</td>
+                            <td>730</td>
+                            <td>S2 Manajemen</td>
+                            <td>202/KEP/2023</td>
+                            <td>25 Agustus 2023</td>
+                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div><!-- /#cuti-ijin-list -->
+
+        <!-- FORM TAMBAH -->
+        <div id="cuti-ijin-form" class="d-none">
+            <div class="mini-toolbar mb-3">
+                <button class="mt-btn" onclick="showCutiIjinList()"><i class="bi bi-arrow-left"></i> Kembali</button>
+            </div>
+            <div class="module-detail-panel">
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Cuti/Ijin</div></div>
+                <div class="cuti-ijin-form-cols">
+                    <!-- Kartu Kiri: Form Fields -->
+                    <div class="ci-card">
+                        <div class="ci-card-body">
+                            <div class="ci-field">
+                                <label>Jenis Cuti/Ijin <span class="required">*</span></label>
+                                <select class="cuti-ijin-field" id="ci-jenis" required><option value="">Pilih Jenis Cuti/Ijin</option><option value="Cuti Tahunan">Cuti Tahunan</option><option value="Cuti Sakit">Cuti Sakit</option><option value="Cuti Melahirkan">Cuti Melahirkan</option><option value="Cuti Alasan Penting">Cuti Alasan Penting</option><option value="Cuti Di Luar Tanggungan Negara">Cuti Di Luar Tanggungan Negara</option><option value="Ijin Belajar">Ijin Belajar</option><option value="Ijin Lainnya">Ijin Lainnya</option></select>
+                            </div>
+                            <div class="ci-field">
+                                <label>Tanggal Mulai <span class="required">*</span></label>
+                                <input type="date" class="cuti-ijin-field" id="ci-tgl-mulai" required>
+                            </div>
+                            <div class="ci-field">
+                                <label>Tanggal Selesai <span class="required">*</span></label>
+                                <input type="date" class="cuti-ijin-field" id="ci-tgl-selesai" required>
+                            </div>
+                            <div class="ci-field">
+                                <label>Jumlah Hari <span class="required">*</span></label>
+                                <input type="number" class="cuti-ijin-field" id="ci-jumlah-hari" required placeholder="Jumlah hari" min="1">
+                            </div>
+                            <div class="ci-field">
+                                <label>Alasan <span class="required">*</span></label>
+                                <textarea class="cuti-ijin-field" id="ci-alasan" required placeholder="Alasan cuti/ijin" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Kanan: Dokumen -->
+                    <div class="ci-card">
+                        <div class="ci-card-body">
+                            <div class="ci-field">
+                                <label>Nomor SK <span class="required">*</span></label>
+                                <input type="text" class="cuti-ijin-field" id="ci-nomor-sk" required placeholder="Nomor SK">
+                            </div>
+                            <div class="ci-field">
+                                <label>Tanggal SK <span class="required">*</span></label>
+                                <input type="date" class="cuti-ijin-field" id="ci-tgl-sk" required>
+                            </div>
+                            <div class="ci-field ci-file">
+                                <label>Dokumen SK <span class="required">*</span></label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                            <div class="ci-field ci-file">
+                                <label>Dokumen Pendukung</label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-simpan-green mt-3" onclick="simpanCutiIjin()"><i class="bi bi-save"></i> Simpan</button>
             </div>
         </div>
     </div>
@@ -4173,7 +5181,9 @@ function openModuleView(target){
         'tab-riwayat-pelatihan': 'Detail Pelatihan',
         'tab-riwayat-sertifikasi': 'Detail Sertifikasi',
         'tab-ppn': 'Detail PPN',
-        'tab-pensiun': 'Detail Pensiun'
+        'tab-pensiun': 'Detail Pensiun',
+        'tab-ihkp': 'Detail IHKP',
+        'tab-cuti-ijin': 'Detail Cuti/Ijin'
     };
     var id = target.replace('#','');
     setCrumbDetail(labels[id] || '');
@@ -4197,6 +5207,8 @@ function openModuleView(target){
     if(id === 'tab-riwayat-pendidikan'){ showPendidikanList(true); }
     if(id === 'tab-ppn'){ showPpnList(true); }
     if(id === 'tab-pensiun'){ showPensiunList(true); }
+    if(id === 'tab-ihkp'){ showIhkpList(true); }
+    if(id === 'tab-cuti-ijin'){ showCutiIjinList(true); }
     window.scrollTo({top: 0, behavior:'smooth'});
 }
 
@@ -4514,6 +5526,143 @@ function simpanRiwayatPenghargaan(){
         showRiwayatPenghargaanList();
         showAlert('Riwayat penghargaan baru berhasil disimpan.');
     }
+}
+
+function showPenghargaanList(silent){
+    ['penghargaan-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('penghargaan-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Penghargaan');
+}
+
+function showPenghargaanForm(){
+    ['penghargaan-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('penghargaan-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Penghargaan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Penghargaan</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function openPenghargaanSyncModal(){
+    var modal = new bootstrap.Modal(document.getElementById('modal-penghargaan-sync'));
+    modal.show();
+}
+
+function simpanPenghargaan(){
+    var form = document.getElementById('penghargaan-form');
+    var ok = true;
+    form.querySelectorAll('.penghargaan-field[required]').forEach(function(f){
+        var field = f.closest('.ph-field');
+        if(f.offsetParent === null) return;
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showPenghargaanList();
+    showAlert('Penghargaan baru berhasil disimpan.');
+}
+
+function showIhkpList(silent){
+    ['ihkp-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('ihkp-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat LHKPN/LHKASN');
+}
+
+function showIhkpForm(){
+    ['ihkp-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('ihkp-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">IHKP</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Riwayat LHKPN/LHKASN</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+
+    // Populate Tahun dropdown
+    var tahunSelect = document.getElementById('ihkp-tahun');
+    if(tahunSelect && tahunSelect.options.length <= 1){
+        var currentYear = new Date().getFullYear();
+        for(var y = currentYear; y >= 2010; y--){
+            var opt = document.createElement('option');
+            opt.value = y;
+            opt.textContent = y;
+            tahunSelect.appendChild(opt);
+        }
+    }
+}
+
+function simpanIhkp(){
+    var form = document.getElementById('ihkp-form');
+    var ok = true;
+    form.querySelectorAll('.ihkp-field[required]').forEach(function(f){
+        var field = f.closest('.ihkp-field');
+        if(f.offsetParent === null) return;
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showIhkpList();
+    showAlert('Riwayat LHKPN/LHKASN baru berhasil disimpan.');
+}
+
+function showCutiIjinList(silent){
+    ['cuti-ijin-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('cuti-ijin-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Cuti/Ijin');
+}
+
+function showCutiIjinForm(){
+    ['cuti-ijin-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('cuti-ijin-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Cuti/Ijin</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Cuti/Ijin</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function simpanCutiIjin(){
+    var form = document.getElementById('cuti-ijin-form');
+    var ok = true;
+    form.querySelectorAll('.cuti-ijin-field[required]').forEach(function(f){
+        var field = f.closest('.ci-field');
+        if(f.offsetParent === null) return;
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showCutiIjinList();
+    showAlert('Cuti/Ijin baru berhasil disimpan.');
 }
 
 function showRiwayatPrestasiList(silent){
@@ -5232,6 +6381,193 @@ function simpanPendidikan(){
     if(!ok) return;
     showPendidikanList();
     showAlert('Pendidikan baru berhasil disimpan.');
+}
+
+function showTugasBelajarList(silent){
+    ['tugasbelajar-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('tugasbelajar-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Tugas Belajar');
+}
+
+function showTugasBelajarForm(){
+    ['tugasbelajar-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('tugasbelajar-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Tugas Belajar</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Tugas Belajar</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function simpanTugasBelajar(){
+    var form = document.getElementById('tugasbelajar-form');
+    var ok = true;
+    form.querySelectorAll('.tugasbelajar-field[required]').forEach(function(f){
+        var field = f.closest('.tb-field');
+        if(f.offsetParent === null) return; // skip hidden fields
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showTugasBelajarList();
+    showAlert('Tugas Belajar baru berhasil disimpan.');
+}
+
+function showPelatihanList(silent){
+    ['pelatihan-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('pelatihan-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Pelatihan');
+}
+
+function showPelatihanForm(){
+    ['pelatihan-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('pelatihan-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Pelatihan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Pelatihan</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function openPelatihanSyncModal(){
+    var modal = new bootstrap.Modal(document.getElementById('modal-pelatihan-sync'));
+    modal.show();
+}
+
+function simpanPelatihan(){
+    var form = document.getElementById('pelatihan-form');
+    var ok = true;
+    form.querySelectorAll('.pelatihan-field[required]').forEach(function(f){
+        var field = f.closest('.pl-field');
+        if(f.offsetParent === null) return; // skip hidden fields
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showPelatihanList();
+    showAlert('Pelatihan baru berhasil disimpan.');
+}
+
+function showSertifikasiList(silent){
+    ['sertifikasi-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('sertifikasi-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat Sertifikasi');
+}
+
+function showSertifikasiForm(){
+    ['sertifikasi-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('sertifikasi-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">Sertifikasi</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Sertifikasi</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function openSertifikasiSyncModal(){
+    var modal = new bootstrap.Modal(document.getElementById('modal-sertifikasi-sync'));
+    modal.show();
+}
+
+function simpanSertifikasi(){
+    var form = document.getElementById('sertifikasi-form');
+    var ok = true;
+    form.querySelectorAll('.sertifikasi-field[required]').forEach(function(f){
+        var field = f.closest('.sr-field');
+        if(f.offsetParent === null) return; // skip hidden fields
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showSertifikasiList();
+    showAlert('Sertifikasi baru berhasil disimpan.');
+}
+
+function showSkpList(silent){
+    ['skp-form'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var list = document.getElementById('skp-list');
+    if(list) list.classList.remove('d-none');
+    if(!silent) setCrumbDetail('Riwayat SKP');
+}
+
+function showSkpForm(){
+    ['skp-list'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.classList.add('d-none');
+    });
+    var form = document.getElementById('skp-form');
+    if(form) form.classList.remove('d-none');
+    var el = document.getElementById('crumb-detail');
+    if(el) el.innerHTML = '<span class="cg-seg">SKP</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah SKP</span>';
+    window.scrollTo({top: 0, behavior:'smooth'});
+
+    // Populate Tahun dropdown
+    var tahunSelect = document.getElementById('skp-tahun');
+    if(tahunSelect && tahunSelect.options.length <= 1){
+        var currentYear = new Date().getFullYear();
+        for(var y = currentYear; y >= 2010; y--){
+            var opt = document.createElement('option');
+            opt.value = y;
+            opt.textContent = y;
+            tahunSelect.appendChild(opt);
+        }
+    }
+}
+
+function openSkpSyncModal(){
+    var modal = new bootstrap.Modal(document.getElementById('modal-skp-sync'));
+    modal.show();
+}
+
+function simpanSkp(){
+    var form = document.getElementById('skp-form');
+    var ok = true;
+    form.querySelectorAll('.skp-field[required]').forEach(function(f){
+        var field = f.closest('.skp-field');
+        if(f.offsetParent === null) return; // skip hidden fields
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
+    showSkpList();
+    showAlert('SKP baru berhasil disimpan.');
 }
 
 function showPangkatList(silent){
