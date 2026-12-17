@@ -591,12 +591,13 @@
                 <div class="alamat-card">
                     <div class="af-grid cols-2">
                         <div class="af-field">
-                            <label>Tanggal Menikah</label>
-                            <input type="text" placeholder="Pilih Tanggal">
+                            <label>Tanggal Menikah <span class="required">*</span></label>
+                            <input type="date" class="pasangan-field" id="pg-tgl-menikah" required>
                         </div>
                         <div class="af-field">
-                            <label>Pekerjaan</label>
-                            <select data-edit-col="4">
+                            <label>Pekerjaan <span class="required">*</span></label>
+                            <select class="pasangan-field" id="pg-pekerjaan" required>
+                                <option value="">Pilih Pekerjaan</option>
                                 <option>Bapak/Ibu Rumah Tangga</option>
                                 <option>ASN Instansi Luar</option>
                                 <option>PNS</option>
@@ -610,35 +611,43 @@
                     </div>
                     <div class="af-field">
                         <label>Nama <span class="required">*</span></label>
-                        <input type="text" data-edit-col="1">
+                        <input type="text" class="pasangan-field" id="pg-nama" required placeholder="Nama pasangan">
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Nomor Kartu Suami</label>
-                            <input type="text">
+                            <input type="text" class="pasangan-field" id="pg-nomor-suami" placeholder="No. Kartu Suami">
                         </div>
                         <div class="af-field">
-                            <label>Pasangan Ke</label>
-                            <input type="text">
+                            <label>Pasangan Ke <span class="required">*</span></label>
+                            <input type="number" class="pasangan-field" id="pg-pasangan-ke" required min="1" placeholder="1">
                         </div>
                     </div>
                     <div class="af-grid cols-3">
                         <div class="af-field">
                             <label>Status Perkawinan <span class="required">*</span></label>
-                            <select required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
+                            <select class="pasangan-field" id="pg-status-perkawinan" required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
                         </div>
                         <div class="af-field">
                             <label>Masih Hidup <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select class="pasangan-field" id="pg-masih-hidup" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                         <div class="af-field">
                             <label>Berhak Tunjangan <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select class="pasangan-field" id="pg-berhak-tunjangan" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                     </div>
                     <div class="af-field" style="margin-bottom:0;">
-                        <label>Buku Nikah</label>
-                        <div style="border:1px solid #D1D5DB; border-top:1px solid #1B2F4B; min-height:110px; background:#fff;"></div>
+                        <!-- Upload KTP -->
+                        <div class="ktp-upload">
+                            <label>Upload KTP Pasangan <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada file)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <!-- Upload Buku Nikah -->
+                        <div class="buku-nikah-upload">
+                            <label>Upload Buku Nikah <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada file)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
                     </div>
                 </div>
                 <div class="alamat-card">
@@ -5336,6 +5345,18 @@ function showPasanganList(silent){
 
 function simpanPasangan(){
     var form = document.getElementById('pasangan-form');
+    var ok = true;
+    form.querySelectorAll('.pasangan-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(f.offsetParent === null) return;
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
     if(isEditForm(form)){
         applyEditFormToRow(form);
         resetEditForm(form);

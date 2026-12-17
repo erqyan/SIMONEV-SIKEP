@@ -2452,7 +2452,18 @@
         .ci-field input, .ci-field select, .ci-field textarea { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
         .ci-field input:focus, .ci-field select:focus, .ci-field textarea:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
         .ci-field.ci-file .file-edoc-box { min-height: 140px; margin-top: 0; }
-    </style>
+
+        /* ================= Pasangan (ref screenshot todo) ================= */
+        .ktp-upload { margin-bottom: 1rem; }
+        .ktp-upload label { font-size: 0.82rem; font-weight: 600; color: #374151; display: block; margin-bottom: 6px; }
+        .ktp-upload .file-edoc-box { border: 1px solid #D1D5DB; border-radius: 3px; padding: 1rem; min-height: 110px; background: #fff; transition: border-color 0.2s; }
+        .ktp-upload .file-edoc-box:hover { border-color: #0E7C7B; }
+        .ktp-upload .edoc-empty { color: #6B7280; }
+        .buku-nikah-upload { margin-bottom: 1rem; }
+        .buku-nikah-upload label { font-size: 0.82rem; font-weight: 600; color: #374151; display: block; margin-bottom: 6px; }
+        .buku-nikah-upload .file-edoc-box { border: 1px solid #D1D5DB; border-radius: 3px; padding: 1rem; min-height: 110px; background: #fff; transition: border-color 0.2s; }
+        .buku-nikah-upload .file-edoc-box:hover { border-color: #0E7C7B; }
+        .buku-nikah-upload .edoc-empty { color: #6B7280; }
     @stack('styles')
 </head>
 <body>
