@@ -3,10 +3,10 @@
 @section('title', 'Riwayat Pembaruan Data SIKEP (Audit Trail)')
 
 @section('content')
-<div class="container-fluid px-0" style="max-width: 100%; overflow-x: hidden;">
+<div class="container-fluid px-0" style="max-width: 100%; overflow-x: auto;">
 
     <!-- Page Header (like dashboard profile-banner) -->
-    <div class="profile-banner" style="background: linear-gradient(135deg, var(--ma-dark) 0%, var(--ma-navy) 60%, var(--ma-teal-deep) 100%); max-width: 100%;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, var(--ma-dark) 0%, var(--ma-navy) 60%, var(--ma-teal-deep) 100%); max-width: 100%; overflow-x: auto;">
         <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
             <div class="bp-photo" style="width:62px; height:62px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:#1B2F4B; border:2px solid rgba(255,255,255,0.35); flex-shrink: 0;">
                 <i class="bi bi-graph-up-arrow"></i>
@@ -34,9 +34,12 @@
                 <h2 class="h5 fw-bold mb-0" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Riwayat Pembaruan Data SIKEP <span class="badge-code badge badge-status ms-2">Audit Trail</span></h2>
                 <small class="text-muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: 100%;">Catatan kronologis mutasi &amp; perubahan data kepegawaian beserta dokumen pendukung sah</small>
             </div>
-            <div class="right" style="flex-shrink: 0;">
-                <button class="btn-tool" onclick="alert('Log audit trail berhasil diekspor.');">
-                    <i class="bi bi-file-earmark-excel"></i> Ekspor Log Excel
+            <div class="right" style="flex-shrink: 0; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                <button class="btn-tool" onclick="exportPembaruanExcel()" title="Ekspor data rekapitulasi pembaruan ke Excel">
+                    <i class="bi bi-file-earmark-excel"></i> Ekspor Rekap Excel
+                </button>
+                <button class="btn-tool" onclick="exportAuditTrailExcel()" title="Ekspor audit trail lengkap ke Excel">
+                    <i class="bi bi-file-earmark-spreadsheet"></i> Ekspor Audit Trail
                 </button>
                 <span class="period-pill">Semester I 2026</span>
             </div>
@@ -168,7 +171,7 @@
             </div>
         </div>
         <div class="table-responsive" style="max-width: 100%; overflow-x: auto;">
-            <table class="table table-custom mb-0" style="min-width: 800px;">
+            <table class="table table-custom mb-0" style="min-width: 100%; width: 100%;">
                 <thead>
                     <tr>
                         <th style="width:45px;">No</th>
@@ -463,6 +466,118 @@ function updateChartPeriod(period) {
         ds.data = md.datasets[i].data;
     });
     chartModulTrend.update();
+}
+
+// Export rekapitulasi data pembaruan ke Excel
+function exportPembaruanExcel() {
+    const wb = XLSX.utils.book_new();
+    const today = new Date().toISOString().split('T')[0];
+
+    // Sheet 1: KPI Summary
+    const kpiData = [
+        ['Rekapitulasi Pembaruan Data SIKEP', '', '', ''],
+        ['Periode', 'Semester I 2026', '', ''],
+        ['Tanggal Ekspor', today, '', ''],
+        ['', '', '', ''],
+        ['Indikator', 'Jumlah', 'Persentase', 'Keterangan'],
+        ['Total Pembaruan Tercatat', 28, '100%', 'Semua modul'],
+        ['Diverifikasi Pimpinan', 22, '79%', 'Sudah diverifikasi'],
+        ['Menunggu Verifikasi', 6, '21%', 'Dalam antrean reviewer'],
+        ['', '', '', ''],
+    ];
+    const wsKpi = XLSX.utils.aoa_to_sheet(kpiData);
+    wsKpi['!cols'] = [{wch: 30}, {wch: 15}, {wch: 15}, {wch: 30}];
+    XLSX.utils.book_append_sheet(wb, wsKpi, 'Ringkasan KPI');
+
+    // Sheet 2: Pembaruan per Modul (6 Bulan)
+    const modulLabels = chartData.labels6;
+    const modulKeys = Object.keys(chartData.modul);
+    const modulHeader = ['Bulan', ...modulKeys, 'Total'];
+    const modulRows = [modulHeader];
+    
+    for (let i = 0; i < modulLabels.length; i++) {
+        const row = [modulLabels[i]];
+        let total = 0;
+        modulKeys.forEach(key => {
+            const val = chartData.modul[key].data6[i];
+            row.push(val);
+            total += val;
+        });
+        row.push(total);
+        modulRows.push(row);
+    }
+    // Add total row
+    const totalRow = ['Total'];
+    modulKeys.forEach(key => {
+        totalRow.push(chartData.modul[key].data6.reduce((a,b) => a+b, 0));
+    });
+    totalRow.push(modulKeys.reduce((sum, key) => sum + chartData.modul[key].data6.reduce((a,b) => a+b, 0), 0));
+    modulRows.push(totalRow);
+
+    const wsModul = XLSX.utils.aoa_to_sheet(modulRows);
+    wsModul['!cols'] = Array(modulKeys.length + 2).fill({wch: 15});
+    XLSX.utils.book_append_sheet(wb, wsModul, 'Pembaruan per Modul');
+
+    // Sheet 3: Status Verifikasi Bulanan
+    const verifHeader = ['Bulan', 'Diverifikasi', 'Menunggu', 'Ditolak', 'Total'];
+    const verifRows = [verifHeader];
+    for (let i = 0; i < chartData.labels6.length; i++) {
+        const d = chartData.verif.diverifikasi[i];
+        const m = chartData.verif.menunggu[i];
+        const t = chartData.verif.ditolak[i];
+        verifRows.push([chartData.labels6[i], d, m, t, d + m + t]);
+    }
+    verifRows.push(['Total',
+        chartData.verif.diverifikasi.reduce((a,b) => a+b, 0),
+        chartData.verif.menunggu.reduce((a,b) => a+b, 0),
+        chartData.verif.ditolak.reduce((a,b) => a+b, 0),
+        chartData.verif.diverifikasi.reduce((a,b) => a+b, 0) +
+        chartData.verif.menunggu.reduce((a,b) => a+b, 0) +
+        chartData.verif.ditolak.reduce((a,b) => a+b, 0)
+    ]);
+
+    const wsVerif = XLSX.utils.aoa_to_sheet(verifRows);
+    wsVerif['!cols'] = [{wch: 15}, {wch: 15}, {wch: 15}, {wch: 15}, {wch: 15}];
+    XLSX.utils.book_append_sheet(wb, wsVerif, 'Status Verifikasi');
+
+    // Sheet 4: Rata-rata Waktu Verifikasi
+    const avgHeader = ['Bulan', 'Rata-rata Waktu (Hari)'];
+    const avgRows = [avgHeader];
+    chartData.labels6.forEach((label, i) => {
+        avgRows.push([label, chartData.avgVerif[i]]);
+    });
+    avgRows.push(['Rata-rata Keseluruhan', (chartData.avgVerif.reduce((a,b) => a+b, 0) / chartData.avgVerif.length).toFixed(1)]);
+
+    const wsAvg = XLSX.utils.aoa_to_sheet(avgRows);
+    wsAvg['!cols'] = [{wch: 20}, {wch: 25}];
+    XLSX.utils.book_append_sheet(wb, wsAvg, 'Waktu Verifikasi');
+
+    XLSX.writeFile(wb, `Rekap_Pembaruan_SIKEP_${today}.xlsx`);
+    showAlert('Rekapitulasi pembaruan berhasil diekspor ke Excel.');
+}
+
+// Export audit trail lengkap ke Excel
+function exportAuditTrailExcel() {
+    const wb = XLSX.utils.book_new();
+    const today = new Date().toISOString().split('T')[0];
+
+    // Sample audit trail data (in real app, fetch from server)
+    const auditData = [
+        ['No', 'Pegawai Terkait', 'NIP', 'Bidang Data', 'Nilai Data Lama', 'Nilai Data Baru', 'Dasar Dokumen / SK', 'Petugas', 'Tanggal', 'Status'],
+        [1, 'Ahmad Fauzi, S.H.', '198504122011011003', 'Pendidikan Formal', 'S1 Hukum', 'S2 Magister Hukum', 'SK Pencantuman Gelar BKN No: 128/PG/BKN/2026', 'Admin Kepegawaian', '18 Okt 2026, 10:15 WIB', 'Diajukan'],
+        [2, 'Budi Santoso, S.H., M.H.', '198003112006041008', 'Data Pokok / Pasangan', '3201xxxxxxxx00 (14 Digit)', '3201025508820002 (16 Digit)', 'e-KTP & Kartu Keluarga Kec. Cibinong No: 3201/KK/2024', 'Operator SIKEP', '15 Okt 2026, 14:40 WIB', 'Diverifikasi'],
+        [3, 'Siti Aminah, A.Md.', '199009182015032004', 'Pangkat / Golongan', 'TMT 01/10/2024', 'TMT 01/04/2024', 'SK Kenaikan Pangkat BKN No: 00452/BKN/KP/2024', 'Admin Kepegawaian', '13 Okt 2026, 09:20 WIB', 'Diverifikasi'],
+        [4, 'Hendrawan, S.Kom.', '199305142019031005', 'Pelatihan & Diklat', '(Kosong / Belum Ada)', 'Diklat Cyber Security BSSN', 'Sertifikat Pusdiklat MA No: STTPL-892/MA/2026', 'Admin Kepegawaian', '11 Okt 2026, 11:05 WIB', 'Diverifikasi'],
+    ];
+
+    const wsAudit = XLSX.utils.aoa_to_sheet(auditData);
+    wsAudit['!cols'] = [
+        {wch: 5}, {wch: 25}, {wch: 22}, {wch: 25}, {wch: 30}, {wch: 30}, {wch: 40}, {wch: 20}, {wch: 22}, {wch: 15}
+    ];
+    XLSX.utils.book_append_sheet(wb, wsAudit, 'Audit Trail');
+
+    XLSX.writeFile(wb, `Audit_Trail_SIKEP_${today}.xlsx`);
+    showAlert('Audit trail lengkap berhasil diekspor ke Excel.');
 }
 
 document.addEventListener('DOMContentLoaded', initCharts);
