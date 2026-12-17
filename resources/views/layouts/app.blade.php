@@ -478,6 +478,12 @@
             transition: all 0.3s ease;
             box-shadow: 4px 0 16px rgba(0, 0, 0, 0.12);
             overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        #sidebar::-webkit-scrollbar {
+            display: none;
         }
 
         /* User card at top of sidebar */
@@ -2326,6 +2332,32 @@
         .nip-select.invalid { border-color: #DC2626; }
         .ferror-red { color: #DC2626; font-size: 0.8rem; font-weight: 600; margin-top: 4px; }
         .nip-sk-box { border: 1px solid #D1D5DB; border-radius: 3px; min-height: 230px; background: #FFFFFF; }
+
+        /* ================= Pendidikan (ref 76-79) ================= */
+        .pendidikan-form-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+        @media (max-width: 991.98px) { .pendidikan-form-cols { grid-template-columns: 1fr; } }
+        .pf-card { background: #FFFFFF; border: 1px solid #D9E2E6; border-radius: 4px; overflow: hidden; }
+        .pf-card-head { background: #F8FAFB; padding: 0.75rem 1rem; border-bottom: 1px solid #D9E2E6; font-size: 0.88rem; font-weight: 700; color: #0E7C7B; text-transform: uppercase; letter-spacing: 0.5px; }
+        .pf-card-body { padding: 1.25rem; }
+        .pf-grid { display: grid; gap: 1.25rem; }
+        .pf-grid-2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 575.98px) { .pf-grid-2 { grid-template-columns: 1fr; } }
+        .pf-field { display: flex; flex-direction: column; gap: 6px; }
+        .pf-field label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+        .pf-field label .required { color: #DC2626; }
+        .pf-field input, .pf-field select { width: 100%; padding: 0.45rem 0.75rem; border: 1px solid #D1D5DB; border-radius: 3px; font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+        .pf-field input:focus, .pf-field select:focus { border-color: #0E7C7B; box-shadow: 0 0 0 2px rgba(14,124,123,0.1); }
+        .pf-input-wrap { display: flex; align-items: stretch; gap: 0; }
+        .pf-input-wrap input, .pf-input-wrap select { border-radius: 3px 0 0 3px; }
+        .pf-btn-pilih, .pf-btn-clear { border: 1px solid #D1D5DB; border-left: none; background: #F3F4F6; padding: 0 0.75rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; border-radius: 0 3px 3px 0; }
+        .pf-btn-pilih:hover, .pf-btn-clear:hover { background: #E5E7EB; }
+        .pf-field.pf-file .file-edoc-box { min-height: 140px; margin-top: 0; }
+
+        /* BKN buttons in Pendidikan list */
+        .daftar-btn.bkn-check { background: #ECFDF5; border-color: #10B981; color: #047857; }
+        .daftar-btn.bkn-check:hover { background: #D1FAE5; }
+        .daftar-btn.bkn-sync { background: #EFF6FF; border-color: #3B82F6; color: #1E40AF; }
+        .daftar-btn.bkn-sync:hover { background: #DBEAFE; }
     </style>
     @stack('styles')
 </head>

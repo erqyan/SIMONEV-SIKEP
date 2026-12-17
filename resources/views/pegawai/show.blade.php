@@ -3840,18 +3840,20 @@
         </div>
     </div>
 
-    <!-- Pendidikan -->
+    <!-- Pendidikan (ref screenshot 76-79) -->
     <div id="tab-riwayat-pendidikan" class="module-view d-none">
         <!-- LIST -->
         <div id="pendidikan-list">
         <div class="daftar-panel">
             <div class="daftar-head">
-                <div class="dh-left"><i class="bi bi-list-ul"></i> Pendidikan</div>
+                <div class="dh-left"><i class="bi bi-list-ul"></i> Riwayat Pendidikan</div>
                 <div class="dh-right">SHOWING <strong>0-0</strong> OF <strong>0</strong> ITEM.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
+                    <button type="button" class="daftar-btn bkn-check" title="Check Data di BKN" onclick="checkDataBKN('Pendidikan')">Check Data di BKN</button>
+                    <button type="button" class="daftar-btn bkn-sync" title="Sinkronisasi Data Dengan BKN" onclick="sinkronDataBKN('Pendidikan')">Sinkronisasi Data Dengan BKN</button>
                     <button type="button" class="daftar-btn primary" title="Tambah Pendidikan" onclick="showPendidikanForm()"><i class="bi bi-plus"></i></button>
                     <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Pendidikan')"><i class="bi bi-download"></i></button>
@@ -3863,19 +3865,18 @@
                         <tr>
                             <th>NO</th>
                             <th>TINGKAT PENDIDIKAN</th>
+                            <th>LEMBAGA PENDIDIKAN</th>
                             <th>JURUSAN</th>
-                            <th>NAMA SEKOLAH/PT</th>
-                            <th>TANGGAL IJAZAH</th>
-                            <th>NOMOR IJAZAH</th>
-                            <th>NOMOR SK</th>
-                            <th>TANGGAL SK</th>
-                            <th>PEJABAT PENETAP</th>
+                            <th>TANGGAL LIAZAH</th>
+                            <th>GELAR DEPAN</th>
+                            <th>GELAR BELAKANG</th>
+                            <th>SESUAI DATA BKN</th>
                             <th>STATUS VALIDASI</th>
                             <th>AKSI</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td colspan="11">Tidak ada data yang ditemukan.</td></tr>
+                        <tr><td colspan="10">Tidak ada data yang ditemukan.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -3889,33 +3890,68 @@
             </div>
             <div class="module-detail-panel">
                 <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah Pendidikan</div></div>
-                <div class="alamat-form-cols">
-                    <div class="alamat-card">
-                        <div class="af-field"><label>TINGKAT PENDIDIKAN <span class="required">*</span></label><select class="pendidikan-field" id="pendidikan-tingkat" required onchange="togglePendidikanFields()"><option value="">Pilih Tingkat Pendidikan</option><option value="SD">SD</option><option value="SMP">SMP</option><option value="SMA">SMA</option><option value="D1">D1</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option></select></div>
-                        <div class="af-field"><label>JURUSAN <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
-                        <div class="af-field"><label>NAMA SEKOLAH/PT <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
-                        <div class="af-field"><label>TANGGAL IJAZAH <span class="required">*</span></label><input type="date" class="pendidikan-field" required></div>
-                        <div class="af-field"><label>NOMOR IJAZAH <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
-                        <div class="af-field" id="pendidikan-nomor-sk-wrap"><label>NOMOR SK <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
-                        <div class="af-field" id="pendidikan-tanggal-sk-wrap"><label>TANGGAL SK <span class="required">*</span></label><input type="date" class="pendidikan-field" required></div>
-                        <div class="af-field" id="pendidikan-pejabat-wrap" style="display:none;"><label>PEJABAT PENETAP <span class="required">*</span></label><input type="text" class="pendidikan-field" required></div>
+                <div class="pendidikan-form-cols">
+                    <!-- Kartu Kiri: PENDIDIKAN -->
+                    <div class="pf-card">
+                        <div class="pf-card-head">PENDIDIKAN</div>
+                        <div class="pf-card-body">
+                            <div class="pf-field">
+                                <label>Flag Pendidikan CPNS/PPPK</label>
+                                <div class="pf-input-wrap"><input type="text" class="pendidikan-field" placeholder="Bukan" readonly><button type="button" class="pf-btn-pilih">Bukan</button></div>
+                            </div>
+                            <div class="pf-grid pf-grid-2">
+                                <div class="pf-field">
+                                    <label>Tingkat Pendidikan <span class="required">*</span></label>
+                                    <select class="pendidikan-field" id="pendidikan-tingkat" required onchange="togglePendidikanFields()"><option value="">Pilih Tingkat Pendidikan</option><option value="SD">SD</option><option value="SMP">SMP</option><option value="SMA">SMA</option><option value="D1">D1</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option></select>
+                                </div>
+                                <div class="pf-field">
+                                    <label>Tahun Lulus <span class="required">*</span></label>
+                                    <div class="pf-input-wrap"><select class="pendidikan-field" id="pendidikan-tahun" required><option value="">Pilih Tahun</option></select><button type="button" class="pf-btn-clear">×</button></div>
+                                </div>
+                                <div class="pf-field">
+                                    <label>Negara <span class="required">*</span></label>
+                                    <div class="pf-input-wrap"><select class="pendidikan-field" required><option value="Indonesia">Indonesia</option></select><button type="button" class="pf-btn-clear">×</button></div>
+                                </div>
+                                <div class="pf-field">
+                                    <label>Nama Sekolah</label>
+                                    <input type="text" class="pendidikan-field" placeholder="Nama sekolah / perguruan tinggi">
+                                </div>
+                                <div class="pf-field">
+                                    <label>Nomor Ijazah</label>
+                                    <input type="text" class="pendidikan-field" placeholder="Nomor ijazah">
+                                </div>
+                                <div class="pf-field">
+                                    <label>Nama Rektor / Kepala Instansi</label>
+                                    <input type="text" class="pendidikan-field" placeholder="Nama rektor atau kepala instansi">
+                                </div>
+                                <div class="pf-field">
+                                    <label>Tanggal Ijazah</label>
+                                    <input type="date" class="pendidikan-field">
+                                </div>
+                                <div class="pf-field pf-file">
+                                    <label>Dokumen Ijazah</label>
+                                    <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="alamat-card">
-                        <div class="af-field">
-                            <label>IJAZAH <span class="required">*</span></label>
-                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
-                        </div>
-                        <div class="af-field">
-                            <label>TRANSKRIP NILAI <span class="required">*</span></label>
-                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
-                        </div>
-                        <div class="af-field">
-                            <label>SK <span class="required">*</span></label>
-                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
-                        </div>
-                        <div class="af-field">
-                            <label>SK LAINNYA <span class="required">*</span></label>
-                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+
+                    <!-- Kartu Kanan: PENCANTUMAN GELAR -->
+                    <div class="pf-card">
+                        <div class="pf-card-head">PENCANTUMAN GELAR</div>
+                        <div class="pf-card-body">
+                            <div class="pf-field">
+                                <label>Nomor Surat Pencantuman Gelar BKN</label>
+                                <input type="text" class="pendidikan-field" placeholder="Nomor surat pencantuman gelar BKN">
+                            </div>
+                            <div class="pf-field">
+                                <label>Tanggal Pencantuman Gelar</label>
+                                <input type="date" class="pendidikan-field">
+                            </div>
+                            <div class="pf-field pf-file">
+                                <label>Dokumen Pencantuman Gelar</label>
+                                <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -5151,25 +5187,40 @@ function showPendidikanForm(){
     var el = document.getElementById('crumb-detail');
     if(el) el.innerHTML = '<span class="cg-seg">Pendidikan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Pendidikan</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
+
+    // Populate Tahun Lulus dropdown
+    var tahunSelect = document.getElementById('pendidikan-tahun');
+    if(tahunSelect && tahunSelect.options.length <= 1){
+        var currentYear = new Date().getFullYear();
+        for(var y = currentYear; y >= 1950; y--){
+            var opt = document.createElement('option');
+            opt.value = y;
+            opt.textContent = y;
+            tahunSelect.appendChild(opt);
+        }
+    }
+}
+
+function checkDataBKN(modul){
+    showAlert('Memeriksa data ' + modul + ' di BKN...');
+    setTimeout(function(){ showAlert('Check data BKN selesai.'); }, 1500);
+}
+
+function sinkronDataBKN(modul){
+    showAlert('Menyinkronkan data ' + modul + ' dengan BKN...');
+    setTimeout(function(){ showAlert('Sinkronisasi data BKN selesai.'); }, 1500);
 }
 
 function togglePendidikanFields(){
-    var tingkat = document.getElementById('pendidikan-tingkat').value;
-    var nomorSkWrap = document.getElementById('pendidikan-nomor-sk-wrap');
-    var tanggalSkWrap = document.getElementById('pendidikan-tanggal-sk-wrap');
-    var pejabatWrap = document.getElementById('pendidikan-pejabat-wrap');
-    // Untuk S1, S2, S3, D4: tampilkan Nomor SK, Tanggal SK, Pejabat Penetap
-    var showExtra = ['S1','S2','S3','D4'].includes(tingkat);
-    if(nomorSkWrap) nomorSkWrap.style.display = showExtra ? 'block' : 'none';
-    if(tanggalSkWrap) tanggalSkWrap.style.display = showExtra ? 'block' : 'none';
-    if(pejabatWrap) pejabatWrap.style.display = showExtra ? 'block' : 'none';
+    // New form (ref 79) doesn't have dynamic fields like old version
+    // Function kept for compatibility if needed
 }
 
 function simpanPendidikan(){
     var form = document.getElementById('pendidikan-form');
     var ok = true;
     form.querySelectorAll('.pendidikan-field[required]').forEach(function(f){
-        var field = f.closest('.af-field');
+        var field = f.closest('.pf-field');
         if(f.offsetParent === null) return; // skip hidden fields
         if(!f.value){
             field.classList.add('invalid-field');
