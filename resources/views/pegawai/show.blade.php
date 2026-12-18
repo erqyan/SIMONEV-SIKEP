@@ -52,39 +52,39 @@
     <div class="section-module" id="module-data-pokok">
         <h2>Data Pokok</h2>
         <div class="module-grid">
-            <a class="module-item" href="#tab-biodata">
+            <a class="module-item" href="#tab-biodata" onclick="event.preventDefault(); openModuleView('#tab-biodata'); history.pushState(null, '', '#tab-biodata');">
                 <div class="mi-icon"><i class="bi bi-file-earmark-person"></i><span class="mi-badge">2</span></div>
                 <div class="mi-label">Biodata</div>
             </a>
-            <a class="module-item" href="#tab-alamat">
+            <a class="module-item" href="#tab-alamat" onclick="event.preventDefault(); openModuleView('#tab-alamat'); history.pushState(null, '', '#tab-alamat');">
                 <div class="mi-icon"><i class="bi bi-house-heart"></i></div>
                 <div class="mi-label">Alamat</div>
             </a>
-            <a class="module-item" href="#tab-kartu">
+            <a class="module-item" href="#tab-kartu" onclick="event.preventDefault(); openModuleView('#tab-kartu'); history.pushState(null, '', '#tab-kartu');">
                 <div class="mi-icon"><i class="bi bi-clipboard2-pulse"></i></div>
                 <div class="mi-label">Kartu</div>
             </a>
-            <a class="module-item" href="#tab-pasangan">
+            <a class="module-item" href="#tab-pasangan" onclick="event.preventDefault(); openModuleView('#tab-pasangan'); history.pushState(null, '', '#tab-pasangan');">
                 <div class="mi-icon"><i class="bi bi-people-fill"></i></div>
                 <div class="mi-label">Pasangan</div>
             </a>
-            <a class="module-item" href="#tab-anak">
+            <a class="module-item" href="#tab-anak" onclick="event.preventDefault(); openModuleView('#tab-anak'); history.pushState(null, '', '#tab-anak');">
                 <div class="mi-icon"><i class="bi bi-people"></i></div>
                 <div class="mi-label">Anak</div>
             </a>
-            <a class="module-item" href="#tab-orangtua">
+            <a class="module-item" href="#tab-orangtua" onclick="event.preventDefault(); openModuleView('#tab-orangtua'); history.pushState(null, '', '#tab-orangtua');">
                 <div class="mi-icon"><i class="bi bi-person-lines-fill"></i></div>
                 <div class="mi-label">Orang Tua</div>
             </a>
-            <a class="module-item" href="#tab-saudara">
+            <a class="module-item" href="#tab-saudara" onclick="event.preventDefault(); openModuleView('#tab-saudara'); history.pushState(null, '', '#tab-saudara');">
                 <div class="mi-icon"><i class="bi bi-diagram-3-fill"></i></div>
                 <div class="mi-label">Saudara</div>
             </a>
-            <a class="module-item" href="#tab-perubahan-nip">
+            <a class="module-item" href="#tab-perubahan-nip" onclick="event.preventDefault(); openModuleView('#tab-perubahan-nip'); history.pushState(null, '', '#tab-perubahan-nip');">
                 <div class="mi-icon"><i class="bi bi-credit-card-2-front"></i></div>
                 <div class="mi-label">Perubahan NIP</div>
             </a>
-            <a class="module-item" href="#tab-perubahan-nama">
+            <a class="module-item" href="#tab-perubahan-nama" onclick="event.preventDefault(); openModuleView('#tab-perubahan-nama'); history.pushState(null, '', '#tab-perubahan-nama');">
                 <div class="mi-icon"><i class="bi bi-person-badge"></i></div>
                 <div class="mi-label">Perubahan Nama</div>
             </a>
@@ -95,31 +95,31 @@
     <div class="section-module" id="module-riwayat">
         <h2>Riwayat Pekerjaan</h2>
         <div class="module-grid">
-            <a class="module-item" href="#tab-cpns">
+            <a class="module-item" href="#tab-cpns" onclick="event.preventDefault(); openModuleView('#tab-cpns'); history.pushState(null, '', '#tab-cpns');">
                 <div class="mi-icon"><i class="bi bi-person-vcard"></i></div>
                 <div class="mi-label">CPNS</div>
             </a>
-            <a class="module-item" href="#tab-pns">
+            <a class="module-item" href="#tab-pns" onclick="event.preventDefault(); openModuleView('#tab-pns'); history.pushState(null, '', '#tab-pns');">
                 <div class="mi-icon"><i class="bi bi-person-check"></i></div>
                 <div class="mi-label">PNS</div>
             </a>
-            <a class="module-item" href="#tab-pangkat">
+            <a class="module-item" href="#tab-pangkat" onclick="event.preventDefault(); openModuleView('#tab-pangkat'); history.pushState(null, '', '#tab-pangkat');">
                 <div class="mi-icon"><i class="bi bi-person-bounding-box"></i></div>
                 <div class="mi-label">Pangkat</div>
             </a>
-            <a class="module-item" href="#tab-jabatan">
+            <a class="module-item" href="#tab-jabatan" onclick="event.preventDefault(); openModuleView('#tab-jabatan'); history.pushState(null, '', '#tab-jabatan');">
                 <div class="mi-icon"><i class="bi bi-person-lines-fill" style="position:relative;"><span class="mi-badge" style="position:absolute;top:-8px;left:100%;margin-left:-4px;">2</span></i></div>
                 <div class="mi-label">Jabatan</div>
             </a>
-            <a class="module-item" href="#tab-kgb">
+            <a class="module-item" href="#tab-kgb" onclick="event.preventDefault(); openModuleView('#tab-kgb'); history.pushState(null, '', '#tab-kgb');">
                 <div class="mi-icon"><i class="bi bi-cash-stack" style="color:#0EA5E9;"></i></div>
                 <div class="mi-label">KGB</div>
             </a>
-            <a class="module-item" href="#tab-ppn">
+            <a class="module-item" href="#tab-ppn" onclick="event.preventDefault(); openModuleView('#tab-ppn'); history.pushState(null, '', '#tab-ppn');">
                 <div class="mi-icon"><i class="bi bi-clipboard2-check"></i></div>
                 <div class="mi-label">Persetujuan Menjadi Tenaga Teknis</div>
             </a>
-            <a class="module-item" href="#tab-pensiun">
+            <a class="module-item" href="#tab-pensiun" onclick="event.preventDefault(); openModuleView('#tab-pensiun'); history.pushState(null, '', '#tab-pensiun');">
                 <div class="mi-icon"><i class="bi bi-person-walking"></i></div>
                 <div class="mi-label">Pensiun/Berhenti</div>
             </a>
@@ -129,23 +129,23 @@
     <div class="section-module" id="module-pengembangan">
         <h2>Pengembangan Kompetensi</h2>
         <div class="module-grid">
-            <a class="module-item" href="#tab-riwayat-pengembangan">
+            <a class="module-item" href="#tab-riwayat-pengembangan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-pengembangan'); history.pushState(null, '', '#tab-riwayat-pengembangan');">
                 <div class="mi-icon"><i class="bi bi-graph-up-arrow"></i></div>
                 <div class="mi-label">Pengembangan Kompetensi</div>
             </a>
-            <a class="module-item" href="#tab-riwayat-pendidikan">
+            <a class="module-item" href="#tab-riwayat-pendidikan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-pendidikan'); history.pushState(null, '', '#tab-riwayat-pendidikan');">
                 <div class="mi-icon"><i class="bi bi-book-fill"></i></div>
                 <div class="mi-label">Pendidikan</div>
             </a>
-            <a class="module-item" href="#tab-riwayat-tugas-belajar">
+            <a class="module-item" href="#tab-riwayat-tugas-belajar" onclick="event.preventDefault(); openModuleView('#tab-riwayat-tugas-belajar'); history.pushState(null, '', '#tab-riwayat-tugas-belajar');">
                 <div class="mi-icon"><i class="bi bi-mortarboard-fill"></i></div>
                 <div class="mi-label">Tugas Belajar</div>
             </a>
-            <a class="module-item" href="#tab-riwayat-pelatihan">
+            <a class="module-item" href="#tab-riwayat-pelatihan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-pelatihan'); history.pushState(null, '', '#tab-riwayat-pelatihan');">
                 <div class="mi-icon"><i class="bi bi-calendar-event"></i></div>
                 <div class="mi-label">Pelatihan</div>
             </a>
-            <a class="module-item" href="#tab-riwayat-sertifikasi">
+            <a class="module-item" href="#tab-riwayat-sertifikasi" onclick="event.preventDefault(); openModuleView('#tab-riwayat-sertifikasi'); history.pushState(null, '', '#tab-riwayat-sertifikasi');">
                 <div class="mi-icon"><i class="bi bi-badge-tm-fill"></i></div>
                 <div class="mi-label">Sertifikasi</div>
             </a>
@@ -156,11 +156,11 @@
     <div class="section-module" id="module-penilaian">
         <h2>Penilaian</h2>
         <div class="module-grid">
-            <a class="module-item" href="#tab-riwayat-skp">
+            <a class="module-item" href="#tab-riwayat-skp" onclick="event.preventDefault(); openModuleView('#tab-riwayat-skp'); history.pushState(null, '', '#tab-riwayat-skp');">
                 <div class="mi-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
                 <div class="mi-label">SKP</div>
             </a>
-            <a class="module-item" href="#tab-riwayat-penghargaan">
+            <a class="module-item" href="#tab-riwayat-penghargaan" onclick="event.preventDefault(); openModuleView('#tab-riwayat-penghargaan'); history.pushState(null, '', '#tab-riwayat-penghargaan');">
                 <div class="mi-icon"><i class="bi bi-trophy-fill"></i></div>
                 <div class="mi-label">Penghargaan</div>
             </a>
@@ -171,11 +171,11 @@
     <div class="section-module" id="module-lain-lain">
         <h2>Lain-lain</h2>
         <div class="module-grid">
-            <a class="module-item" href="#tab-ihkp">
+            <a class="module-item" href="#tab-ihkp" onclick="event.preventDefault(); openModuleView('#tab-ihkp'); history.pushState(null, '', '#tab-ihkp');">
                 <div class="mi-icon"><i class="bi bi-shield-exclamation"></i></div>
                 <div class="mi-label">Ihkp</div>
             </a>
-            <a class="module-item" href="#tab-cuti-ijin">
+            <a class="module-item" href="#tab-cuti-ijin" onclick="event.preventDefault(); openModuleView('#tab-cuti-ijin'); history.pushState(null, '', '#tab-cuti-ijin');">
                 <div class="mi-icon"><i class="bi bi-calendar-x-fill"></i></div>
                 <div class="mi-label">Cuti/Ijin</div>
             </a>
@@ -591,12 +591,13 @@
                 <div class="alamat-card">
                     <div class="af-grid cols-2">
                         <div class="af-field">
-                            <label>Tanggal Menikah</label>
-                            <input type="text" placeholder="Pilih Tanggal">
+                            <label>Tanggal Menikah <span class="required">*</span></label>
+                            <input type="date" class="pasangan-field" id="pg-tgl-menikah" required>
                         </div>
                         <div class="af-field">
-                            <label>Pekerjaan</label>
-                            <select data-edit-col="4">
+                            <label>Pekerjaan <span class="required">*</span></label>
+                            <select class="pasangan-field" id="pg-pekerjaan" required>
+                                <option value="">Pilih Pekerjaan</option>
                                 <option>Bapak/Ibu Rumah Tangga</option>
                                 <option>ASN Instansi Luar</option>
                                 <option>PNS</option>
@@ -610,54 +611,53 @@
                     </div>
                     <div class="af-field">
                         <label>Nama <span class="required">*</span></label>
-                        <input type="text" data-edit-col="1">
+                        <input type="text" class="pasangan-field" id="pg-nama" required placeholder="Nama pasangan">
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Nomor Kartu Suami</label>
-                            <input type="text">
+                            <input type="text" class="pasangan-field" id="pg-nomor-suami" placeholder="No. Kartu Suami">
                         </div>
                         <div class="af-field">
-                            <label>Pasangan Ke</label>
-                            <input type="text">
+                            <label>Pasangan Ke <span class="required">*</span></label>
+                            <input type="number" class="pasangan-field" id="pg-pasangan-ke" required min="1" placeholder="1">
                         </div>
                     </div>
                     <div class="af-grid cols-3">
                         <div class="af-field">
                             <label>Status Perkawinan <span class="required">*</span></label>
-                            <select required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
+                            <select class="pasangan-field" id="pg-status-perkawinan" required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
                         </div>
                         <div class="af-field">
                             <label>Masih Hidup <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select class="pasangan-field" id="pg-masih-hidup" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                         <div class="af-field">
                             <label>Berhak Tunjangan <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select class="pasangan-field" id="pg-berhak-tunjangan" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                     </div>
                     <div class="af-field" style="margin-bottom:0;">
-                        <label>Buku Nikah</label>
-                        <div class="file-edoc-box">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
+                        <!-- Upload KTP -->
+                        <div class="ktp-upload">
+                            <label>Upload KTP Pasangan <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada file)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                        </div>
+                        <!-- Upload Buku Nikah -->
+                        <div class="buku-nikah-upload">
+                            <label>Upload Buku Nikah <span class="required">*</span></label>
+                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada file)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
                         </div>
                     </div>
                 </div>
                 <div class="alamat-card">
                     <div class="af-field">
-                        <label>KTP Pasangan</label>
-                        <div class="file-edoc-box" style="margin-bottom:1rem;">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
-                        </div>
+                        <label>Foto</label>
+                        <div style="border:1px solid #D1D5DB; border-top:1px solid #1B2F4B; min-height:110px; background:#fff;"></div>
                     </div>
-                    <div class="af-field">
-                        <label>Foto Pasangan</label>
-                        <div class="file-edoc-box" style="margin-bottom:1rem;">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-person"></i>(Belum ada foto)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
-                        </div>
+                    <div class="file-edoc-box" style="margin-bottom:1rem;">
+                        <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                        <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
@@ -5345,6 +5345,18 @@ function showPasanganList(silent){
 
 function simpanPasangan(){
     var form = document.getElementById('pasangan-form');
+    var ok = true;
+    form.querySelectorAll('.pasangan-field[required]').forEach(function(f){
+        var field = f.closest('.af-field');
+        if(f.offsetParent === null) return;
+        if(!f.value){
+            field.classList.add('invalid-field');
+            ok = false;
+        } else {
+            field.classList.remove('invalid-field');
+        }
+    });
+    if(!ok) return;
     if(isEditForm(form)){
         applyEditFormToRow(form);
         resetEditForm(form);
@@ -6837,6 +6849,7 @@ function cetakDRH(){
             '<div class="drh-photo-row"><div class="drh-photo">' + photoHtml + '</div></div>' +
             '<table class="drh-table"><tbody>' + body + '</tbody></table>' +
         '</div>' +
+        '<script>window.onload = function(){ setTimeout(function(){ window.print(); }, 200); };<\/script>' +
         '</body></html>';
 
     var w = window.open('', '_blank');
@@ -6946,19 +6959,16 @@ if(cgBack){
 }
 
 // Show sub-view when a module-item is clicked (single-page toggle)
-document.addEventListener('DOMContentLoaded', function(){
-    if(typeof openModuleView !== 'undefined') window.openModuleView = openModuleView;
-    document.querySelectorAll('.module-item').forEach(function(item){
-        item.addEventListener('click', function(e){
-            var target = this.getAttribute('href');
-            var panel = document.querySelector(target);
-            if(panel){
-                e.preventDefault();
-                if(typeof openModuleView !== 'undefined') openModuleView(target);
-                // Update hash without scroll
-                history.pushState(null, '', target);
-            }
-        });
+document.querySelectorAll('.module-item').forEach(function(item){
+    item.addEventListener('click', function(e){
+        var target = this.getAttribute('href');
+        var panel = document.querySelector(target);
+        if(panel){
+            e.preventDefault();
+            openModuleView(target);
+            // Update hash without scroll
+            history.pushState(null, '', target);
+        }
     });
 });
 
@@ -6975,11 +6985,9 @@ function handleHash(){
     }
 }
 // Initial load
-if(typeof openModuleView !== 'undefined') handleHash();
+handleHash();
 // Listen for hash changes (back/forward, direct links)
-window.addEventListener('hashchange', function(){
-    if(typeof openModuleView !== 'undefined') handleHash();
-});
+window.addEventListener('hashchange', handleHash);
 
 function simpanUmum(btn, collapseId){
     var form = btn.closest('.form-card');
