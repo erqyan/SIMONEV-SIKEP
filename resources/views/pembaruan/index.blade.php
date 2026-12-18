@@ -3,10 +3,10 @@
 @section('title', 'Riwayat Pembaruan Data SIKEP (Audit Trail)')
 
 @section('content')
-<div class="container-fluid px-0" style="max-width: 100%; overflow-x: hidden;">
+<div class="container-fluid px-0">
 
     <!-- Page Header (like dashboard profile-banner) -->
-    <div class="profile-banner" style="background: linear-gradient(135deg, var(--ma-dark) 0%, var(--ma-navy) 60%, var(--ma-teal-deep) 100%); max-width: 100%;">
+    <div class="profile-banner" style="background: linear-gradient(135deg, var(--ma-dark) 0%, var(--ma-navy) 60%, var(--ma-teal-deep) 100%);">
         <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
             <div class="bp-photo" style="width:62px; height:62px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:#1B2F4B; border:2px solid rgba(255,255,255,0.35); flex-shrink: 0;">
                 <i class="bi bi-graph-up-arrow"></i>
@@ -19,8 +19,8 @@
     </div>
 
     <!-- Gold Breadcrumb (like dashboard crumb-gold) -->
-    <div class="crumb-gold" style="max-width: 100%;">
-        <span class="cg-text" style="display: inline-flex; max-width: 100%; overflow: hidden;">
+    <div class="crumb-gold">
+        <span class="cg-text" style="display: inline-flex; overflow: hidden;">
             <span class="cg-seg">Dashboard</span>
             &nbsp;&gt;&gt;&nbsp;
             <span class="cg-seg-strong">Riwayat Pembaruan</span>
@@ -28,22 +28,19 @@
     </div>
 
     <!-- Header + Toolbar -->
-    <div class="table-card mb-3" style="max-width: 100%;">
+    <div class="table-card mb-3">
         <div class="table-toolbar mb-0" style="flex-wrap: wrap; gap: 0.5rem;">
             <div class="left" style="min-width: 0;">
                 <h2 class="h5 fw-bold mb-0" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Riwayat Pembaruan Data SIKEP <span class="badge-code badge badge-status ms-2">Audit Trail</span></h2>
                 <small class="text-muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: 100%;">Catatan kronologis mutasi &amp; perubahan data kepegawaian beserta dokumen pendukung sah</small>
             </div>
             <div class="right" style="flex-shrink: 0;">
-                <button class="btn-tool" onclick="alert('Log audit trail berhasil diekspor.');">
-                    <i class="bi bi-file-earmark-excel"></i> Ekspor Log Excel
-                </button>
                 <span class="period-pill">Semester I 2026</span>
             </div>
         </div>
 
         <!-- alert integritas -->
-        <div style="display:flex; align-items:center; gap:0.85rem; padding:0.85rem 1rem; border-top:1px solid var(--ma-border); background:#ECFDF5; color:#047857; flex-wrap: wrap; max-width: 100%;">
+        <div style="display:flex; align-items:center; gap:0.85rem; padding:0.85rem 1rem; border-top:1px solid var(--ma-border); background:#ECFDF5; color:#047857; flex-wrap: wrap;">
             <i class="bi bi-shield-check" style="font-size:1.4rem; flex-shrink: 0;"></i>
             <div class="small" style="min-width: 0;">
                 <strong>Integritas Audit Trail Terjamin:</strong> Seluruh riwayat perubahan pada halaman ini bersifat <em>immutable</em> (tidak dapat diubah atau dihapus) guna menjamin akuntabilitas pengawasan internal Mahkamah Agung RI.
@@ -52,9 +49,9 @@
     </div>
 
     <!-- KPI kecil -->
-    <div class="row g-3 mb-4" style="max-width: 100%;">
+    <div class="row g-3 mb-4">
         <div class="col-md-4">
-            <div class="card-stat" style="max-width: 100%;">
+            <div class="card-stat" style>
                 <div class="d-flex justify-content-between align-items-center" style="flex-wrap: wrap;">
                     <div style="min-width: 0;">
                         <div class="card-stat-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Total Pembaruan Tercatat</div>
@@ -67,7 +64,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card-stat" style="max-width: 100%;">
+            <div class="card-stat" style>
                 <div class="d-flex justify-content-between align-items-center" style="flex-wrap: wrap;">
                     <div style="min-width: 0;">
                         <div class="card-stat-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Diverifikasi Pimpinan</div>
@@ -80,7 +77,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card-stat" style="max-width: 100%;">
+            <div class="card-stat" style>
                 <div class="d-flex justify-content-between align-items-center" style="flex-wrap: wrap;">
                     <div style="min-width: 0;">
                         <div class="card-stat-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Menunggu Verifikasi</div>
@@ -95,9 +92,9 @@
     </div>
 
     <!-- Grafik Pembaruan per Modul Data -->
-    <div class="row g-3 mb-4" style="max-width: 100%;">
+    <div class="row g-3 mb-4">
         <div class="col-lg-7">
-            <div class="table-card" style="max-width: 100%;">
+            <div class="table-card">
                 <div class="table-toolbar mb-0" style="flex-wrap: wrap;">
                     <div class="left">
                         <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-line-fill me-2" style="color:var(--ma-teal);"></i>Tren Pembaruan per Modul (6 Bulan Terakhir)</h6>
@@ -110,64 +107,67 @@
                         </select>
                     </div>
                 </div>
-                <div style="padding:1.25rem; position:relative; height:360px; max-width: 100%;">
-                    <canvas id="chartModulTrend" style="width:100%; height:100%; max-width: 100%;"></canvas>
+                <div style="padding:1.25rem; position:relative; height:360px;">
+                    <canvas id="chartModulTrend" style="width:100%; height:100%;">
                 </div>
             </div>
         </div>
         <div class="col-lg-5">
-            <div class="table-card" style="max-width: 100%;">
+            <div class="table-card">
                 <div class="table-toolbar mb-0">
                     <div class="left">
                         <h6 class="fw-bold mb-0"><i class="bi bi-pie-chart-fill me-2" style="color:var(--ma-teal);"></i>Distribusi Pembaruan per Modul</h6>
                     </div>
                 </div>
-                <div style="padding:1.25rem; position:relative; height:360px; max-width: 100%;">
-                    <canvas id="chartModulDist" style="width:100%; height:100%; max-width: 100%;"></canvas>
+                <div style="padding:1.25rem; position:relative; height:360px;">
+                    <canvas id="chartModulDist" style="width:100%; height:100%;">
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Grafik Status Verifikasi Bulanan -->
-    <div class="row g-3 mb-4" style="max-width: 100%;">
+    <div class="row g-3 mb-4">
         <div class="col-lg-6">
-            <div class="table-card" style="max-width: 100%;">
+            <div class="table-card">
                 <div class="table-toolbar mb-0">
                     <div class="left">
                         <h6 class="fw-bold mb-0"><i class="bi bi-graph-up me-2" style="color:var(--ma-teal);"></i>Tren Verifikasi Bulanan</h6>
                     </div>
                 </div>
-                <div style="padding:1.25rem; position:relative; height:280px; max-width: 100%;">
-                    <canvas id="chartVerifTrend" style="width:100%; height:100%; max-width: 100%;"></canvas>
+                <div style="padding:1.25rem; position:relative; height:280px;">
+                    <canvas id="chartVerifTrend" style="width:100%; height:100%;">
                 </div>
             </div>
         </div>
         <div class="col-lg-6">
-            <div class="table-card" style="max-width: 100%;">
+            <div class="table-card">
                 <div class="table-toolbar mb-0">
                     <div class="left">
                         <h6 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-2" style="color:var(--ma-teal);"></i>Rata-rata Waktu Verifikasi (Hari)</h6>
                     </div>
                 </div>
-                <div style="padding:1.25rem; position:relative; height:280px; max-width: 100%;">
-                    <canvas id="chartAvgVerif" style="width:100%; height:100%; max-width: 100%;"></canvas>
+                <div style="padding:1.25rem; position:relative; height:280px;">
+                    <canvas id="chartAvgVerif" style="width:100%; height:100%;">
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Tabel audit trail -->
-    <div class="table-card" style="max-width: 100%;">
-        <div class="table-toolbar mb-0" style="flex-wrap: wrap;">
+    <div class="table-card">
+        <div class="table-toolbar mb-0" style="flex-wrap: wrap; display: flex; justify-content: space-between; align-items: center;">
             <div class="left">
                 <h6 class="fw-bold mb-0"><i class="bi bi-clock-history me-2" style="color:var(--ma-teal);"></i>Histori Perubahan Data</h6>
             </div>
-            <div class="right">
+            <div class="right" style="display: flex; align-items: center; gap: 1rem;">
                 <span class="text-muted small">Menampilkan <strong>4</strong> dari <strong style="color:var(--ma-teal);">28</strong> pembaruan</span>
+                <button class="btn btn-sm btn-teal" style="background:#1B2F4B; color:#fff; border:none; padding: 4px 12px; font-size: 0.78rem;" onclick="alert('Log audit trail berhasil diekspor.');">
+                    <i class="bi bi-file-earmark-excel me-2"></i> Ekspor Log
+                </button>
             </div>
         </div>
-        <div class="table-responsive" style="max-width: 100%; overflow-x: auto;">
+        <div class="table-responsive" style="overflow-x: auto;">
             <table class="table table-custom mb-0" style="min-width: 800px;">
                 <thead>
                     <tr>
@@ -262,25 +262,11 @@
             </table>
         </div>
 
-        <!-- Pagination -->
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.85rem 1rem; border-top:1px solid var(--ma-border); flex-wrap: wrap; gap: 0.5rem; max-width: 100%;">
-            <div class="small text-muted">Menampilkan 1 - 4 dari <strong>28</strong> pembaruan</div>
-            <div class="d-flex gap-1">
-                <button class="btn btn-sm btn-outline-teal" disabled><i class="bi bi-chevron-left"></i></button>
-                <button class="btn btn-sm btn-teal">1</button>
-                <button class="btn btn-sm btn-outline-teal">2</button>
-                <button class="btn btn-sm btn-outline-teal">3</button>
-                <button class="btn btn-sm btn-outline-teal">&hellip;</button>
-                <button class="btn btn-sm btn-outline-teal"><i class="bi bi-chevron-right"></i></button>
-            </div>
-        </div>
     </div>
-
-    <!-- Spacer untuk footer -->
-    <div style="height: 2rem; max-width: 100%;"></div>
 
 </div>
 
+@endsection
 @push('scripts')
 <script>
 // Chart.js data
@@ -290,8 +276,8 @@ const chartData = {
     modul: {
         'Biodata': { color: '#1B2F4B', data6: [5, 3, 4, 6, 2, 4], data12: [4, 5, 3, 4, 6, 2, 5, 3, 4, 6, 2, 4] },
         'Pendidikan': { color: '#2563EB', data6: [2, 1, 3, 2, 4, 1], data12: [1, 2, 1, 3, 2, 4, 1, 2, 1, 3, 2, 4] },
-        'Pangkat': { color: '#0EA5E9', data6: [3, 2, 1, 4, 3, 2], data12: [2, 3, 2, 1, 4, 3, 2, 3, 2, 1, 4, 3] },
-        'Jabatan': { color: '#D97706', data6: [4, 5, 3, 2, 6, 4], data12: [3, 4, 5, 3, 2, 6, 4, 3, 4, 5, 3, 2] },
+        'Pangkat': { color: '#0EA5E9', data6: [3, 2, 1, 4, 3, 2], data12: [2, 3, 2, 3, 2, 1, 4, 3, 2, 1, 4, 3] },
+        'Jabatan': { color: '#D97706', data6: [4, 5, 3, 2, 6, 4], data12: [3, 4, 5, 3, 4, 5, 3, 4, 5, 3, 2, 2] },
         'KGB': { color: '#10B981', data6: [1, 2, 2, 1, 3, 2], data12: [2, 1, 2, 2, 1, 3, 2, 1, 2, 2, 1, 3] },
         'PPN': { color: '#8B5CF6', data6: [0, 1, 0, 1, 0, 1], data12: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0] },
         'Pensiun': { color: '#EF4444', data6: [0, 0, 1, 0, 1, 0], data12: [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0] },
