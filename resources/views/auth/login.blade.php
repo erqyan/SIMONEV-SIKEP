@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk - SIMONEV SIKEP Mahkamah Agung RI</title>
+    <title>Masuk - SIMONEV SIKEP Pengadilan Negeri Yogyakarta</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,7 +143,7 @@
         <div class="login-header">
             <img src="{{ asset('images/logo-ma.svg') }}" alt="Logo MA" class="login-logo">
             <h1 class="login-title">SIMONEV SIKEP</h1>
-            <p class="login-subtitle">Mahkamah Agung Republik Indonesia</p>
+            <p class="login-subtitle">PENGADILAN NEGERI YOGYAKARTA</p>
             <div class="text-white-50 small mt-1" style="font-size: 0.75rem;">Sistem Monitoring dan Evaluasi Kepegawaian</div>
         </div>
 
@@ -178,7 +178,7 @@
         </div>
 
         <div class="bg-light py-2 px-3 border-top text-center text-muted small" style="font-size: 0.75rem;">
-            <div>Satker: <strong>Pengadilan Negeri / Pengadilan Agama</strong> &bull; Tahun {{ date('Y') }}</div>
+            <div>Pengadilan Negeri Yogyakarta &bull; Tahun {{ date('Y') }}</div>
         </div>
     </div>
 

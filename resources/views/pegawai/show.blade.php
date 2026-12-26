@@ -173,7 +173,7 @@
         <div class="module-grid">
             <a class="module-item" href="#tab-ihkp">
                 <div class="mi-icon"><i class="bi bi-shield-exclamation"></i></div>
-                <div class="mi-label">IHKP</div>
+                <div class="mi-label">LHKP</div>
             </a>
             <a class="module-item" href="#tab-cuti-ijin">
                 <div class="mi-icon"><i class="bi bi-calendar-x-fill"></i></div>
@@ -3269,7 +3269,7 @@
                         <label>SK JABATAN (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Jabatan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Jabatan</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3281,7 +3281,7 @@
                         <label>SPMT (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SPMT"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SPMT</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3293,7 +3293,7 @@
                         <label>SK LAINNYA (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3487,7 +3487,7 @@
                         <label>SK JABATAN (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Jabatan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Jabatan</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3499,7 +3499,7 @@
                         <label>SPMT (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SPMT"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SPMT</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3511,7 +3511,7 @@
                         <label>SK LAINNYA (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3705,7 +3705,7 @@
                             <label>SK PLH/PLT (eDoc)</label>
                             <div class="file-edoc-box mt-2">
                                 <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah SK PLH/PLT"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK PLH/PLT</button>
+                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                             </div>
                         </div>
                     </div>
@@ -3719,7 +3719,7 @@
                             <label>SK PELANTIKAN (eDoc)</label>
                             <div class="file-edoc-box mt-2">
                                 <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah SK Pelantikan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Pelantikan</button>
+                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                             </div>
                         </div>
                     </div>
@@ -3733,7 +3733,7 @@
                             <label>SK LAINNYA (eDoc)</label>
                             <div class="file-edoc-box mt-2">
                                 <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                             </div>
                         </div>
                     </div>
@@ -3887,7 +3887,7 @@
                         <label>SK PENGANGKATAN (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Pengangkatan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Pengangkatan</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3899,7 +3899,7 @@
                         <label>SK PELEPASAN (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Pelepasan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Pelepasan</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3911,7 +3911,7 @@
                         <label>SK LAINNYA (eDoc)</label>
                         <div class="file-edoc-box mt-2">
                             <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -5903,7 +5903,7 @@ function openModuleView(target){
         'tab-riwayat-sertifikasi': 'Detail Sertifikasi',
         'tab-ppn': 'Detail PPN',
         'tab-pensiun': 'Detail Pensiun',
-        'tab-ihkp': 'Detail IHKP',
+        'tab-ihkp': 'Detail LHKP',
         'tab-cuti-ijin': 'Detail Cuti/Ijin'
     };
     var id = target.replace('#','');
@@ -6797,7 +6797,7 @@ function simpanPnsEdit(){
 }
 
 function showJabatanList(silent){
-    ['jabatan-view','jabatan-edit','jabatan-form'].forEach(function(id){
+    ['jabatan-view','jabatan-edit','jabatan-form','jabatan-plh-form','jabatan-nonma-form'].forEach(function(id){
         var el = document.getElementById(id);
         if(el) el.classList.add('d-none');
     });
