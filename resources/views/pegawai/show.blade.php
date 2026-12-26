@@ -173,7 +173,7 @@
         <div class="module-grid">
             <a class="module-item" href="#tab-ihkp">
                 <div class="mi-icon"><i class="bi bi-shield-exclamation"></i></div>
-                <div class="mi-label">Ihkp</div>
+                <div class="mi-label">IHKP</div>
             </a>
             <a class="module-item" href="#tab-cuti-ijin">
                 <div class="mi-icon"><i class="bi bi-calendar-x-fill"></i></div>
@@ -565,6 +565,9 @@
                             <th>TEMPAT LAHIR</th>
                             <th>TANGGAL LAHIR <i class="bi bi-arrow-down-up" style="font-size:0.7rem; margin-left:4px;"></i></th>
                             <th>PEKERJAAN</th>
+                            <th>JABATAN</th>
+                            <th>INSTANSI</th>
+                            <th>ALAMAT KANTOR</th>
                             <th>STATUS VALIDASI</th>
                             <th>AKSI</th>
                         </tr>
@@ -576,6 +579,9 @@
                             <td>Bantul</td>
                             <td>01 Desember 1983</td>
                             <td>ASN Instansi Luar</td>
+                            <td>Kepala Bidang</td>
+                            <td>Biro Kepegawaian</td>
+                            <td>Jl. Penerangan, Jakarta</td>
                             <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-pdf text-danger" title="Dokumen"></i><i class="bi bi-file-earmark-image" title="Foto"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
                         </tr>
@@ -606,6 +612,20 @@
                                 <option>Pedagang</option>
                                 <option>Lainnya</option>
                             </select>
+                        </div>
+                    </div>
+                    <div class="af-grid cols-3">
+                        <div class="af-field">
+                            <label>Jabatan</label>
+                            <input type="text" placeholder="Posisi / Jabatan">
+                        </div>
+                        <div class="af-field">
+                            <label>Instansi</label>
+                            <input type="text" placeholder="Instansi / Organisasi">
+                        </div>
+                        <div class="af-field">
+                            <label>Alamat Kantor</label>
+                            <input type="text" placeholder="Alamat tempat kerja">
                         </div>
                     </div>
                     <div class="af-field">
@@ -1540,34 +1560,199 @@
                     <div class="mdp-title"><i class="bi bi-person-vcard"></i> Edit CPNS</div>
                 </div>
 
+                <!-- A. INFORMASI JABATAN -->
                 <div class="mdp-section">
-                    <div class="mdp-section-head"><i class="bi bi-person-vcard"></i> Edit Riwayat CPNS</div>
-                    <div class="md-table-wrap">
-                        <table class="md-table">
-                            <tbody>
-                                <tr><td class="md-view-label">JENIS NIP</td><td>
-                                    <select class="bd-input bd-select" style="width:100%;">
-                                        <option>NIP CPNS</option>
-                                        <option>NIP PNS</option>
-                                    </select>
-                                </td></tr>
-                                <tr><td class="md-view-label">NIP</td><td><input type="text" class="bd-input" style="width:100%;" value="198911262015032003"></td></tr>
-                                <tr><td class="md-view-label">TAHUN</td><td><input type="text" class="bd-input" style="width:100%;" value="2015"></td></tr>
-                                <tr><td class="md-view-label">TMT</td><td><input type="text" class="bd-input" style="width:100%;" value="03 Mar 2015"></td></tr>
-                                <tr><td class="md-view-label">STATUS</td><td>
-                                    <select class="bd-input bd-select" style="width:100%;">
-                                        <option>Selesai</option>
-                                        <option>Belum Selesai</option>
-                                    </select>
-                                </td></tr>
-                            </tbody>
-                        </table>
+                    <div class="mdp-section-head"><i class="bi bi-briefcase"></i> INFORMASI JABATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS NIP <span class="required">*</span></label>
+                                <select class="cpns-field bd-select" style="width:100%;">
+                                    <option>NIP CPNS</option>
+                                    <option>NIP PNS</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>NIP <span class="required">*</span></label>
+                                <input type="text" class="cpns-field bd-input" style="width:100%;" value="198911262015032003">
+                            </div>
+                            <div class="af-field">
+                                <label>TAHUN <span class="required">*</span></label>
+                                <input type="text" class="cpns-field bd-input" style="width:100%;" value="2015">
+                            </div>
+                            <div class="af-field">
+                                <label>TMT <span class="required">*</span></label>
+                                <input type="text" class="cpns-field bd-input" style="width:100%;" value="03 Mar 2015">
+                            </div>
+                            <div class="af-field">
+                                <label>STATUS <span class="required">*</span></label>
+                                <select class="cpns-field bd-select" style="width:100%;">
+                                    <option>Selesai</option>
+                                    <option>Belum Selesai</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Kelompok Jabatan <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Pelaksana">
+                            </div>
+                            <div class="af-field">
+                                <label>Lokasi <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Pengadilan (Struktur Baru)">
+                            </div>
+                            <div class="af-field">
+                                <label>Unit Kerja <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Pengadilan Negeri Solok - Subbagian Kepegawaian, Organisasi, dan Tata Laksana">
+                            </div>
+                            <div class="af-field">
+                                <label>Jabatan <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Staf">
+                            </div>
+                            <div class="af-field">
+                                <label>Pejabat SK <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Sekretaris Mahkamah Agung RI">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. INFORMASI PANGKAT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-award"></i> INFORMASI PANGKAT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Nomor SK CPNS <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="253/SEK/CPNS.04.1/2/2015">
+                            </div>
+                            <div class="af-field">
+                                <label>Nomor Persetujuan Teknis <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="-">
+                            </div>
+                            <div class="af-field">
+                                <label>Tingkat Pendidikan <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="S1">
+                            </div>
+                            <div class="af-field">
+                                <label>Jenis Pangkat <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Pengangkatan CPNS">
+                            </div>
+                            <div class="af-field">
+                                <label>Golongan CPNS <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="II/c - Pengatur">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Gaji Pokok <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Rp 1.654.480,00">
+                            </div>
+                            <div class="af-field">
+                                <label>Jabatan Penanda Tangan SK CPNS <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Sekretaris Mahkamah Agung RI">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal SK CPNS <span class="required">*</span></label>
+                                <input type="date" class="cpns-field">
+                            </div>
+                            <div class="af-field">
+                                <label>Masa Kerja <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="3 Tahun 0 bulan">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal Persetujuan Teknis <span class="required">*</span></label>
+                                <input type="date" class="cpns-field">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. INFORMASI SPMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-check"></i> INFORMASI SPMT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SPMT <span class="required">*</span></label>
+                                <input type="date" class="cpns-field">
+                            </div>
+                            <div class="af-field">
+                                <label>Nomor SPMT <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="W3.U7/07/KP.04.6/VIII/2015">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal SPMT <span class="required">*</span></label>
+                                <input type="date" class="cpns-field">
+                            </div>
+                            <div class="af-field">
+                                <label>Pejabat SPMT <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Ketua Pengadilan Negeri Solok">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. INFORMASI TMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SK <span class="required">*</span></label>
+                                <input type="date" class="cpns-field">
+                            </div>
+                            <div class="af-field">
+                                <label>KPPN <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="SOLOK">
+                            </div>
+                            <div class="af-field">
+                                <label>Lokasi Taspen <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="Kantor Cabang Padang. Jl. Jend. Sudirman No 63">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E. INFORMASI MASA KERJA TAMBAHAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-clock-history"></i> INFORMASI MASA KERJA TAMBAHAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Masa Kerja Fiktif <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" placeholder="3 tahun 0 bulan">
+                            </div>
+                            <div class="af-field">
+                                <label>Masa Kerja Honorer</label>
+                                <input type="text" class="cpns-field" placeholder="-">
+                            </div>
+                            <div class="af-field">
+                                <label>Masa Kerja Swasta</label>
+                                <input type="text" class="cpns-field" placeholder="-">
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="mdp-edoc">
-                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> EDOC</div>
-                    <div class="mdp-edoc-body">(Tidak ada edoc)</div>
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> SK CPNS</div>
+                    <div class="mdp-edoc-body">
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-text text-secondary"></i> Dokumen Persetujuan Teknis</div>
+                    <div class="mdp-edoc-body">
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div><!-- /#cpns-edit -->
@@ -1585,44 +1770,199 @@
                     <div class="mdp-title"><i class="bi bi-person-vcard"></i> Tambah CPNS</div>
                 </div>
 
-                <div class="alamat-form-cols">
-                    <div class="alamat-card">
-                        <div class="af-field">
-                            <label>JENIS NIP <span class="required">*</span></label>
-                            <select class="cpns-field" data-field="jenis_nip" required>
-                                <option value="" selected>Pilih Jenis NIP</option>
-                                <option>NIP CPNS</option>
-                                <option>NIP PNS</option>
-                            </select>
+                <!-- A. INFORMASI JABATAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-briefcase"></i> INFORMASI JABATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS NIP <span class="required">*</span></label>
+                                <select class="cpns-field" data-field="jenis_nip" required>
+                                    <option value="" selected>Pilih Jenis NIP</option>
+                                    <option>NIP CPNS</option>
+                                    <option>NIP PNS</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>NIP <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="nip" maxlength="18">
+                            </div>
+                            <div class="af-field">
+                                <label>TAHUN <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="tahun" maxlength="4">
+                            </div>
+                            <div class="af-field">
+                                <label>TMT</label>
+                                <input type="text" class="cpns-field" data-field="tmt" placeholder="DD/MM/YYYY">
+                            </div>
+                            <div class="af-field">
+                                <label>STATUS</label>
+                                <select class="cpns-field" data-field="status">
+                                    <option>Selesai</option>
+                                    <option>Belum Selesai</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="af-field">
-                            <label>NIP <span class="required">*</span></label>
-                            <input type="text" class="cpns-field" data-field="nip" maxlength="18">
-                        </div>
-                        <div class="af-field">
-                            <label>TAHUN <span class="required">*</span></label>
-                            <input type="text" class="cpns-field" data-field="tahun" maxlength="4">
-                        </div>
-                        <div class="af-field">
-                            <label>TMT</label>
-                            <input type="text" class="cpns-field" data-field="tmt" placeholder="DD/MM/YYYY">
-                        </div>
-                        <div class="af-field">
-                            <label>STATUS</label>
-                            <select class="cpns-field" data-field="status">
-                                <option>Selesai</option>
-                                <option>Belum Selesai</option>
-                            </select>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Kelompok Jabatan <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="kelompok_jabatan" required placeholder="Pelaksana">
+                            </div>
+                            <div class="af-field">
+                                <label>Lokasi <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="lokasi" required placeholder="Pengadilan (Struktur Baru)">
+                            </div>
+                            <div class="af-field">
+                                <label>Unit Kerja <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="unit_kerja" required placeholder="Pengadilan Negeri Solok - Subbagian Kepegawaian, Organisasi, dan Tata Laksana">
+                            </div>
+                            <div class="af-field">
+                                <label>Jabatan <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="jabatan" required placeholder="Staf">
+                            </div>
+                            <div class="af-field">
+                                <label>Pejabat SK <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="pejabat_sk" required placeholder="Sekretaris Mahkamah Agung RI">
+                            </div>
                         </div>
                     </div>
-                    <div class="alamat-card">
-                        <div class="af-field" style="margin-bottom:0;">
-                            <label>SURAT KEPUTUSAN</label>
-                            <div class="nip-sk-box"></div>
-                            <div class="file-edoc-box mt-2">
-                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                </div>
+
+                <!-- B. INFORMASI PANGKAT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-award"></i> INFORMASI PANGKAT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Nomor SK CPNS <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="nomor_sk_cpns" required placeholder="253/SEK/CPNS.04.1/2/2015">
                             </div>
+                            <div class="af-field">
+                                <label>Nomor Persetujuan Teknis <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="nomor_persetujuan_teknis" required placeholder="-">
+                            </div>
+                            <div class="af-field">
+                                <label>Tingkat Pendidikan <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="tingkat_pendidikan" required placeholder="S1">
+                            </div>
+                            <div class="af-field">
+                                <label>Jenis Pangkat <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="jenis_pangkat" required placeholder="Pengangkatan CPNS">
+                            </div>
+                            <div class="af-field">
+                                <label>Golongan CPNS <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="golongan_cpns" required placeholder="II/c - Pengatur">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Gaji Pokok <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="gaji_pokok" required placeholder="Rp 1.654.480,00">
+                            </div>
+                            <div class="af-field">
+                                <label>Jabatan Penanda Tangan SK CPNS <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="jabatan_ttd_sk" required placeholder="Sekretaris Mahkamah Agung RI">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal SK CPNS <span class="required">*</span></label>
+                                <input type="date" class="cpns-field" data-field="tanggal_sk_cpns" required>
+                            </div>
+                            <div class="af-field">
+                                <label>Masa Kerja <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="masa_kerja" required placeholder="3 Tahun 0 bulan">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal Persetujuan Teknis <span class="required">*</span></label>
+                                <input type="date" class="cpns-field" data-field="tanggal_persetujuan_teknis" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. INFORMASI SPMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-check"></i> INFORMASI SPMT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SPMT <span class="required">*</span></label>
+                                <input type="date" class="cpns-field" data-field="tmt_spmt" required>
+                            </div>
+                            <div class="af-field">
+                                <label>Nomor SPMT <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="nomor_spmt" required placeholder="W3.U7/07/KP.04.6/VIII/2015">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal SPMT <span class="required">*</span></label>
+                                <input type="date" class="cpns-field" data-field="tanggal_spmt" required>
+                            </div>
+                            <div class="af-field">
+                                <label>Pejabat SPMT <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="pejabat_spmt" required placeholder="Ketua Pengadilan Negeri Solok">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. INFORMASI TMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SK <span class="required">*</span></label>
+                                <input type="date" class="cpns-field" data-field="tmt_sk" required>
+                            </div>
+                            <div class="af-field">
+                                <label>KPPN <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="kppn" required placeholder="SOLOK">
+                            </div>
+                            <div class="af-field">
+                                <label>Lokasi Taspen <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="lokasi_taspen" required placeholder="Kantor Cabang Padang. Jl. Jend. Sudirman No 63">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E. INFORMASI MASA KERJA TAMBAHAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-clock-history"></i> INFORMASI MASA KERJA TAMBAHAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Masa Kerja Fiktif <span class="required">*</span></label>
+                                <input type="text" class="cpns-field" data-field="masa_kerja_fiktif" required placeholder="3 tahun 0 bulan">
+                            </div>
+                            <div class="af-field">
+                                <label>Masa Kerja Honorer</label>
+                                <input type="text" class="cpns-field" data-field="masa_kerja_honor" placeholder="-">
+                            </div>
+                            <div class="af-field">
+                                <label>Masa Kerja Swasta</label>
+                                <input type="text" class="cpns-field" data-field="masa_kerja_swasta" placeholder="-">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDocs -->
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> SK CPNS</div>
+                    <div class="mdp-edoc-body">
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-text text-secondary"></i> Dokumen Persetujuan Teknis</div>
+                    <div class="mdp-edoc-body">
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
                 </div>
@@ -1743,12 +2083,34 @@
                     <div class="md-table-wrap">
                         <table class="md-table">
                             <tbody>
-                                <tr><td class="md-view-label">TMT SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">Nomor SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">Tanggal SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">Pejabat SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
+                                <tr><td class="md-view-label">TMT SPMT</td><td>03 April 2026</td></tr>
+                                <tr><td class="md-view-label">Nomor SPMT</td><td>157/KPT.W13-U/IV/2026</td></tr>
+                                <tr><td class="md-view-label">Tanggal SPMT</td><td>03 April 2026</td></tr>
+                                <tr><td class="md-view-label">Pejabat SPMT</td><td>Ketua Pengadilan Negeri Yogyakarta</td></tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- D. INFORMASI SPP (Surat Perintah Pindah) -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> INFORMASI SPP (Surat Perintah Pindah)</div>
+                    <div class="md-table-wrap">
+                        <table class="md-table">
+                            <tbody>
+                                <tr><td class="md-view-label">Nomor SPP</td><td>157/SPP.W13-U/IV/2026</td></tr>
+                                <tr><td class="md-view-label">Tanggal SPP</td><td>03 April 2026</td></tr>
+                                <tr><td class="md-view-label">Pejabat Pemberi SPP</td><td>Ketua Pengadilan Negeri Yogyakarta</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- eDoc SPP -->
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SPP</div>
+                    <div class="mdp-edoc-body">
+                        <div class="edoc-empty"><i class="bi bi-file-earmark-text"></i> <span class="text-danger fst-italic">(Tidak ada edoc)</span></div>
                     </div>
                 </div>
 
@@ -1774,6 +2136,35 @@
                         </table>
                     </div>
                 </div>
+
+                <!-- E. INFORMASI PANGKAT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-award"></i> INFORMASI PANGKAT</div>
+                    <div class="md-table-wrap">
+                        <table class="md-table">
+                            <tbody>
+                                <tr><td class="md-view-label">Nomor SK PNS</td><td>W3.U/60/SK/KP/VIII/2016</td></tr>
+                                <tr><td class="md-view-label">Nomor Persetujuan Teknis</td><td>-</td></tr>
+                                <tr><td class="md-view-label">Tingkat Pendidikan</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
+                                <tr><td class="md-view-label">Jenis Pangkat</td><td>Pengangkatan PNS</td></tr>
+                                <tr><td class="md-view-label">Golongan PNS</td><td>III/a - Penata Muda</td></tr>
+                                <tr><td class="md-view-label">Gaji Pokok</td><td>Rp 4.365.700,00</td></tr>
+                                <tr><td class="md-view-label">Jabatan Penanda Tangan SK PNS</td><td>Ketua Pengadilan Tinggi Padang</td></tr>
+                                <tr><td class="md-view-label">Tanggal SK PNS</td><td>15 Agustus 2016</td></tr>
+                                <tr><td class="md-view-label">Masa Kerja</td><td>5 Tahun 0 bulan</td></tr>
+                                <tr><td class="md-view-label">Tanggal Persetujuan Teknis</td><td>01 September 2016</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Dokumen Persetujuan Teknis eDoc -->
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-text text-secondary"></i> Dokumen Persetujuan Teknis</div>
+                    <div class="mdp-edoc-body">
+                        <div class="edoc-empty"><i class="bi bi-file-earmark-text"></i> (Kosong / Tidak ada file terlampir)</div>
+                    </div>
+                </div>
             </div>
         </div><!-- /#pns-view -->
 
@@ -1788,33 +2179,178 @@
                     <div class="mdp-title"><i class="bi bi-person-check"></i> Edit PNS</div>
                 </div>
 
+                <!-- A. INFORMASI JABATAN -->
                 <div class="mdp-section">
-                    <div class="mdp-section-head"><i class="bi bi-person-check"></i> Edit Riwayat PNS</div>
-                    <div class="md-table-wrap">
-                        <table class="md-table">
-                            <tbody>
-                                <tr><td class="md-view-label">JENIS NIP</td><td>
-                                    <select class="bd-input bd-select" style="width:100%;">
-                                        <option>NIP PNS</option>
-                                    </select>
-                                </td></tr>
-                                <tr><td class="md-view-label">NIP</td><td><input type="text" class="bd-input" style="width:100%;" value="198911262015032003"></td></tr>
-                                <tr><td class="md-view-label">TAHUN</td><td><input type="text" class="bd-input" style="width:100%;" value="2015"></td></tr>
-                                <tr><td class="md-view-label">TMT</td><td><input type="text" class="bd-input" style="width:100%;" value="01 Sep 2016"></td></tr>
-                                <tr><td class="md-view-label">STATUS</td><td>
-                                    <select class="bd-input bd-select" style="width:100%;">
-                                        <option>Selesai</option>
-                                        <option>Belum Selesai</option>
-                                    </select>
-                                </td></tr>
-                            </tbody>
-                        </table>
+                    <div class="mdp-section-head"><i class="bi bi-briefcase"></i> INFORMASI JABATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS NIP <span class="required">*</span></label>
+                                <select class="pns-field bd-select" style="width:100%;">
+                                    <option>NIP CPNS</option>
+                                    <option>NIP PNS</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>NIP <span class="required">*</span></label>
+                                <input type="text" class="pns-field bd-input" style="width:100%;" value="198911262015032003">
+                            </div>
+                            <div class="af-field">
+                                <label>TAHUN <span class="required">*</span></label>
+                                <input type="text" class="pns-field bd-input" style="width:100%;" value="2015">
+                            </div>
+                            <div class="af-field">
+                                <label>TMT <span class="required">*</span></label>
+                                <input type="text" class="pns-field bd-input" style="width:100%;" value="01 Sep 2016">
+                            </div>
+                            <div class="af-field">
+                                <label>STATUS <span class="required">*</span></label>
+                                <select class="pns-field bd-select" style="width:100%;">
+                                    <option>Selesai</option>
+                                    <option>Belum Selesai</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Kelompok Jabatan <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Pelaksana">
+                            </div>
+                            <div class="af-field">
+                                <label>Lokasi <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Pengadilan (Struktur Baru)">
+                            </div>
+                            <div class="af-field">
+                                <label>Unit Kerja <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Pengadilan Negeri Solok - Subbagian Kepegawaian, Organisasi, dan Tata Laksana">
+                            </div>
+                            <div class="af-field">
+                                <label>Jabatan <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Staf">
+                            </div>
+                            <div class="af-field">
+                                <label>Pejabat SK <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Sekretaris Mahkamah Agung RI">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. INFORMASI PANGKAT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-award"></i> INFORMASI PANGKAT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Nomor SK PNS <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="253/SEK/CPNS.04.1/2/2015">
+                            </div>
+                            <div class="af-field">
+                                <label>Nomor Persetujuan Teknis <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="-">
+                            </div>
+                            <div class="af-field">
+                                <label>Tingkat Pendidikan <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="S1">
+                            </div>
+                            <div class="af-field">
+                                <label>Jenis Pangkat <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Pengangkatan CPNS">
+                            </div>
+                            <div class="af-field">
+                                <label>Golongan PNS <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="II/c - Pengatur">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Gaji Pokok <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Rp 1.654.480,00">
+                            </div>
+                            <div class="af-field">
+                                <label>Jabatan Penanda Tangan SK PNS <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Sekretaris Mahkamah Agung RI">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal SK PNS <span class="required">*</span></label>
+                                <input type="date" class="pns-field">
+                            </div>
+                            <div class="af-field">
+                                <label>Masa Kerja <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="3 Tahun 0 bulan">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal Persetujuan Teknis <span class="required">*</span></label>
+                                <input type="date" class="pns-field">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. INFORMASI SPMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-check"></i> INFORMASI SPMT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SPMT <span class="required">*</span></label>
+                                <input type="date" class="pns-field">
+                            </div>
+                            <div class="af-field">
+                                <label>Nomor SPMT <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="W3.U7/07/KP.04.6/VIII/2015">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal SPMT <span class="required">*</span></label>
+                                <input type="date" class="pns-field">
+                            </div>
+                            <div class="af-field">
+                                <label>Pejabat SPMT <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Ketua Pengadilan Negeri Solok">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. INFORMASI TMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SK <span class="required">*</span></label>
+                                <input type="date" class="pns-field">
+                            </div>
+                            <div class="af-field">
+                                <label>KPPN <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="SOLOK">
+                            </div>
+                            <div class="af-field">
+                                <label>Lokasi Taspen <span class="required">*</span></label>
+                                <input type="text" class="pns-field" placeholder="Kantor Cabang Padang. Jl. Jend. Sudirman No 63">
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="mdp-edoc">
-                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> EDOC</div>
-                    <div class="mdp-edoc-body">(Tidak ada edoc)</div>
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> SK PNS</div>
+                    <div class="mdp-edoc-body">
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-text text-secondary"></i> Dokumen Persetujuan Teknis</div>
+                    <div class="mdp-edoc-body">
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div><!-- /#pns-edit -->
@@ -1832,43 +2368,178 @@
                     <div class="mdp-title"><i class="bi bi-person-check"></i> Tambah PNS</div>
                 </div>
 
-                <div class="alamat-form-cols">
-                    <div class="alamat-card">
-                        <div class="af-field">
-                            <label>JENIS NIP <span class="required">*</span></label>
-                            <select class="pns-field" data-field="jenis_nip" required>
-                                <option value="" selected>Pilih Jenis NIP</option>
-                                <option>NIP PNS</option>
-                            </select>
+                <!-- A. INFORMASI JABATAN -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-briefcase"></i> INFORMASI JABATAN</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>JENIS NIP <span class="required">*</span></label>
+                                <select class="pns-field" data-field="jenis_nip" required>
+                                    <option value="" selected>Pilih Jenis NIP</option>
+                                    <option>NIP CPNS</option>
+                                    <option>NIP PNS</option>
+                                </select>
+                            </div>
+                            <div class="af-field">
+                                <label>NIP <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="nip" maxlength="18" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TAHUN <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="tahun" maxlength="4" required>
+                            </div>
+                            <div class="af-field">
+                                <label>TMT</label>
+                                <input type="text" class="pns-field" data-field="tmt" placeholder="DD/MM/YYYY">
+                            </div>
+                            <div class="af-field">
+                                <label>STATUS</label>
+                                <select class="pns-field" data-field="status">
+                                    <option>Selesai</option>
+                                    <option>Belum Selesai</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="af-field">
-                            <label>NIP <span class="required">*</span></label>
-                            <input type="text" class="pns-field" data-field="nip" maxlength="18" required>
-                        </div>
-                        <div class="af-field">
-                            <label>TAHUN <span class="required">*</span></label>
-                            <input type="text" class="pns-field" data-field="tahun" maxlength="4" required>
-                        </div>
-                        <div class="af-field">
-                            <label>TMT</label>
-                            <input type="text" class="pns-field" data-field="tmt" placeholder="DD/MM/YYYY">
-                        </div>
-                        <div class="af-field">
-                            <label>STATUS</label>
-                            <select class="pns-field" data-field="status">
-                                <option>Selesai</option>
-                                <option>Belum Selesai</option>
-                            </select>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Kelompok Jabatan <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="kelompok_jabatan" required placeholder="Pelaksana">
+                            </div>
+                            <div class="af-field">
+                                <label>Lokasi <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="lokasi" required placeholder="Pengadilan (Struktur Baru)">
+                            </div>
+                            <div class="af-field">
+                                <label>Unit Kerja <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="unit_kerja" required placeholder="Pengadilan Negeri Solok - Subbagian Kepegawaian, Organisasi, dan Tata Laksana">
+                            </div>
+                            <div class="af-field">
+                                <label>Jabatan <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="jabatan" required placeholder="Staf">
+                            </div>
+                            <div class="af-field">
+                                <label>Pejabat SK <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="pejabat_sk" required placeholder="Sekretaris Mahkamah Agung RI">
+                            </div>
                         </div>
                     </div>
-                    <div class="alamat-card">
-                        <div class="af-field" style="margin-bottom:0;">
-                            <label>SURAT KEPUTUSAN</label>
-                            <div class="nip-sk-box"></div>
-                            <div class="file-edoc-box mt-2">
-                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                </div>
+
+                <!-- B. INFORMASI PANGKAT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-award"></i> INFORMASI PANGKAT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Nomor SK PNS <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="nomor_sk_pns" required placeholder="253/SEK/CPNS.04.1/2/2015">
                             </div>
+                            <div class="af-field">
+                                <label>Nomor Persetujuan Teknis <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="nomor_persetujuan_teknis" required placeholder="-">
+                            </div>
+                            <div class="af-field">
+                                <label>Tingkat Pendidikan <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="tingkat_pendidikan" required placeholder="S1">
+                            </div>
+                            <div class="af-field">
+                                <label>Jenis Pangkat <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="jenis_pangkat" required placeholder="Pengangkatan CPNS">
+                            </div>
+                            <div class="af-field">
+                                <label>Golongan PNS <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="golongan_pns" required placeholder="II/c - Pengatur">
+                            </div>
+                        </div>
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>Gaji Pokok <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="gaji_pokok" required placeholder="Rp 1.654.480,00">
+                            </div>
+                            <div class="af-field">
+                                <label>Jabatan Penanda Tangan SK PNS <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="jabatan_ttd_sk" required placeholder="Sekretaris Mahkamah Agung RI">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal SK PNS <span class="required">*</span></label>
+                                <input type="date" class="pns-field" data-field="tanggal_sk_pns" required>
+                            </div>
+                            <div class="af-field">
+                                <label>Masa Kerja <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="masa_kerja" required placeholder="3 Tahun 0 bulan">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal Persetujuan Teknis <span class="required">*</span></label>
+                                <input type="date" class="pns-field" data-field="tanggal_persetujuan_teknis" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. INFORMASI SPMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-check"></i> INFORMASI SPMT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SPMT <span class="required">*</span></label>
+                                <input type="date" class="pns-field" data-field="tmt_spmt" required>
+                            </div>
+                            <div class="af-field">
+                                <label>Nomor SPMT <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="nomor_spmt" required placeholder="W3.U7/07/KP.04.6/VIII/2015">
+                            </div>
+                            <div class="af-field">
+                                <label>Tanggal SPMT <span class="required">*</span></label>
+                                <input type="date" class="pns-field" data-field="tanggal_spmt" required>
+                            </div>
+                            <div class="af-field">
+                                <label>Pejabat SPMT <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="pejabat_spmt" required placeholder="Ketua Pengadilan Negeri Solok">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- D. INFORMASI TMT -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-calendar-event"></i> INFORMASI TMT</div>
+                    <div class="alamat-form-cols">
+                        <div class="alamat-card">
+                            <div class="af-field">
+                                <label>TMT SK <span class="required">*</span></label>
+                                <input type="date" class="pns-field" data-field="tmt_sk" required>
+                            </div>
+                            <div class="af-field">
+                                <label>KPPN <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="kppn" required placeholder="SOLOK">
+                            </div>
+                            <div class="af-field">
+                                <label>Lokasi Taspen <span class="required">*</span></label>
+                                <input type="text" class="pns-field" data-field="lokasi_taspen" required placeholder="Kantor Cabang Padang. Jl. Jend. Sudirman No 63">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- eDocs -->
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> SK PNS</div>
+                    <div class="mdp-edoc-body">
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-text text-secondary"></i> Dokumen Persetujuan Teknis</div>
+                    <div class="mdp-edoc-body">
+                        <div class="file-edoc-box mt-2">
+                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
                 </div>
@@ -2161,7 +2832,7 @@
                             </div>
                         </div>
                         <div class="af-field" style="margin-bottom:0;">
-                            <label>SK PANGKAT</label>
+                            <label>DOKUMEN PERSETUJUAN TEKNIS</label>
                             <div class="file-edoc-box mt-2">
                                 <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
                                 <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
@@ -2279,7 +2950,7 @@
                             </div>
                         </div>
                         <div class="af-field" style="margin-bottom:0;">
-                            <label>SK PANGKAT</label>
+                            <label>DOKUMEN PERSETUJUAN TEKNIS</label>
                             <div class="file-edoc-box mt-2">
                                 <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
                                 <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
@@ -2417,18 +3088,40 @@
                     </div>
                 </div>
 
-                <!-- C. INFORMASI SPMT -->
+                <!-- C. INFORMASI SPMT (Surat Pernyataan Melaksanakan Tugas) -->
                 <div class="mdp-section">
                     <div class="mdp-section-head"><i class="bi bi-file-earmark-check"></i> INFORMASI SPMT (Surat Pernyataan Melaksanakan Tugas)</div>
                     <div class="md-table-wrap">
                         <table class="md-table">
                             <tbody>
-                                <tr><td class="md-view-label">TMT SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">Nomor SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">Tanggal SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
-                                <tr><td class="md-view-label">Pejabat SPMT</td><td><span class="text-danger fst-italic">(tidak diset)</span></td></tr>
+                                <tr><td class="md-view-label">TMT SPMT</td><td>03 April 2026</td></tr>
+                                <tr><td class="md-view-label">Nomor SPMT</td><td>157/KPT.W13-U/IV/2026</td></tr>
+                                <tr><td class="md-view-label">Tanggal SPMT</td><td>03 April 2026</td></tr>
+                                <tr><td class="md-view-label">Pejabat SPMT</td><td>Ketua Pengadilan Negeri Yogyakarta</td></tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- D. INFORMASI SPP (Surat Perintah Pindah) -->
+                <div class="mdp-section">
+                    <div class="mdp-section-head"><i class="bi bi-file-earmark-text"></i> INFORMASI SPP (Surat Perintah Pindah)</div>
+                    <div class="md-table-wrap">
+                        <table class="md-table">
+                            <tbody>
+                                <tr><td class="md-view-label">Nomor SPP</td><td>157/SPP.W13-U/IV/2026</td></tr>
+                                <tr><td class="md-view-label">Tanggal SPP</td><td>03 April 2026</td></tr>
+                                <tr><td class="md-view-label">Pejabat Pemberi SPP</td><td>Ketua Pengadilan Negeri Yogyakarta</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- eDoc SPP -->
+                <div class="mdp-edoc">
+                    <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SPP</div>
+                    <div class="mdp-edoc-body">
+                        <div class="edoc-empty"><i class="bi bi-file-earmark-text"></i> <span class="text-danger fst-italic">(Tidak ada edoc)</span></div>
                     </div>
                 </div>
 
@@ -3007,11 +3700,13 @@
                 <!-- eDoc SK PLH/PLT -->
                 <div class="mdp-section">
                     <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK PLH/PLT</div>
-                    <div class="af-field">
-                        <label>SK PLH/PLT (eDoc)</label>
-                        <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK PLH/PLT"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK PLH/PLT</button>
+                    <div class="alamat-card">
+                        <div class="af-field">
+                            <label>SK PLH/PLT (eDoc)</label>
+                            <div class="file-edoc-box mt-2">
+                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                                <button type="button" class="edoc-upload" title="Unggah SK PLH/PLT"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK PLH/PLT</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -3019,11 +3714,13 @@
                 <!-- eDoc SK Pelantikan -->
                 <div class="mdp-section">
                     <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Pelantikan</div>
-                    <div class="af-field">
-                        <label>SK PELANTIKAN (eDoc)</label>
-                        <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Pelantikan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Pelantikan</button>
+                    <div class="alamat-card">
+                        <div class="af-field">
+                            <label>SK PELANTIKAN (eDoc)</label>
+                            <div class="file-edoc-box mt-2">
+                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                                <button type="button" class="edoc-upload" title="Unggah SK Pelantikan"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Pelantikan</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -3031,11 +3728,13 @@
                 <!-- eDoc SK Lainnya -->
                 <div class="mdp-section">
                     <div class="mdp-section-head"><i class="bi bi-file-earmark-pdf text-danger"></i> eDoc SK Lainnya</div>
-                    <div class="af-field">
-                        <label>SK LAINNYA (eDoc)</label>
-                        <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                    <div class="alamat-card">
+                        <div class="af-field">
+                            <label>SK LAINNYA (eDoc)</label>
+                            <div class="file-edoc-box mt-2">
+                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                                <button type="button" class="edoc-upload" title="Unggah SK Lainnya"><i class="bi bi-file-earmark-arrow-up"></i> Unggah SK Lainnya</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -3252,12 +3951,16 @@
                             <th>TANGGAL PERTEK BKN</th>
                             <th>MULAI TMT KGB</th>
                             <th>MASA KERJA</th>
+                            <th>GOLONGAN RUANG</th>
+                            <th>GAJI POKOK</th>
+                            <th>PERATURAN</th>
+                            <th>BESARAN GAJI</th>
                             <th>STATUS VALIDASI</th>
                             <th>AKSI</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td colspan="10">Tidak ada data yang ditemukan.</td></tr>
+                        <tr><td colspan="14">Tidak ada data yang ditemukan.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -3282,6 +3985,14 @@
                         <div class="af-grid cols-2">
                             <div class="af-field"><label>MASA KERJA TAHUN <span class="required">*</span></label><input type="number" class="kgb-field" required></div>
                             <div class="af-field"><label>MASA KERJA BULAN <span class="required">*</span></label><input type="number" class="kgb-field" required></div>
+                        </div>
+                        <div class="af-grid cols-2">
+                            <div class="af-field"><label>GOLONGAN RUANG <span class="required">*</span></label><input type="text" class="kgb-field" placeholder="III/b - Penata Muda Tingkat I"></div>
+                            <div class="af-field"><label>GAJI POKOK <span class="required">*</span></label><input type="text" class="kgb-field" placeholder="Rp 2.854.000,00"></div>
+                        </div>
+                        <div class="af-grid cols-2">
+                            <div class="af-field"><label>PERATURAN <span class="required">*</span></label><input type="text" class="kgb-field" placeholder="PP No. 13 Tahun 2017"></div>
+                            <div class="af-field"><label>BESARAN GAJI <span class="required">*</span></label><input type="text" class="kgb-field" placeholder="Rp 500.000,00"></div>
                         </div>
                     </div>
                     <div class="alamat-card">
@@ -3429,6 +4140,7 @@
                     <div class="alamat-card">
                         <div class="af-field"><label>JENIS <span class="required">*</span></label><select class="pensiun-field" id="pensiun-jenis" required onchange="togglePensiunFields()"><option value="">Pilih Jenis</option><option value="Pensiun">Pensiun</option><option value="Berhenti">Berhenti</option><option value="Meninggal Dunia">Meninggal Dunia</option></select></div>
                         <div class="af-field"><label>NOMOR SK <span class="required">*</span></label><input type="text" class="pensiun-field" required></div>
+                        <div class="af-field"><label>PEJABAT PENDA TANGAN SK <span class="required">*</span></label><input type="text" class="pensiun-field" required></div>
                         <div class="af-field"><label>TANGGAL SK <span class="required">*</span></label><input type="date" class="pensiun-field" required></div>
                         <div class="af-field"><label>TMT <span class="required">*</span></label><input type="date" class="pensiun-field" required></div>
                         <div class="af-field" id="pensiun-alasan-wrap" style="display:none;"><label>ALASAN <span class="required">*</span></label><textarea class="pensiun-field" rows="2" required></textarea></div>
@@ -6960,9 +7672,21 @@ if(cgBack){
             showPangkatList();
             return;
         }
+        var pangkatEdit = document.getElementById('pangkat-edit');
+        if(pangkatEdit && !pangkatEdit.classList.contains('d-none')){
+            e.preventDefault();
+            showPangkatList();
+            return;
+        }
         var jabatanForm = document.getElementById('jabatan-form');
         var jabatanOpen = document.getElementById('tab-jabatan');
         if(jabatanOpen && !jabatanOpen.classList.contains('d-none') && jabatanForm && !jabatanForm.classList.contains('d-none')){
+            e.preventDefault();
+            showJabatanList();
+            return;
+        }
+        var jabatanEdit = document.getElementById('jabatan-edit');
+        if(jabatanEdit && !jabatanEdit.classList.contains('d-none')){
             e.preventDefault();
             showJabatanList();
             return;
