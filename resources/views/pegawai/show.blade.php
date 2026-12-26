@@ -6940,6 +6940,13 @@ if(cgBack){
             showPerubahanNamaList();
             return;
         }
+        var biodataDetail = document.getElementById('biodata-detail');
+        var biodataPhotos = document.getElementById('biodata-photos');
+        if(biodataDetail && !biodataDetail.classList.contains('d-none') && biodataPhotos && biodataPhotos.classList.contains('d-none')){
+            e.preventDefault();
+            showBiodataPhotos();
+            return;
+        }
         var open = document.querySelector('.module-view:not(.d-none)');
         if(open){ closeModuleView(e); }
     });

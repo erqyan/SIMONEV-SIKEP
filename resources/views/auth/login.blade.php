@@ -151,15 +151,6 @@
             <form action="{{ route('login.post') }}" method="POST">
                 @csrf
                 <div class="mb-3">
-                    <label class="form-label fw-semibold small text-muted">Satuan Kerja / Instansi</label>
-                    <select class="form-select form-control" name="satker">
-                        <option value="PN-01">Pengadilan Negeri / Agama Kelas IA</option>
-                        <option value="PT-01">Pengadilan Tinggi Jawa Barat</option>
-                        <option value="MA-01">Biro Kepegawaian Mahkamah Agung RI</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
                     <label class="form-label fw-semibold small text-muted">Username / NIP</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-person"></i></span>
@@ -182,24 +173,6 @@
                     <button type="submit" class="btn btn-masuk">
                         <i class="bi bi-box-arrow-in-right me-2"></i> Masuk ke Sistem
                     </button>
-                </div>
-
-                <!-- Quick Demo Login Helpers -->
-                <div class="border-top pt-3">
-                    <div class="text-center text-muted small fw-semibold mb-2" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;">
-                        Akses Cepat Uji Coba (Demo Role)
-                    </div>
-                    <div class="d-flex justify-content-center gap-2 flex-wrap">
-                        <a href="{{ route('role.switch', 'admin') }}" class="quick-role-btn">
-                            <i class="bi bi-shield-fill" style="color:var(--ma-teal);"></i> Administrator
-                        </a>
-                        <a href="{{ route('role.switch', 'petugas') }}" class="quick-role-btn">
-                            <i class="bi bi-person-workspace" style="color:var(--ma-gold);"></i> Petugas
-                        </a>
-                        <a href="{{ route('role.switch', 'reviewer') }}" class="quick-role-btn">
-                            <i class="bi bi-award-fill" style="color:var(--ma-teal-dark);"></i> Reviewer/Pimpinan
-                        </a>
-                    </div>
                 </div>
             </form>
         </div>
