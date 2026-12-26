@@ -112,7 +112,7 @@
                 <div class="mi-label">Jabatan</div>
             </a>
             <a class="module-item" href="#tab-kgb">
-                <div class="mi-icon"><i class="bi bi-cash-stack" style="color:#0EA5E9;"></i></div>
+                <div class="mi-icon"><i class="bi bi-cash-stack"></i></div>
                 <div class="mi-label">KGB</div>
             </a>
             <a class="module-item" href="#tab-ppn">
@@ -6862,7 +6862,6 @@ function closeModuleView(e){
     showPerubahanNamaList(true);
     showRiwayatPenghargaanList(true);
     showRiwayatPrestasiList(true);
-    showRiwayatPengembanganList(true);
     setCrumbDetail('');
     window.scrollTo({top: 0, behavior:'smooth'});
 }
@@ -6938,6 +6937,131 @@ if(cgBack){
         if(namaOpen && !namaOpen.classList.contains('d-none') && namaForm && !namaForm.classList.contains('d-none')){
             e.preventDefault();
             showPerubahanNamaList();
+            return;
+        }
+        var cpnsForm = document.getElementById('cpns-form');
+        var cpnsOpen = document.getElementById('tab-cpns');
+        if(cpnsOpen && !cpnsOpen.classList.contains('d-none') && cpnsForm && !cpnsForm.classList.contains('d-none')){
+            e.preventDefault();
+            showCpnsList();
+            return;
+        }
+        var pnsForm = document.getElementById('pns-form');
+        var pnsOpen = document.getElementById('tab-pns');
+        if(pnsOpen && !pnsOpen.classList.contains('d-none') && pnsForm && !pnsForm.classList.contains('d-none')){
+            e.preventDefault();
+            showPnsList();
+            return;
+        }
+        var pangkatForm = document.getElementById('pangkat-form');
+        var pangkatOpen = document.getElementById('tab-pangkat');
+        if(pangkatOpen && !pangkatOpen.classList.contains('d-none') && pangkatForm && !pangkatForm.classList.contains('d-none')){
+            e.preventDefault();
+            showPangkatList();
+            return;
+        }
+        var jabatanForm = document.getElementById('jabatan-form');
+        var jabatanOpen = document.getElementById('tab-jabatan');
+        if(jabatanOpen && !jabatanOpen.classList.contains('d-none') && jabatanForm && !jabatanForm.classList.contains('d-none')){
+            e.preventDefault();
+            showJabatanList();
+            return;
+        }
+        var jabatanPlhForm = document.getElementById('jabatan-plh-form');
+        var jabatanPlhOpen = document.getElementById('tab-jabatan');
+        if(jabatanPlhOpen && !jabatanPlhOpen.classList.contains('d-none') && jabatanPlhForm && !jabatanPlhForm.classList.contains('d-none')){
+            e.preventDefault();
+            showJabatanList();
+            return;
+        }
+        var jabatanNonmaForm = document.getElementById('jabatan-nonma-form');
+        if(jabatanNonmaForm && !jabatanNonmaForm.classList.contains('d-none')){
+            e.preventDefault();
+            showJabatanList();
+            return;
+        }
+        var kgbForm = document.getElementById('kgb-form');
+        var kgbOpen = document.getElementById('tab-kgb');
+        if(kgbOpen && !kgbOpen.classList.contains('d-none') && kgbForm && !kgbForm.classList.contains('d-none')){
+            e.preventDefault();
+            showKgbList();
+            return;
+        }
+        var ppnForm = document.getElementById('ppn-form');
+        var ppnOpen = document.getElementById('tab-ppn');
+        if(ppnOpen && !ppnOpen.classList.contains('d-none') && ppnForm && !ppnForm.classList.contains('d-none')){
+            e.preventDefault();
+            showPpnList();
+            return;
+        }
+        var pensiunForm = document.getElementById('pensiun-form');
+        var pensiunOpen = document.getElementById('tab-pensiun');
+        if(pensiunOpen && !pensiunOpen.classList.contains('d-none') && pensiunForm && !pensiunForm.classList.contains('d-none')){
+            e.preventDefault();
+            showPensiunList();
+            return;
+        }
+        var pengembanganForm = document.getElementById('riwayat-pengembangan-form');
+        var pengembanganOpen = document.getElementById('tab-riwayat-pengembangan');
+        if(pengembanganOpen && !pengembanganOpen.classList.contains('d-none') && pengembanganForm && !pengembanganForm.classList.contains('d-none')){
+            e.preventDefault();
+            showRiwayatPengembanganList();
+            return;
+        }
+        var pendidikanForm = document.getElementById('pendidikan-form');
+        var pendidikanOpen = document.getElementById('tab-pendidikan');
+        if(pendidikanOpen && !pendidikanOpen.classList.contains('d-none') && pendidikanForm && !pendidikanForm.classList.contains('d-none')){
+            e.preventDefault();
+            showPendidikanList();
+            return;
+        }
+        var tugasBelajarForm = document.getElementById('tugasbelajar-form');
+        var tugasBelajarOpen = document.getElementById('tab-tugasbelajar');
+        if(tugasBelajarOpen && !tugasBelajarOpen.classList.contains('d-none') && tugasBelajarForm && !tugasBelajarForm.classList.contains('d-none')){
+            e.preventDefault();
+            showTugasBelajarList();
+            return;
+        }
+        var pelatihanForm = document.getElementById('pelatihan-form');
+        var pelatihanOpen = document.getElementById('tab-pelatihan');
+        if(pelatihanOpen && !pelatihanOpen.classList.contains('d-none') && pelatihanForm && !pelatihanForm.classList.contains('d-none')){
+            e.preventDefault();
+            showPelatihanList();
+            return;
+        }
+        var sertifikasiForm = document.getElementById('sertifikasi-form');
+        var sertifikasiOpen = document.getElementById('tab-sertifikasi');
+        if(sertifikasiOpen && !sertifikasiOpen.classList.contains('d-none') && sertifikasiForm && !sertifikasiForm.classList.contains('d-none')){
+            e.preventDefault();
+            showSertifikasiList();
+            return;
+        }
+        var skpForm = document.getElementById('skp-form');
+        var skpOpen = document.getElementById('tab-skp');
+        if(skpOpen && !skpOpen.classList.contains('d-none') && skpForm && !skpForm.classList.contains('d-none')){
+            e.preventDefault();
+            showSkpList();
+            return;
+        }
+        var ihkpForm = document.getElementById('ihkp-form');
+        var ihkpOpen = document.getElementById('tab-ihkp');
+        if(ihkpOpen && !ihkpOpen.classList.contains('d-none') && ihkpForm && !ihkpForm.classList.contains('d-none')){
+            e.preventDefault();
+            showIhkpList();
+            return;
+        }
+        var cutiIjinForm = document.getElementById('cuti-ijin-form');
+        var cutiIjinOpen = document.getElementById('tab-cuti-ijin');
+        if(cutiIjinOpen && !cutiIjinOpen.classList.contains('d-none') && cutiIjinForm && !cutiIjinForm.classList.contains('d-none')){
+            e.preventDefault();
+            showCutiIjinList();
+            return;
+        }
+        var penghargaanForm = document.getElementById('penghargaan-form');
+        var penghargaanOpen = document.getElementById('tab-penghargaan');
+        if(penghargaanOpen && !penghargaanOpen.classList.contains('d-none') && penghargaanForm && !penghargaanForm.classList.contains('d-none')){
+            e.preventDefault();
+            showPenghargaanList();
             return;
         }
         var biodataDetail = document.getElementById('biodata-detail');
