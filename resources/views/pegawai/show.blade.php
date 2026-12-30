@@ -361,20 +361,13 @@
                             <th>JENIS ALAMAT</th>
                             <th>ALAMAT</th>
                             <th>KABUPATEN</th>
+                            <th>KECAMATAN</th>
                             <th>STATUS VALIDASI</th>
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Bukan</td>
-                            <td>Milik Pribadi yang Bersangkutan</td>
-                            <td>KARANGANOM</td>
-                            <td>Bantul (Bantul)</td>
-                            <td><span class="badge-terverifikasi">Terverifikasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="showAlamatDetail()"></i><i class="bi bi-pencil" title="Ubah" onclick="showAlamatForm()"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
+                    <tbody id="alamat-body">
+                        <!-- Data dari database via JS -->
                     </tbody>
                 </table>
             </div>
@@ -389,13 +382,21 @@
                         <div class="af-field">
                             <label>Home Base <span class="required">*</span></label>
                             <div class="af-homebase">
-                                <input type="text" placeholder="" aria-label="Home Base" data-edit-col="1">
-                                <button type="button" class="active">Bukan</button>
+                                <input type="hidden" name="is_homebase" id="is_homebase_input" value="0">
+                                <input type="hidden" id="alamat_id_hidden" value="">
+                                <label class="switch-container">
+                                    <input type="checkbox" id="is_homebase_toggle" onchange="updateHomebaseValue(this)">
+                                    <span class="slider">
+                                        <span class="label-ya">YA</span>
+                                        <span></span>
+                                        <span class="label-bukan">TIDAK</span>
+                                    </span>
+                                </label>
                             </div>
                         </div>
                         <div class="af-field">
                             <label>Jenis Alamat <span class="required">*</span></label>
-                            <select required data-edit-col="2">
+                            <select required data-edit-col="2" style="text-align: left;">
                                 <option value="" selected>Pilih Jenis Alamat</option>
                                 <option>Milik Pribadi yang Bersangkutan</option>
                                 <option>Keluarga</option>
@@ -403,18 +404,25 @@
                             </select>
                         </div>
                     </div>
-                    <div class="af-field">
-                        <label>Propinsi</label>
-                        <select><option value="" selected>Pilih Propinsi</option><option>DI Yogyakarta</option><option>Jawa Barat</option><option>Jawa Timur</option></select>
-                    </div>
-                    <div class="af-field">
-                        <label>Kabupaten</label>
-                        <select data-edit-col="4"><option value="" selected>Pilih Kabupaten</option><option>Bantul (Bantul)</option><option>Yogyakarta (Kota)</option></select>
-                    </div>
-                    <div class="af-field">
-                        <label>Kecamatan</label>
-                        <select><option value="" selected>Pilih Kecamatan</option><option>Sewon</option><option>Depok</option></select>
-                    </div>
+                        <div class="af-field">
+                            <label>Propinsi</label>
+                            <select id="provinsi" onchange="loadKabupaten(this.value)">
+                                <option value="" selected>Pilih Propinsi</option>
+                                <option value="DIY">DI Yogyakarta</option>
+                            </select>
+                        </div>
+                        <div class="af-field">
+                            <label>Kabupaten</label>
+                            <select id="kabupaten" onchange="loadKecamatan(this.value)" disabled>
+                                <option value="" selected>Pilih Kabupaten</option>
+                            </select>
+                        </div>
+                        <div class="af-field">
+                            <label>Kecamatan</label>
+                            <select id="kecamatan" disabled>
+                                <option value="" selected>Pilih Kecamatan</option>
+                            </select>
+                        </div>
                 </div>
                 <div class="alamat-card">
                     <div class="af-grid cols-3">
@@ -467,13 +475,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list-ul"></i> KARTU</div>
-                <div class="dh-right">SHOWING <strong>1-7</strong> OF <strong>7</strong> ITEMS.</div>
+                <div class="dh-right" id="kartu-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showKartuForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="document.getElementById('kartu_id_hidden').value='';document.getElementById('kartu_jenis').value='';document.getElementById('kartu_no').value='';document.getElementById('kartu_keterangan').value='';document.getElementById('kartu_file_input').value='';document.getElementById('kartu_file_label').textContent='(Tidak ada edoc)';showKartuForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showKartuList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -489,15 +497,7 @@
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr><td>1</td><td>ASKES/BPJS Kesehatan</td><td>0000197588891</td><td><span class="not-set">(tidak diset)</span></td><td><span class="badge-terverifikasi">Terverifikasi</span></td><td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td></tr>
-                        <tr><td>2</td><td>NPWP</td><td>99.984.707.2-543.000</td><td><span class="not-set">(tidak diset)</span></td><td><span class="badge-terverifikasi">Terverifikasi</span></td><td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td></tr>
-                        <tr><td>3</td><td>KTP</td><td>3402136611890002</td><td><span class="not-set">(tidak diset)</span></td><td><span class="badge-terverifikasi">Terverifikasi</span></td><td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td></tr>
-                        <tr><td>4</td><td>KORPRI</td><td>-</td><td><span class="not-set">(tidak diset)</span></td><td><span class="badge-terverifikasi">Terverifikasi</span></td><td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td></tr>
-                        <tr><td>5</td><td>TASPEN</td><td>891126150320030</td><td><span class="not-set">(tidak diset)</span></td><td><span class="badge-terverifikasi">Terverifikasi</span></td><td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td></tr>
-                        <tr><td>6</td><td>Kartu Istri/Suami</td><td>BB 01029984</td><td><span class="not-set">(tidak diset)</span></td><td><span class="badge-terverifikasi">Terverifikasi</span></td><td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td></tr>
-                        <tr><td>7</td><td>Kartu Pegawai</td><td>B01028573</td><td><span class="not-set">(tidak diset)</span></td><td><span class="badge-terverifikasi">Terverifikasi</span></td><td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td></tr>
-                    </tbody>
+                    <tbody id="kartu-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -507,9 +507,10 @@
         <div id="kartu-form" class="d-none">
             <div class="kartu-form-wrap">
                 <div class="alamat-card">
+                    <input type="hidden" id="kartu_id_hidden" value="">
                     <div class="af-field">
                         <label>Jenis Kartu <span class="required">*</span></label>
-                        <select required data-edit-col="1" style="border:1px solid #D1D5DB; border-bottom:1px solid #D1D5DB; border-radius:3px; padding:0.45rem 2rem 0.45rem 0.6rem;">
+                        <select id="kartu_jenis" required data-edit-col="1" style="border:1px solid #D1D5DB; border-bottom:1px solid #D1D5DB; border-radius:3px; padding:0.45rem 2rem 0.45rem 0.6rem;">
                             <option value="" selected>Pilih Jenis Kartu</option>
                             <option>ASKES/BPJS Kesehatan</option>
                             <option>NPWP</option>
@@ -522,17 +523,18 @@
                     </div>
                     <div class="af-field">
                         <label>No. Kartu <span class="required">*</span></label>
-                        <input type="text" data-edit-col="2">
+                        <input type="text" id="kartu_no" data-edit-col="2">
                     </div>
                     <div class="af-field">
                         <label>Keterangan</label>
-                        <textarea rows="1" placeholder="Ketikkan keterangan" data-edit-col="3"></textarea>
+                        <textarea rows="1" id="kartu_keterangan" placeholder="Ketikkan keterangan" data-edit-col="3"></textarea>
                     </div>
                     <div class="af-field" style="margin-bottom:0;">
                         <label>File Kartu</label>
                         <div class="file-edoc-box">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
+                            <span class="edoc-empty" id="kartu_file_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="kartu_file_input" style="display:none" onchange="document.getElementById('kartu_file_label').textContent = this.files[0] ? this.files[0].name : '(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('kartu_file_input').click()"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -546,13 +548,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list-ul"></i> PASANGAN</div>
-                <div class="dh-right">SHOWING <strong>1-1</strong> OF <strong>1</strong> ITEM.</div>
+                <div class="dh-right" id="pasangan-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showPasanganForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetPasanganForm();showPasanganForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showPasanganList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -572,20 +574,7 @@
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>NAFI'UDDIN,SH</td>
-                            <td>Bantul</td>
-                            <td>01 Desember 1983</td>
-                            <td>ASN Instansi Luar</td>
-                            <td>Kepala Bidang</td>
-                            <td>Biro Kepegawaian</td>
-                            <td>Jl. Penerangan, Jakarta</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-pdf text-danger" title="Dokumen"></i><i class="bi bi-file-earmark-image" title="Foto"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="pasangan-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -595,14 +584,15 @@
         <div id="pasangan-form" class="d-none">
             <div class="alamat-form-cols">
                 <div class="alamat-card">
+                    <input type="hidden" id="pasangan_id_hidden" value="">
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Tanggal Menikah</label>
-                            <input type="text" placeholder="Pilih Tanggal">
+                            <input type="date" id="pasangan_tanggal_menikah" placeholder="Pilih Tanggal">
                         </div>
                         <div class="af-field">
                             <label>Pekerjaan</label>
-                            <select data-edit-col="4">
+                            <select id="pasangan_pekerjaan" data-edit-col="4">
                                 <option>Bapak/Ibu Rumah Tangga</option>
                                 <option>ASN Instansi Luar</option>
                                 <option>PNS</option>
@@ -617,50 +607,51 @@
                     <div class="af-grid cols-3">
                         <div class="af-field">
                             <label>Jabatan</label>
-                            <input type="text" placeholder="Posisi / Jabatan">
+                            <input type="text" id="pasangan_jabatan" placeholder="Posisi / Jabatan">
                         </div>
                         <div class="af-field">
                             <label>Instansi</label>
-                            <input type="text" placeholder="Instansi / Organisasi">
+                            <input type="text" id="pasangan_instansi" placeholder="Instansi / Organisasi">
                         </div>
                         <div class="af-field">
                             <label>Alamat Kantor</label>
-                            <input type="text" placeholder="Alamat tempat kerja">
+                            <input type="text" id="pasangan_alamat_kantor" placeholder="Alamat tempat kerja">
                         </div>
                     </div>
                     <div class="af-field">
                         <label>Nama <span class="required">*</span></label>
-                        <input type="text" data-edit-col="1">
+                        <input type="text" id="pasangan_nama" data-edit-col="1">
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Nomor Kartu Suami</label>
-                            <input type="text">
+                            <input type="text" id="pasangan_nomor_kartu_suami">
                         </div>
                         <div class="af-field">
                             <label>Pasangan Ke</label>
-                            <input type="text">
+                            <input type="text" id="pasangan_ke">
                         </div>
                     </div>
                     <div class="af-grid cols-3">
                         <div class="af-field">
                             <label>Status Perkawinan <span class="required">*</span></label>
-                            <select required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
+                            <select id="pasangan_status_perkawinan" required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
                         </div>
                         <div class="af-field">
                             <label>Masih Hidup <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select id="pasangan_masih_hidup" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                         <div class="af-field">
                             <label>Berhak Tunjangan <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select id="pasangan_berhak_tunjangan" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                     </div>
                     <div class="af-field" style="margin-bottom:0;">
                         <label>Buku Nikah</label>
                         <div class="file-edoc-box">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
+                            <span class="edoc-empty" id="pasangan_buku_nikah_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="pasangan_buku_nikah" style="display:none" onchange="document.getElementById('pasangan_buku_nikah_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('pasangan_buku_nikah').click()"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -668,45 +659,47 @@
                     <div class="af-field">
                         <label>KTP Pasangan</label>
                         <div class="file-edoc-box" style="margin-bottom:1rem;">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
+                            <span class="edoc-empty" id="pasangan_ktp_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="pasangan_ktp_pasangan" style="display:none" onchange="document.getElementById('pasangan_ktp_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('pasangan_ktp_pasangan').click()"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                     <div class="af-field">
                         <label>Foto Pasangan</label>
                         <div class="file-edoc-box" style="margin-bottom:1rem;">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-person"></i>(Belum ada foto)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
+                            <span class="edoc-empty" id="pasangan_foto_label"><i class="bi bi-file-earmark-person"></i>(Belum ada foto)</span>
+                            <input type="file" id="pasangan_foto_pasangan" accept="image/*" style="display:none" onchange="document.getElementById('pasangan_foto_label').textContent=this.files[0]?this.files[0].name:'(Belum ada foto)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('pasangan_foto_pasangan').click()"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Tempat Lahir</label>
-                            <input type="text" placeholder="Ketik Tempat" data-edit-col="2">
+                            <input type="text" id="pasangan_tempat_lahir" placeholder="Ketik Tempat" data-edit-col="2">
                         </div>
                         <div class="af-field">
                             <label>Tanggal Lahir</label>
-                            <input type="text" placeholder="Pilih Tanggal" data-edit-col="3">
+                            <input type="date" id="pasangan_tanggal_lahir" placeholder="Pilih Tanggal" data-edit-col="3">
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>No HP</label>
-                            <input type="text">
+                            <input type="text" id="pasangan_no_hp">
                         </div>
                         <div class="af-field">
                             <label>NIK</label>
-                            <input type="text">
+                            <input type="text" id="pasangan_nik">
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Agama</label>
-                            <select><option value="" selected>Pilih Agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option></select>
+                            <select id="pasangan_agama"><option value="" selected>Pilih Agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select>
                         </div>
                         <div class="af-field">
                             <label>Pendidikan Terakhir</label>
-                            <select><option value="" selected>Pilih Pendidikan Terakhir</option><option>SD</option><option>SMP</option><option>SMA</option><option>S1</option><option>S2</option><option>S3</option></select>
+                            <select id="pasangan_pendidikan_terakhir"><option value="" selected>Pilih Pendidikan Terakhir</option><option>SD</option><option>SMP</option><option>SMA</option><option>D3</option><option>S1</option><option>S2</option><option>S3</option></select>
                         </div>
                     </div>
                 </div>
@@ -720,13 +713,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-people"></i> ANAK</div>
-                <div class="dh-right">SHOWING <strong>1-1</strong> OF <strong>1</strong> ITEM.</div>
+                <div class="dh-right" id="anak-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showAnakForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetAnakForm();showAnakForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showAnakList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -743,17 +736,7 @@
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>NAFI'UDDIN,SH</td>
-                            <td>Bantul</td>
-                            <td>01 Desember 1983</td>
-                            <td>ASN Instansi Luar</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-pdf text-danger" title="Dokumen"></i><i class="bi bi-file-earmark-image" title="Foto"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="anak-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -763,20 +746,20 @@
         <div id="anak-form" class="d-none">
             <div class="alamat-form-cols">
                 <div class="alamat-card">
+                    <input type="hidden" id="anak_id_hidden" value="">
                     <div class="af-field">
                         <label>Hubungan Keluarga <span class="required">*</span></label>
-                        <select required><option selected>Anak Kandung</option><option>Anak Sambung</option><option>Anak Angkat</option><option>Anak Tiri</option></select>
+                        <select id="anak_hubungan_keluarga" required><option selected>Anak Kandung</option><option>Anak Sambung</option><option>Anak Angkat</option><option>Anak Tiri</option></select>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Anak Ke</label>
-                            <input type="text">
+                            <input type="text" id="anak_ke">
                         </div>
                         <div class="af-field">
                             <label>Pekerjaan</label>
-                            <select data-edit-col="4">
+                            <select id="anak_pekerjaan" data-edit-col="4">
                                 <option selected>Belum Bekerja</option>
-                                <option>Pilih Pekerjaan</option>
                                 <option>ASN MA</option>
                                 <option>ASN Instansi Luar</option>
                                 <option>Pegawai Swasta</option>
@@ -793,29 +776,30 @@
                     </div>
                     <div class="af-field">
                         <label>Nama <span class="required">*</span></label>
-                        <input type="text" data-edit-col="1">
+                        <input type="text" id="anak_nama" data-edit-col="1">
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Berhak Tunjangan <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select id="anak_berhak_tunjangan" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                         <div class="af-field">
                             <label>Status Perkawinan <span class="required">*</span></label>
-                            <select required><option selected>Belum Kawin</option><option>Kawin</option><option>Cerai</option><option>Meninggal</option></select>
+                            <select id="anak_status_perkawinan" required><option selected>Belum Kawin</option><option>Kawin</option><option>Cerai</option><option>Meninggal</option></select>
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Masih Hidup <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select id="anak_masih_hidup" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                         <div class="af-field" style="margin-bottom:0;">
                             <label>Akta Lahir</label>
                             <div style="border:1px solid #D1D5DB; border-top:1px solid #1B2F4B; min-height:110px; background:#fff;"></div>
                             <div class="file-edoc-box">
-                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                                <span class="edoc-empty" id="anak_akta_lahir_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                                <input type="file" id="anak_akta_lahir" style="display:none" onchange="document.getElementById('anak_akta_lahir_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                                <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('anak_akta_lahir').click()"><i class="bi bi-folder2-open"></i></button>
                             </div>
                         </div>
                     </div>
@@ -824,39 +808,40 @@
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Tempat Lahir</label>
-                            <input type="text" placeholder="Ketik Tempat" data-edit-col="2">
+                            <input type="text" id="anak_tempat_lahir" placeholder="Ketik Tempat" data-edit-col="2">
                         </div>
                         <div class="af-field">
                             <label>Tanggal Lahir</label>
-                            <input type="text" placeholder="Pilih Tanggal" data-edit-col="3">
+                            <input type="date" id="anak_tanggal_lahir" placeholder="Pilih Tanggal" data-edit-col="3">
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Jenis Kelamin <span class="required">*</span></label>
-                            <select required><option value="" selected>Pilih Jenis Kelamin</option><option>Laki-Laki</option><option>Perempuan</option></select>
+                            <select id="anak_jenis_kelamin" required><option value="" selected>Pilih Jenis Kelamin</option><option>Laki-Laki</option><option>Perempuan</option></select>
                         </div>
                         <div class="af-field">
                             <label>Agama</label>
-                            <select><option value="" selected>Pilih Agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option></select>
+                            <select id="anak_agama"><option value="" selected>Pilih Agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select>
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>NIK</label>
-                            <input type="text">
+                            <input type="text" id="anak_nik">
                         </div>
                         <div class="af-field">
                             <label>Pendidikan Terakhir</label>
-                            <select><option value="" selected>Pilih Pendidikan Terakhir</option><option>SD</option><option>SMP</option><option>SMA</option><option>S1</option><option>S2</option><option>S3</option></select>
+                            <select id="anak_pendidikan_terakhir"><option value="" selected>Pilih Pendidikan Terakhir</option><option>Belum Sekolah</option><option>SD</option><option>SMP</option><option>SMA</option><option>D3</option><option>S1</option><option>S2</option><option>S3</option></select>
                         </div>
                     </div>
                     <div class="af-field" style="margin-bottom:0;">
                         <label>Foto Anak</label>
                         <div style="border:1px solid #D1D5DB; border-top:1px solid #1B2F4B; min-height:110px; background:#fff;"></div>
                         <div class="file-edoc-box">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                            <span class="edoc-empty" id="anak_foto_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="anak_foto_anak" accept="image/*" style="display:none" onchange="document.getElementById('anak_foto_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('anak_foto_anak').click()"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
                 </div>
@@ -870,13 +855,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list"></i> ORANG TUA</div>
-                <div class="dh-right">SHOWING <strong>1-4</strong> OF <strong>4</strong> ITEMS.</div>
+                <div class="dh-right" id="ortu-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showOrtuForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetOrtuForm();showOrtuForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showOrtuList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -894,48 +879,7 @@
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Bapak Mertua</td>
-                            <td>SUKAMTO</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td>09 Januari 1947</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-pdf text-danger" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Ibu Mertua</td>
-                            <td>SITI AISYAH</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td>04 Oktober 1955</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-pdf text-danger" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>Bapak Kandung</td>
-                            <td>BUDI SUROSO</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td>23 Oktober 1965</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-pdf text-danger" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>Ibu Kandung</td>
-                            <td>SRI MULYATI</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td>17 Maret 1967</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-pdf text-danger" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="ortu-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -945,16 +889,16 @@
         <div id="ortu-form" class="d-none">
             <div class="alamat-form-cols">
                 <div class="alamat-card">
+                    <input type="hidden" id="ortu_id_hidden" value="">
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Hubungan Keluarga <span class="required">*</span></label>
-                            <select required data-edit-col="1"><option value="" selected>Pilih Hubungan Keluarga</option><option>Bapak Kandung</option><option>Ibu Kandung</option><option>Bapak Mertua</option><option>Ibu Mertua</option></select>
+                            <select id="ortu_hubungan_keluarga" required data-edit-col="1"><option value="" selected>Pilih Hubungan Keluarga</option><option>Bapak Kandung</option><option>Ibu Kandung</option><option>Bapak Mertua</option><option>Ibu Mertua</option></select>
                         </div>
                         <div class="af-field">
                             <label>Pekerjaan</label>
-                            <select data-edit-col="5">
+                            <select id="ortu_pekerjaan" data-edit-col="5">
                                 <option selected>Bapak/Ibu Rumah Tangga</option>
-                                <option>Pilih Pekerjaan</option>
                                 <option>ASN MA</option>
                                 <option>ASN Instansi Luar</option>
                                 <option>Pegawai Swasta</option>
@@ -971,20 +915,20 @@
                     </div>
                     <div class="af-field">
                         <label>Nama <span class="required">*</span></label>
-                        <input type="text" data-edit-col="2">
+                        <input type="text" id="ortu_nama" data-edit-col="2">
                     </div>
                     <div class="af-grid cols-3">
                         <div class="af-field">
                             <label>Masih Hidup <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select id="ortu_masih_hidup" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                         <div class="af-field">
                             <label>Status Perkawinan <span class="required">*</span></label>
-                            <select required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
+                            <select id="ortu_status_perkawinan" required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
                         </div>
                         <div class="af-field" style="margin-bottom:0;">
                             <label>Tanggal Menikah</label>
-                            <input type="text" placeholder="Pilih Tanggal">
+                            <input type="date" id="ortu_tanggal_menikah" placeholder="Pilih Tanggal">
                         </div>
                     </div>
                 </div>
@@ -992,34 +936,35 @@
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Tempat Lahir</label>
-                            <input type="text" placeholder="Ketik Tempat" data-edit-col="3">
+                            <input type="text" id="ortu_tempat_lahir" placeholder="Ketik Tempat" data-edit-col="3">
                         </div>
                         <div class="af-field">
                             <label>Tanggal Lahir</label>
-                            <input type="text" placeholder="Pilih Tanggal" data-edit-col="4">
+                            <input type="date" id="ortu_tanggal_lahir" placeholder="Pilih Tanggal" data-edit-col="4">
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>No HP</label>
-                            <input type="text">
+                            <input type="text" id="ortu_no_hp">
                         </div>
                         <div class="af-field">
                             <label>NIK</label>
-                            <input type="text">
+                            <input type="text" id="ortu_nik">
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Agama</label>
-                            <select><option value="" selected>Pilih Agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option></select>
+                            <select id="ortu_agama"><option value="" selected>Pilih Agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select>
                         </div>
                         <div class="af-field" style="margin-bottom:0;">
                             <label>Foto</label>
                             <div style="border:1px solid #D1D5DB; border-top:1px solid #1B2F4B; min-height:110px; background:#fff;"></div>
                             <div class="file-edoc-box">
-                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                                <span class="edoc-empty" id="ortu_foto_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                                <input type="file" id="ortu_foto" accept="image/*" style="display:none" onchange="document.getElementById('ortu_foto_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                                <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('ortu_foto').click()"><i class="bi bi-folder2-open"></i></button>
                             </div>
                         </div>
                     </div>
@@ -1034,13 +979,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list"></i> DAFTAR SAUDARA</div>
-                <div class="dh-right">SHOWING <strong>1-1</strong> OF <strong>1</strong> ITEM.</div>
+                <div class="dh-right" id="saudara-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showSaudaraForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetSaudaraForm();showSaudaraForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showSaudaraList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -1057,17 +1002,7 @@
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Saudara Kandung</td>
-                            <td>RIDHO DWI SAPUTRA</td>
-                            <td>Pria</td>
-                            <td>TNI/POLRI</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-pdf text-danger" title="Dokumen"></i><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="saudara-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -1077,10 +1012,11 @@
         <div id="saudara-form" class="d-none">
             <div class="alamat-form-cols">
                 <div class="alamat-card">
+                    <input type="hidden" id="saudara_id_hidden" value="">
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Hubungan Keluarga <span class="required">*</span></label>
-                            <select required data-edit-col="1">
+                            <select id="saudara_hubungan_keluarga" required data-edit-col="1">
                                 <option selected>Saudara Kandung</option>
                                 <option>Saudara Tiri</option>
                                 <option>Saudara Ipar</option>
@@ -1089,8 +1025,7 @@
                         </div>
                         <div class="af-field">
                             <label>Pekerjaan</label>
-                            <select data-edit-col="4">
-                                <option>Pilih Pekerjaan</option>
+                            <select id="saudara_pekerjaan" data-edit-col="4">
                                 <option>ASN MA</option>
                                 <option>ASN Instansi Luar</option>
                                 <option>Pegawai Swasta</option>
@@ -1108,20 +1043,20 @@
                     </div>
                     <div class="af-field">
                         <label>Nama <span class="required">*</span></label>
-                        <input type="text" data-edit-col="2">
+                        <input type="text" id="saudara_nama" data-edit-col="2">
                     </div>
                     <div class="af-grid cols-3">
                         <div class="af-field">
                             <label>Masih Hidup <span class="required">*</span></label>
-                            <select required><option selected>Ya</option><option>Tidak</option></select>
+                            <select id="saudara_masih_hidup" required><option selected>Ya</option><option>Tidak</option></select>
                         </div>
                         <div class="af-field">
                             <label>Status Perkawinan <span class="required">*</span></label>
-                            <select required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
+                            <select id="saudara_status_perkawinan" required><option selected>Kawin</option><option>Belum Kawin</option><option>Cerai</option><option>Meninggal</option></select>
                         </div>
                         <div class="af-field" style="margin-bottom:0;">
                             <label>Tanggal Menikah</label>
-                            <input type="text" placeholder="Pilih Tanggal">
+                            <input type="date" id="saudara_tanggal_menikah" placeholder="Pilih Tanggal">
                         </div>
                     </div>
                 </div>
@@ -1129,39 +1064,40 @@
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Tempat Lahir</label>
-                            <input type="text" placeholder="Ketik Tempat">
+                            <input type="text" id="saudara_tempat_lahir" placeholder="Ketik Tempat">
                         </div>
                         <div class="af-field">
                             <label>Tanggal Lahir</label>
-                            <input type="text" placeholder="Pilih Tanggal">
+                            <input type="date" id="saudara_tanggal_lahir" placeholder="Pilih Tanggal">
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Jenis Kelamin <span class="required">*</span></label>
-                            <select required data-edit-col="3"><option value="" selected>Pilih Jenis Kelamin</option><option>Pria</option><option>Wanita</option></select>
+                            <select id="saudara_jenis_kelamin" required data-edit-col="3"><option value="" selected>Pilih Jenis Kelamin</option><option>Pria</option><option>Wanita</option></select>
                         </div>
                         <div class="af-field">
                             <label>Agama</label>
-                            <select><option value="" selected>Pilih Agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option></select>
+                            <select id="saudara_agama"><option value="" selected>Pilih Agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select>
                         </div>
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>No HP</label>
-                            <input type="text">
+                            <input type="text" id="saudara_no_hp">
                         </div>
                         <div class="af-field">
                             <label>NIK</label>
-                            <input type="text">
+                            <input type="text" id="saudara_nik">
                         </div>
                     </div>
                     <div class="af-field" style="margin-bottom:0;">
                         <label>Foto</label>
                         <div style="border:1px solid #D1D5DB; border-top:1px solid #1B2F4B; min-height:110px; background:#fff;"></div>
                         <div class="file-edoc-box">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                            <span class="edoc-empty" id="saudara_foto_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="saudara_foto" accept="image/*" style="display:none" onchange="document.getElementById('saudara_foto_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('saudara_foto').click()"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
                 </div>
@@ -1175,12 +1111,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list"></i> RIWAYAT PERUBAHAN NIP</div>
+                <div class="dh-right" id="nip-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showPerubahanNipForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetNipForm();showPerubahanNipForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showPerubahanNipList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -1199,10 +1136,8 @@
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="9">Tidak ada data yang ditemukan.</td>
-                        </tr>
+                    <tbody id="nip-body">
+                        <tr><td colspan="9">Tidak ada data yang ditemukan.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -1213,19 +1148,15 @@
         <div id="perubahan-nip-form" class="d-none">
             <div class="alamat-form-cols">
                 <div class="alamat-card">
+                    <input type="hidden" id="nip_id_hidden" value="">
                     <div class="af-field">
                         <label>NIP Baru <span class="required">*</span></label>
-                        <input type="text" placeholder="Ketik NIP" maxlength="18">
+                        <input type="text" id="nip_baru" placeholder="Ketik NIP" maxlength="18">
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>Tanggal SK</label>
-                            <div class="af-dategroup">
-                                <input type="text" placeholder="DD/MM/YYYY">
-                                <button type="button" class="dg-x" title="Hapus"><i class="bi bi-x"></i></button>
-                                <div class="dg-sep"></div>
-                                <button type="button" class="dg-cal" title="Pilih Tanggal"><i class="bi bi-calendar3"></i></button>
-                            </div>
+                            <input type="date" id="nip_tanggal_sk">
                         </div>
                         <div class="af-field">
                             <label>Jenis NIP <span class="required">*</span></label>
@@ -1238,29 +1169,25 @@
                     </div>
                     <div class="af-field" style="margin-bottom:0;">
                         <label>Alasan Perubahan</label>
-                        <textarea rows="3" placeholder="Ketikkan keterangan"></textarea>
+                        <textarea rows="3" id="nip_alasan_perubahan" placeholder="Ketikkan keterangan"></textarea>
                     </div>
                 </div>
                 <div class="alamat-card">
                     <div class="af-field">
                         <label>No SK</label>
-                        <input type="text" placeholder="Nomor Surat Keputusan">
+                        <input type="text" id="nip_no_sk" placeholder="Nomor Surat Keputusan">
                     </div>
                     <div class="af-field">
                         <label>TMT NIP Baru</label>
-                        <div class="af-dategroup">
-                            <input type="text" placeholder="DD/MM/YYYY">
-                            <button type="button" class="dg-x" title="Hapus"><i class="bi bi-x"></i></button>
-                            <div class="dg-sep"></div>
-                            <button type="button" class="dg-cal" title="Pilih Tanggal"><i class="bi bi-calendar3"></i></button>
-                        </div>
+                        <input type="date" id="nip_tmt_nip_baru">
                     </div>
                     <div class="af-field">
                         <label>SK</label>
                         <div class="nip-sk-box"></div>
                         <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                            <span class="edoc-empty" id="nip_sk_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="nip_sk_file" style="display:none" onchange="document.getElementById('nip_sk_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('nip_sk_file').click()"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
                 </div>
@@ -1275,13 +1202,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-person-badge"></i> PERUBAHAN NAMA</div>
-                <div class="dh-right">SHOWING <strong>1-2</strong> OF <strong>2</strong> ITEMS.</div>
+                <div class="dh-right" id="perubahan-nama-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showPerubahanNamaForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetPerubahanNamaForm();showPerubahanNamaForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showPerubahanNamaList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Perubahan Nama')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -1299,28 +1226,7 @@
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>NOVITA DIASTUTI</td>
-                            <td>NOVITA DIASTUTI, S.Kom</td>
-                            <td><span class="not-set">(tidak diset)</span></td>
-                            <td>01 Juni 2020</td>
-                            <td>01 Juni 2020</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat" onclick="aksiLihat('Perubahan Nama', 0)"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Perubahan Nama', this)"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>NOVITA DIASTUTI</td>
-                            <td>NOVITA DIASTUTI, S.Kom</td>
-                            <td>125/A.III/2018</td>
-                            <td>12 Juni 2018</td>
-                            <td>12 Juni 2018</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-file-earmark-text" title="Dokumen"></i><i class="bi bi-eye" title="Lihat" onclick="aksiLihat('Perubahan Nama', 1)"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Perubahan Nama', this)"></i><i class="bi bi-person" title="Profil"></i></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="perubahan-nama-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -1330,35 +1236,37 @@
         <div id="perubahan-nama-form" class="d-none">
             <div class="alamat-form-cols">
                 <div class="alamat-card">
+                    <input type="hidden" id="perubahan_nama_id_hidden" value="">
                     <div class="af-field">
                         <label>Nama Lama <span class="required">*</span></label>
-                        <input type="text" data-edit-col="1">
+                        <input type="text" id="nama_lama" data-edit-col="1">
                     </div>
                     <div class="af-field">
                         <label>Nama Baru <span class="required">*</span></label>
-                        <input type="text" data-edit-col="2">
+                        <input type="text" id="nama_baru" data-edit-col="2">
                     </div>
                     <div class="af-grid cols-2">
                         <div class="af-field">
                             <label>No SK</label>
-                            <input type="text" data-edit-col="3">
+                            <input type="text" id="nama_no_sk" data-edit-col="3">
                         </div>
                         <div class="af-field">
                             <label>Tanggal SK</label>
-                            <input type="text" placeholder="DD/MM/YYYY">
+                            <input type="date" id="nama_tanggal_sk">
                         </div>
                     </div>
                 </div>
                 <div class="alamat-card">
                     <div class="af-field">
                         <label>TMT Nama Baru</label>
-                        <input type="text" placeholder="DD/MM/YYYY" data-edit-col="5">
+                        <input type="date" id="nama_tmt_baru" data-edit-col="5">
                     </div>
                     <div class="af-field" style="margin-bottom:0;">
                         <label>SK Perubahan Nama</label>
                         <div class="file-edoc-box">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                            <span class="edoc-empty" id="nama_sk_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="nama_sk_file" style="display:none" onchange="document.getElementById('nama_sk_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('nama_sk_file').click()"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
                 </div>
@@ -1373,13 +1281,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list-ul"></i> RIWAYAT CPNS</div>
-                <div class="dh-right">SHOWING <strong>1-1</strong> OF <strong>1</strong> ITEM.</div>
+                <div class="dh-right" id="cpns-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showCpnsForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetCpnsForm();showCpnsForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showCpnsList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('CPNS')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -1396,17 +1304,7 @@
                             <th style="width:80px;">AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>NIP CPNS</td>
-                            <td>198911262015032003</td>
-                            <td>2015</td>
-                            <td>03 Mar</td>
-                            <td><span class="badge-terverifikasi">Selesai</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="showCpnsView(0)"></i><i class="bi bi-pencil" title="Ubah" onclick="showCpnsEdit(0)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('CPNS', this)"></i></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="cpns-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -1552,7 +1450,6 @@
         <div id="cpns-edit" class="d-none">
             <div class="mini-toolbar mb-3">
                 <button class="mt-btn" onclick="showCpnsView(0)"><i class="bi bi-eye"></i> Batal</button>
-                <button class="mt-btn" onclick="simpanCpnsEdit()"><i class="bi bi-save"></i> Simpan Perubahan</button>
             </div>
 
             <div class="module-detail-panel">
@@ -1754,12 +1651,14 @@
                         </div>
                     </div>
                 </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanCpnsEdit()"><i class="bi bi-save"></i> Simpan</button>
+                </div>
             </div>
         </div><!-- /#cpns-edit -->
 
         <div id="cpns-form" class="d-none">
             <div class="mini-toolbar mb-3">
-                <button class="mt-btn" onclick="simpanCpns()"><i class="bi bi-plus"></i> Tambah</button>
                 <button class="mt-btn" onclick="aksiLog('Detail CPNS')"><i class="bi bi-journal-text"></i> Log</button>
                 <button class="mt-btn" onclick="aksiLihat('CPNS')"><i class="bi bi-eye"></i> Lihat</button>
                 <button class="mt-btn" onclick="aksiEkspor('CPNS')"><i class="bi bi-download"></i> Export</button>
@@ -1767,8 +1666,9 @@
 
             <div class="module-detail-panel">
                 <div class="mdp-toolbar">
-                    <div class="mdp-title"><i class="bi bi-person-vcard"></i> Tambah CPNS</div>
+                    <div class="mdp-title"><i class="bi bi-person-vcard"></i> Tambah / Edit CPNS</div>
                 </div>
+                <input type="hidden" id="cpns_id_hidden" value="">
 
                 <!-- A. INFORMASI JABATAN -->
                 <div class="mdp-section">
@@ -1793,7 +1693,7 @@
                             </div>
                             <div class="af-field">
                                 <label>TMT</label>
-                                <input type="text" class="cpns-field" data-field="tmt" placeholder="DD/MM/YYYY">
+                                <input type="date" class="cpns-field" data-field="tmt">
                             </div>
                             <div class="af-field">
                                 <label>STATUS</label>
@@ -1911,7 +1811,7 @@
                         <div class="alamat-card">
                             <div class="af-field">
                                 <label>TMT SK <span class="required">*</span></label>
-                                <input type="date" class="cpns-field" data-field="tmt_sk" required>
+                                <input type="number" class="cpns-field" data-field="tmt_sk" required>
                             </div>
                             <div class="af-field">
                                 <label>KPPN <span class="required">*</span></label>
@@ -1951,8 +1851,9 @@
                     <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> SK CPNS</div>
                     <div class="mdp-edoc-body">
                         <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                            <span class="edoc-empty" id="cpns_sk_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="cpns_sk_cpns_file" style="display:none" onchange="document.getElementById('cpns_sk_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('cpns_sk_cpns_file').click()"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
                 </div>
@@ -1961,10 +1862,14 @@
                     <div class="mdp-edoc-head"><i class="bi bi-file-earmark-text text-secondary"></i> Dokumen Persetujuan Teknis</div>
                     <div class="mdp-edoc-body">
                         <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                            <span class="edoc-empty" id="cpns_dok_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="cpns_dok_file" style="display:none" onchange="document.getElementById('cpns_dok_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('cpns_dok_file').click()"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanCpns()"><i class="bi bi-save"></i> Simpan</button>
                 </div>
             </div>
         </div><!-- /#cpns-form -->
@@ -1976,13 +1881,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list-ul"></i> RIWAYAT PNS</div>
-                <div class="dh-right">SHOWING <strong>1-1</strong> OF <strong>1</strong> ITEM.</div>
+                <div class="dh-right" id="pns-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showPnsForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetPnsForm();showPnsForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showPnsList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('PNS')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -1999,17 +1904,7 @@
                             <th style="width:80px;">AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>NIP PNS</td>
-                            <td>198911262015032003</td>
-                            <td>2015</td>
-                            <td>01 Sep 2016</td>
-                            <td><span class="badge-terverifikasi">Selesai</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="showPnsView(0)"></i><i class="bi bi-pencil" title="Ubah" onclick="showPnsEdit(0)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('PNS', this)"></i></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="pns-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -2171,7 +2066,6 @@
         <div id="pns-edit" class="d-none">
             <div class="mini-toolbar mb-3">
                 <button class="mt-btn" onclick="showPnsView(0)"><i class="bi bi-eye"></i> Batal</button>
-                <button class="mt-btn" onclick="simpanPnsEdit()"><i class="bi bi-save"></i> Simpan Perubahan</button>
             </div>
 
             <div class="module-detail-panel">
@@ -2352,12 +2246,14 @@
                         </div>
                     </div>
                 </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanPnsEdit()"><i class="bi bi-save"></i> Simpan</button>
+                </div>
             </div>
         </div><!-- /#pns-edit -->
 
         <div id="pns-form" class="d-none">
             <div class="mini-toolbar mb-3">
-                <button class="mt-btn" onclick="simpanPns()"><i class="bi bi-plus"></i> Tambah</button>
                 <button class="mt-btn" onclick="aksiLog('Detail PNS')"><i class="bi bi-journal-text"></i> Log</button>
                 <button class="mt-btn" onclick="aksiLihat('PNS')"><i class="bi bi-eye"></i> Lihat</button>
                 <button class="mt-btn" onclick="aksiEkspor('PNS')"><i class="bi bi-download"></i> Export</button>
@@ -2365,8 +2261,9 @@
 
             <div class="module-detail-panel">
                 <div class="mdp-toolbar">
-                    <div class="mdp-title"><i class="bi bi-person-check"></i> Tambah PNS</div>
+                    <div class="mdp-title"><i class="bi bi-person-check"></i> Tambah / Edit PNS</div>
                 </div>
+                <input type="hidden" id="pns_id_hidden" value="">
 
                 <!-- A. INFORMASI JABATAN -->
                 <div class="mdp-section">
@@ -2391,7 +2288,7 @@
                             </div>
                             <div class="af-field">
                                 <label>TMT</label>
-                                <input type="text" class="pns-field" data-field="tmt" placeholder="DD/MM/YYYY">
+                                <input type="date" class="pns-field" data-field="tmt">
                             </div>
                             <div class="af-field">
                                 <label>STATUS</label>
@@ -2509,7 +2406,7 @@
                         <div class="alamat-card">
                             <div class="af-field">
                                 <label>TMT SK <span class="required">*</span></label>
-                                <input type="date" class="pns-field" data-field="tmt_sk" required>
+                                <input type="number" class="pns-field" data-field="tmt_sk" required>
                             </div>
                             <div class="af-field">
                                 <label>KPPN <span class="required">*</span></label>
@@ -2528,8 +2425,9 @@
                     <div class="mdp-edoc-head"><i class="bi bi-file-earmark-pdf text-danger"></i> SK PNS</div>
                     <div class="mdp-edoc-body">
                         <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                            <span class="edoc-empty" id="pns_sk_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="pns_sk_pns_file" style="display:none" onchange="document.getElementById('pns_sk_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('pns_sk_pns_file').click()"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
                 </div>
@@ -2538,10 +2436,14 @@
                     <div class="mdp-edoc-head"><i class="bi bi-file-earmark-text text-secondary"></i> Dokumen Persetujuan Teknis</div>
                     <div class="mdp-edoc-body">
                         <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                            <span class="edoc-empty" id="pns_dok_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="pns_dok_file" style="display:none" onchange="document.getElementById('pns_dok_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('pns_dok_file').click()"><i class="bi bi-folder2-open"></i></button>
                         </div>
                     </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanPns()"><i class="bi bi-save"></i> Simpan</button>
                 </div>
             </div>
         </div><!-- /#pns-form -->
@@ -2554,13 +2456,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list-ul"></i> RIWAYAT PANGKAT</div>
-                <div class="dh-right">SHOWING <strong>14</strong> OF <strong>4</strong> ITEMS.</div>
+                <div class="dh-right" id="pangkat-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="showPangkatForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah" onclick="resetPangkatForm();showPangkatForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showPangkatList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Pangkat')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -2578,151 +2480,7 @@
                             <th style="width:80px;">AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>III/b - Penata Muda Tingkat I</td>
-                            <td>KETUA PENGADILAN TINGGI YOGYAKARTA</td>
-                            <td>01 April 2026</td>
-                            <td>55/KPT.W13-U/SK.KP.2.1.III/2026</td>
-                            <td>Regular</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(0)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>III/a - Penata Muda</td>
-                            <td>KPT YOGYAKARTA</td>
-                            <td>01 April 2022</td>
-                            <td>W13-U/74/SK/KPT/IV/2022</td>
-                            <td>Penyesuaian Ijazah</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(1)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>II/d - Pengatur Tingkat I</td>
-                            <td>KETUA PENGADILAN TINGGI YOGYAKARTA</td>
-                            <td>01 April 2019</td>
-                            <td>W13-U/39/SK/KPT/III/2019</td>
-                            <td>Regular</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(2)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Maret 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(3)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>03 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(4)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(5)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>7</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(6)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>8</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(7)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>9</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(8)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>10</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(9)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>11</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(10)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>12</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(11)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>13</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(12)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>14</td>
-                            <td>II/c - Pengatur</td>
-                            <td>Sekretariat Mahkamah Agung RI</td>
-                            <td>02 Mar 2015</td>
-                            <td>253/SEK/CPNS.04.1/2/2015</td>
-                            <td>Pengangkatan CPNS</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-pencil" title="Ubah" onclick="showPangkatEdit(13)"></i></td>
-                        </tr>
-                        <tr>
-                            <td class="text-center" colspan="8"><a href="#tab-cpns" style="color:#DC2626; font-weight:600; text-decoration:none;" onclick="event.preventDefault(); openModuleView('tab-cpns');">Menu CPNS</a></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="pangkat-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -2732,7 +2490,6 @@
         <div id="pangkat-edit" class="d-none">
             <div class="mini-toolbar mb-3">
                 <button class="mt-btn" onclick="showPangkatList()"><i class="bi bi-arrow-left"></i> Batal</button>
-                <button class="mt-btn" onclick="simpanPangkatEdit()"><i class="bi bi-save"></i> Simpan Perubahan</button>
             </div>
 
             <div class="module-detail-panel">
@@ -2840,12 +2597,14 @@
                         </div>
                     </div>
                 </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanPangkatEdit()"><i class="bi bi-save"></i> Simpan</button>
+                </div>
             </div>
         </div><!-- /#pangkat-edit -->
 
         <div id="pangkat-form" class="d-none">
             <div class="mini-toolbar mb-3">
-                <button class="mt-btn" onclick="simpanPangkat()"><i class="bi bi-plus"></i> Tambah</button>
                 <button class="mt-btn" onclick="aksiLog('Detail Pangkat')"><i class="bi bi-journal-text"></i> Log</button>
                 <button class="mt-btn" onclick="aksiLihat('Detail Pangkat', 0)"><i class="bi bi-eye"></i> Lihat</button>
                 <button class="mt-btn" onclick="aksiEkspor('Pangkat')"><i class="bi bi-download"></i> Export</button>
@@ -2853,8 +2612,9 @@
 
             <div class="module-detail-panel">
                 <div class="mdp-toolbar">
-                    <div class="mdp-title"><i class="bi bi-person-bounding-box"></i> Tambah Riwayat Pangkat</div>
+                    <div class="mdp-title"><i class="bi bi-person-bounding-box"></i> Tambah / Edit Riwayat Pangkat</div>
                 </div>
+                <input type="hidden" id="pangkat_id_hidden" value="">
 
                 <div class="alamat-form-cols">
                     <div class="alamat-card">
@@ -2878,11 +2638,7 @@
                         </div>
                         <div class="af-field">
                             <label>TANGGAL PERSETUJUAN TEKNIS <span class="required">*</span></label>
-                            <div class="datagroup">
-                                <input type="number" class="dg-input" data-dg="hari" min="0" max="31">
-                                <input type="number" class="dg-input" data-dg="bulan" min="0" max="12">
-                                <input type="number" class="dg-input" data-dg="tahun" min="0">
-                            </div>
+                            <input type="date" class="pangkat-field pf-field" data-field="tanggal_persetujuan_teknis">
                         </div>
                         <div class="af-field">
                             <label>TINGKAT PENDIDIKAN <span class="required">*</span></label>
@@ -2900,11 +2656,7 @@
                         </div>
                         <div class="af-field">
                             <label>TMT GOLONGAN <span class="required">*</span></label>
-                            <div class="datagroup">
-                                <input type="number" class="dg-input" data-dg="hari" min="0" max="31">
-                                <input type="number" class="dg-input" data-dg="bulan" min="0" max="12">
-                                <input type="number" class="dg-input" data-dg="tahun" min="0">
-                            </div>
+                            <input type="date" class="pangkat-field pf-field" data-field="tmt_golongan">
                         </div>
                         <div class="af-field">
                             <label>GOLONGAN RUANG <span class="required">*</span></label>
@@ -2928,11 +2680,7 @@
                         </div>
                         <div class="af-field">
                             <label>TANGGAL SK PANGKAT <span class="required">*</span></label>
-                            <div class="datagroup">
-                                <input type="number" class="dg-input" data-dg="hari" min="0" max="31">
-                                <input type="number" class="dg-input" data-dg="bulan" min="0" max="12">
-                                <input type="number" class="dg-input" data-dg="tahun" min="0">
-                            </div>
+                            <input type="date" class="pangkat-field pf-field" data-field="tanggal_sk_pangkat">
                         </div>
                         <div class="af-field">
                             <label>GAJI POKOK</label>
@@ -2945,18 +2693,23 @@
                         <div class="af-field">
                             <label>SK PANGKAT <span class="required">*</span></label>
                             <div class="file-edoc-box mt-2">
-                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                                <span class="edoc-empty" id="pangkat_sk_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                                <input type="file" id="pangkat_sk_file" style="display:none" onchange="document.getElementById('pangkat_sk_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                                <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('pangkat_sk_file').click()"><i class="bi bi-folder2-open"></i></button>
                             </div>
                         </div>
                         <div class="af-field" style="margin-bottom:0;">
                             <label>DOKUMEN PERSETUJUAN TEKNIS</label>
                             <div class="file-edoc-box mt-2">
-                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-folder2-open"></i></button>
+                                <span class="edoc-empty" id="pangkat_dok_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                                <input type="file" id="pangkat_dok_file" style="display:none" onchange="document.getElementById('pangkat_dok_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                                <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('pangkat_dok_file').click()"><i class="bi bi-folder2-open"></i></button>
                             </div>
                         </div>
                     </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanPangkat()"><i class="bi bi-save"></i> Simpan</button>
                 </div>
             </div>
         </div><!-- /#pangkat-form -->
@@ -2970,15 +2723,15 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list-ul"></i> RIWAYAT JABATAN</div>
-                <div class="dh-right">SHOWING <strong>1-2</strong> OF <strong>2</strong> ITEM.</div>
+                <div class="dh-right" id="jabatan-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan" onclick="showJabatanForm('jabatan')"><i class="bi bi-plus"></i> Jabatan</button>
-                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan PLH/PLT" onclick="showJabatanForm('plh')"><i class="bi bi-plus"></i> Jabatan PLH/PLT</button>
-                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan Non MA" onclick="showJabatanForm('nonma')"><i class="bi bi-plus"></i> Jabatan Non MA</button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan" onclick="resetJabatanForm();showJabatanForm('jabatan')"><i class="bi bi-plus"></i> Jabatan</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan PLH/PLT" onclick="resetJabatanPlhForm();showJabatanForm('plh')"><i class="bi bi-plus"></i> Jabatan PLH/PLT</button>
+                    <button type="button" class="daftar-btn primary" title="Tambah Jabatan Non MA" onclick="resetJabatanNonmaForm();showJabatanForm('nonma')"><i class="bi bi-plus"></i> Jabatan Non MA</button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showJabatanList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('Jabatan')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -2988,36 +2741,15 @@
                         <tr>
                             <th style="width:48px;">NO</th>
                             <th style="width:160px;">JABATAN</th>
-                            <th>INSTANSI</th>
+                            <th>INSTANSI / UNIT</th>
                             <th style="width:110px;">TANGGAL</th>
                             <th style="width:100px;">TMT</th>
-                            <th style="width:100px;">JENIS MUTASI</th>
+                            <th style="width:120px;">JENIS</th>
                             <th style="width:100px;">STATUS</th>
-                            <th style="width:80px;">AKSI</th>
+                            <th style="width:90px;">AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Kasie Perdataan dan Kepustakaan</td>
-                            <td>Pengadilan Negeri Yogyakarta</td>
-                            <td>02 Mar 2026</td>
-                            <td>03 Apr 2026</td>
-                            <td>Mutasi Jabatan Struktural</td>
-                            <td><span class="badge-terverifikasi">Terverifikasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="showJabatanView(0)"></i><i class="bi bi-pencil" title="Ubah" onclick="showJabatanEdit(0)"></i><i class="bi bi-journal-text" title="Log Perubahan" onclick="aksiLogJabatan(0)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Jabatan', this)"></i></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Penata Layanan Operasional</td>
-                            <td>Pengadilan Negeri Yogyakarta</td>
-                            <td>02 Okt 2023</td>
-                            <td>02 Okt 2023</td>
-                            <td>Kenaikan Pangkat</td>
-                            <td><span class="badge-terverifikasi">Terverifikasi</span></td>
-                            <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat" onclick="showJabatanView(1)"></i><i class="bi bi-pencil" title="Ubah" onclick="showJabatanEdit(1)"></i><i class="bi bi-journal-text" title="Log Perubahan" onclick="aksiLogJabatan(1)"></i><i class="bi bi-trash" title="Hapus" onclick="aksiHapus('Jabatan', this)"></i></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="jabatan-body"></tbody>
                 </table>
             </div>
             <div class="daftar-empty"></div>
@@ -3393,8 +3125,9 @@
 
             <div class="module-detail-panel">
                 <div class="mdp-toolbar">
-                    <div class="mdp-title"><i class="bi bi-plus"></i> Tambah Jabatan</div>
+                    <div class="mdp-title"><i class="bi bi-plus"></i> Tambah / Edit Jabatan</div>
                 </div>
+                <input type="hidden" id="jabatan_id_hidden" value="">
 
                 <!-- A. INFORMASI JABATAN -->
                 <div class="mdp-section">
@@ -3600,7 +3333,9 @@
                     </div>
                 </div>
 
-                <button type="button" class="btn-simpan-green mt-3" onclick="simpanJabatan()"><i class="bi bi-save"></i> Simpan Jabatan</button>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanJabatan()"><i class="bi bi-save"></i> Simpan</button>
+                </div>
             </div>
         </div><!-- /#jabatan-form -->
 
@@ -3732,14 +3467,17 @@
                         <div class="af-field">
                             <label>SK LAINNYA (eDoc)</label>
                             <div class="file-edoc-box mt-2">
-                                <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                                <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
+                                <span class="edoc-empty" id="plh_sk_lainnya_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                                <input type="file" id="plh_sk_lainnya_file" style="display:none" onchange="document.getElementById('plh_sk_lainnya_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                                <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('plh_sk_lainnya_file').click()"><i class="bi bi-upload"></i></button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <button type="button" class="btn-simpan-green mt-3" onclick="simpanJabatanPLH()"><i class="bi bi-save"></i> Simpan Jabatan PLH/PLT</button>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanJabatanPLH()"><i class="bi bi-save"></i> Simpan</button>
+                </div>
             </div>
         </div><!-- /#jabatan-plh-form -->
 
@@ -3752,8 +3490,9 @@
 
             <div class="module-detail-panel">
                 <div class="mdp-toolbar">
-                    <div class="mdp-title"><i class="bi bi-building"></i> Tambah Jabatan Non MA</div>
+                    <div class="mdp-title"><i class="bi bi-building"></i> Tambah / Edit Jabatan Non MA</div>
                 </div>
+                <input type="hidden" id="jabatan_nonma_id_hidden" value="">
 
                 <!-- A. INFORMASI INSTANSI NON MA -->
                 <div class="mdp-section">
@@ -3898,8 +3637,9 @@
                     <div class="af-field">
                         <label>SK PELEPASAN (eDoc)</label>
                         <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
+                            <span class="edoc-empty" id="nonma_sk_pelepasan_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="nonma_sk_pelepasan_file" style="display:none" onchange="document.getElementById('nonma_sk_pelepasan_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('nonma_sk_pelepasan_file').click()"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
@@ -3910,13 +3650,16 @@
                     <div class="af-field">
                         <label>SK LAINNYA (eDoc)</label>
                         <div class="file-edoc-box mt-2">
-                            <span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
-                            <button type="button" class="edoc-upload" title="Unggah"><i class="bi bi-upload"></i></button>
+                            <span class="edoc-empty" id="nonma_sk_lainnya_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span>
+                            <input type="file" id="nonma_sk_lainnya_file" style="display:none" onchange="document.getElementById('nonma_sk_lainnya_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'">
+                            <button type="button" class="edoc-upload" title="Unggah" onclick="document.getElementById('nonma_sk_lainnya_file').click()"><i class="bi bi-upload"></i></button>
                         </div>
                     </div>
                 </div>
 
-                <button type="button" class="btn-simpan-green mt-3" onclick="simpanJabatanNonMA()"><i class="bi bi-save"></i> Simpan Jabatan Non MA</button>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanJabatanNonMA()"><i class="bi bi-save"></i> Simpan</button>
+                </div>
             </div>
         </div><!-- /#jabatan-nonma-form -->
 
@@ -3929,13 +3672,13 @@
         <div class="daftar-panel">
             <div class="daftar-head">
                 <div class="dh-left"><i class="bi bi-list-ul"></i> KGB</div>
-                <div class="dh-right">SHOWING <strong>0-0</strong> OF <strong>0</strong> ITEM.</div>
+                <div class="dh-right" id="kgb-count">SHOWING <strong>0</strong> OF <strong>0</strong> ITEMS.</div>
             </div>
             <div class="daftar-note">
                 <span></span>
                 <div class="dn-actions">
-                    <button type="button" class="daftar-btn primary" title="Tambah KGB" onclick="showKgbForm()"><i class="bi bi-plus"></i></button>
-                    <button type="button" class="daftar-btn" title="Refresh"><i class="bi bi-arrow-repeat"></i></button>
+                    <button type="button" class="daftar-btn primary" title="Tambah KGB" onclick="resetKgbForm();showKgbForm()"><i class="bi bi-plus"></i></button>
+                    <button type="button" class="daftar-btn" title="Refresh" onclick="showKgbList()"><i class="bi bi-arrow-repeat"></i></button>
                     <button type="button" class="daftar-btn" title="Export" onclick="aksiEkspor('KGB')"><i class="bi bi-download"></i></button>
                 </div>
             </div>
@@ -3959,9 +3702,7 @@
                             <th>AKSI</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr><td colspan="14">Tidak ada data yang ditemukan.</td></tr>
-                    </tbody>
+                    <tbody id="kgb-body"></tbody>
                 </table>
             </div>
         </div>
@@ -3973,44 +3714,47 @@
                 <button class="mt-btn" onclick="showKgbList()"><i class="bi bi-arrow-left"></i> Kembali</button>
             </div>
             <div class="module-detail-panel">
-                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah KGB</div></div>
+                <div class="mdp-toolbar"><div class="mdp-title"><i class="bi bi-plus"></i> Tambah / Edit KGB</div></div>
+                <input type="hidden" id="kgb_id_hidden" value="">
                 <div class="alamat-form-cols">
                     <div class="alamat-card">
-                        <div class="af-field"><label>JENIS KGB <span class="required">*</span></label><select class="kgb-field" required><option value="">Pilih Jenis KGB</option><option>KGB Berkala</option><option>KGB Penyesuaian</option><option>KGB Perpanjangan</option></select></div>
-                        <div class="af-field"><label>NOMOR SK KGB <span class="required">*</span></label><input type="text" class="kgb-field" required></div>
-                        <div class="af-field"><label>TANGGAL SK KGB <span class="required">*</span></label><input type="date" class="kgb-field" required></div>
-                        <div class="af-field"><label>NOMOR PERTEK BKN <span class="required">*</span></label><input type="text" class="kgb-field" required></div>
-                        <div class="af-field"><label>TANGGAL PERTEK BKN <span class="required">*</span></label><input type="date" class="kgb-field" required></div>
-                        <div class="af-field"><label>MULAI TMT KGB <span class="required">*</span></label><input type="date" class="kgb-field" required></div>
+                        <div class="af-field"><label>JENIS KGB <span class="required">*</span></label><select class="kgb-field" data-field="jenis_kgb" required><option value="">Pilih Jenis KGB</option><option>KGB Berkala</option><option>KGB Penyesuaian</option><option>KGB Perpanjangan</option></select></div>
+                        <div class="af-field"><label>NOMOR SK KGB <span class="required">*</span></label><input type="text" class="kgb-field" data-field="nomor_sk_kgb" required></div>
+                        <div class="af-field"><label>TANGGAL SK KGB <span class="required">*</span></label><input type="date" class="kgb-field" data-field="tanggal_sk_kgb" required></div>
+                        <div class="af-field"><label>NOMOR PERTEK BKN <span class="required">*</span></label><input type="text" class="kgb-field" data-field="nomor_pertek_bkn" required></div>
+                        <div class="af-field"><label>TANGGAL PERTEK BKN <span class="required">*</span></label><input type="date" class="kgb-field" data-field="tanggal_pertek_bkn" required></div>
+                        <div class="af-field"><label>MULAI TMT KGB <span class="required">*</span></label><input type="date" class="kgb-field" data-field="tmt_kgb" required></div>
                         <div class="af-grid cols-2">
-                            <div class="af-field"><label>MASA KERJA TAHUN <span class="required">*</span></label><input type="number" class="kgb-field" required></div>
-                            <div class="af-field"><label>MASA KERJA BULAN <span class="required">*</span></label><input type="number" class="kgb-field" required></div>
+                            <div class="af-field"><label>MASA KERJA TAHUN <span class="required">*</span></label><input type="number" class="kgb-field" data-field="masa_kerja_tahun" required></div>
+                            <div class="af-field"><label>MASA KERJA BULAN <span class="required">*</span></label><input type="number" class="kgb-field" data-field="masa_kerja_bulan" required></div>
                         </div>
                         <div class="af-grid cols-2">
-                            <div class="af-field"><label>GOLONGAN RUANG <span class="required">*</span></label><input type="text" class="kgb-field" placeholder="III/b - Penata Muda Tingkat I"></div>
-                            <div class="af-field"><label>GAJI POKOK <span class="required">*</span></label><input type="text" class="kgb-field" placeholder="Rp 2.854.000,00"></div>
+                            <div class="af-field"><label>GOLONGAN RUANG <span class="required">*</span></label><input type="text" class="kgb-field" data-field="golongan_ruang" placeholder="III/b - Penata Muda Tingkat I"></div>
+                            <div class="af-field"><label>GAJI POKOK <span class="required">*</span></label><input type="text" class="kgb-field" data-field="gaji_pokok" placeholder="Rp 2.854.000,00"></div>
                         </div>
                         <div class="af-grid cols-2">
-                            <div class="af-field"><label>PERATURAN <span class="required">*</span></label><input type="text" class="kgb-field" placeholder="PP No. 13 Tahun 2017"></div>
-                            <div class="af-field"><label>BESARAN GAJI <span class="required">*</span></label><input type="text" class="kgb-field" placeholder="Rp 500.000,00"></div>
+                            <div class="af-field"><label>PERATURAN <span class="required">*</span></label><input type="text" class="kgb-field" data-field="peraturan" placeholder="PP No. 13 Tahun 2017"></div>
+                            <div class="af-field"><label>BESARAN GAJI <span class="required">*</span></label><input type="text" class="kgb-field" data-field="besaran_gaji" placeholder="Rp 500.000,00"></div>
                         </div>
                     </div>
                     <div class="alamat-card">
                         <div class="af-field">
                             <label>SK KGB <span class="required">*</span></label>
-                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            <div class="file-edoc-box"><span class="edoc-empty" id="kgb_sk_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><input type="file" id="kgb_sk_file" style="display:none" onchange="document.getElementById('kgb_sk_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'"><button type="button" class="edoc-upload" onclick="document.getElementById('kgb_sk_file').click()"><i class="bi bi-folder2-open"></i></button></div>
                         </div>
                         <div class="af-field">
                             <label>PERTEK BKN <span class="required">*</span></label>
-                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            <div class="file-edoc-box"><span class="edoc-empty" id="kgb_pertek_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><input type="file" id="kgb_pertek_file" style="display:none" onchange="document.getElementById('kgb_pertek_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'"><button type="button" class="edoc-upload" onclick="document.getElementById('kgb_pertek_file').click()"><i class="bi bi-folder2-open"></i></button></div>
                         </div>
                         <div class="af-field">
                             <label>SK LAINNYA <span class="required">*</span></label>
-                            <div class="file-edoc-box"><span class="edoc-empty"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><button type="button" class="edoc-upload"><i class="bi bi-folder2-open"></i></button></div>
+                            <div class="file-edoc-box"><span class="edoc-empty" id="kgb_sk_lainnya_label"><i class="bi bi-file-earmark-text"></i>(Tidak ada edoc)</span><input type="file" id="kgb_sk_lainnya_file" style="display:none" onchange="document.getElementById('kgb_sk_lainnya_label').textContent=this.files[0]?this.files[0].name:'(Tidak ada edoc)'"><button type="button" class="edoc-upload" onclick="document.getElementById('kgb_sk_lainnya_file').click()"><i class="bi bi-folder2-open"></i></button></div>
                         </div>
                     </div>
                 </div>
-                <button type="button" class="btn-simpan-green mt-3" onclick="simpanKgb()"><i class="bi bi-save"></i> Simpan</button>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                    <button type="button" class="btn-simpan-green" onclick="simpanKgb()"><i class="bi bi-save"></i> Simpan</button>
+                </div>
             </div>
         </div>
     </div>
@@ -4200,7 +3944,12 @@
                             <td>Satya Lencana Karya Satya 20 Tahun</td>
                             <td>Tanda Kehormatan</td>
                             <td>2023</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -4209,7 +3958,12 @@
                             <td>Bintang Jasa Utama Kelas III</td>
                             <td>Tanda Kehormatan</td>
                             <td>2020</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
@@ -4614,7 +4368,12 @@
                             <td></td>
                             <td>S.Kom</td>
                             <td><span class="badge-terverifikasi">Ya</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -4626,7 +4385,12 @@
                             <td></td>
                             <td></td>
                             <td><span class="badge-terverifikasi">Ya</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -4638,7 +4402,12 @@
                             <td></td>
                             <td></td>
                             <td><span class="badge-terverifikasi">Ya</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -4650,7 +4419,12 @@
                             <td></td>
                             <td></td>
                             <td><span class="badge-terverifikasi">Ya</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -4662,7 +4436,12 @@
                             <td></td>
                             <td></td>
                             <td><span class="badge-terverifikasi">Ya</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
@@ -4789,7 +4568,12 @@
                             <td>w13/u1886/KP.01.1/X/2018</td>
                             <td>16 Oktober 2018</td>
                             <td><span class="badge-mdp done">Lulus</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
@@ -4917,7 +4701,12 @@
                             <td>00003080/DIKLAT PRAJABATAN IV/005/3210/LAN/2016</td>
                             <td>25 April 2016</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
@@ -5066,7 +4855,12 @@
                             <td>15 Maret 2023</td>
                             <td>14 Maret 2028</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
@@ -5201,7 +4995,12 @@
                             <td><span class="text-success fw-bold">98.50 / SB</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5210,7 +5009,12 @@
                             <td><span class="text-success fw-bold">97.20 / SB</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5219,7 +5023,12 @@
                             <td><span class="text-success fw-bold">96.80 / SB</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5228,7 +5037,12 @@
                             <td><span class="text-success fw-bold">95.60 / SB</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5237,7 +5051,12 @@
                             <td><span class="text-success fw-bold">94.30 / SB</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5246,7 +5065,12 @@
                             <td><span class="text-success fw-bold">93.10 / B</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5255,7 +5079,12 @@
                             <td><span class="text-success fw-bold">92.50 / B</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5264,7 +5093,12 @@
                             <td><span class="text-success fw-bold">91.80 / B</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5273,7 +5107,12 @@
                             <td><span class="text-success fw-bold">90.20 / B</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5282,7 +5121,12 @@
                             <td><span class="text-success fw-bold">89.60 / B</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5291,7 +5135,12 @@
                             <td><span class="text-success fw-bold">88.40 / C</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5300,7 +5149,12 @@
                             <td><span class="text-success fw-bold">87.20 / C</span></td>
                             <td>Dr. Bambang Sutrisno, S.H., M.H.</td>
                             <td><span class="text-muted">Belum</span></td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
@@ -5436,7 +5290,12 @@
                             <td>2025</td>
                             <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
                             <td>04 Maret 2026</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5444,7 +5303,12 @@
                             <td>2024</td>
                             <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
                             <td>13 Maret 2025</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5452,7 +5316,12 @@
                             <td>2023</td>
                             <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
                             <td>09 Januari 2024</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5460,7 +5329,12 @@
                             <td>2022</td>
                             <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
                             <td>24 Januari 2023</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5468,7 +5342,12 @@
                             <td>2021</td>
                             <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
                             <td>06 Januari 2022</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5476,7 +5355,12 @@
                             <td>2020</td>
                             <td><span class="text-warning fw-bold">Terverifikasi Lengkap</span></td>
                             <td>11 Agustus 2020</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5484,7 +5368,12 @@
                             <td>2020</td>
                             <td><span class="text-success fw-bold">Sudah Lapor - TePat</span></td>
                             <td>18 Januari 2021</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
@@ -5575,7 +5464,12 @@
                             <td>Libur tahunan</td>
                             <td>123/KEP/2025</td>
                             <td>20 Desember 2024</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5586,7 +5480,12 @@
                             <td>Sakit</td>
                             <td>456/KEP/2025</td>
                             <td>10 Maret 2025</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5597,7 +5496,12 @@
                             <td>Melahirkan</td>
                             <td>789/KEP/2024</td>
                             <td>15 April 2024</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr>
@@ -5608,7 +5512,12 @@
                             <td>Menikah</td>
                             <td>101/KEP/2024</td>
                             <td>15 Juni 2024</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                         <tr class="da-row-gray">
@@ -5619,7 +5528,12 @@
                             <td>S2 Manajemen</td>
                             <td>202/KEP/2023</td>
                             <td>25 Agustus 2023</td>
-                            <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                            <td>${item.rt || '-'}</td>
+                <td>${item.rw || '-'}</td>
+                <td>${item.nomor_telepon || '-'}</td>
+                <td>${item.kelurahan || '-'}</td>
+                <td>${item.kode_pos || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
                             <td class="aksi" style="white-space:nowrap;"><i class="bi bi-eye" title="Lihat"></i><i class="bi bi-pencil" title="Ubah"></i><i class="bi bi-trash" title="Hapus"></i></td>
                         </tr>
                     </tbody>
@@ -5865,6 +5779,63 @@
     </div>
 </div>
 
+@push('styles')
+<style>
+    .af-homebase {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .af-homebase .switch-container {
+        position: relative;
+        display: inline-block;
+        width: 56px;
+        height: 26px;
+        cursor: pointer;
+    }
+    .af-homebase .switch-container input { opacity: 0; width: 0; height: 0; }
+    .af-homebase .switch-container {
+        position: relative;
+        display: inline-block;
+        width: 80px;
+        height: 34px;
+        cursor: pointer;
+    }
+    .af-homebase .switch-container input { opacity: 0; width: 0; height: 0; }
+    .af-homebase .slider {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: #bdc3c7;
+        transition: .3s;
+        border-radius: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        color: white;
+        font-weight: 700;
+        font-size: 11px;
+    }
+    .af-homebase .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .3s;
+        border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #1B2F4B; }
+    input:checked + .slider:before { transform: translateX(46px); }
+    .label-ya { display: none; }
+    input:checked + .slider .label-ya { display: block; }
+    .label-bukan { display: block; }
+    input:checked + .slider .label-bukan { display: none; }
+</style>
+@endpush
+
 @push('scripts')
 <script>
 function setCrumbDetail(label){
@@ -5983,27 +5954,207 @@ function showAlamatDetail(){
     window.scrollTo({top: 0, behavior:'smooth'});
 }
 
+function editAlamat(data) {
+    // Isi field lokasi
+    document.getElementById('provinsi').value = data.provinsi || '';
+    loadKabupaten(data.provinsi);
+    setTimeout(() => {
+        const kab = document.getElementById('kabupaten');
+        for (let i = 0; i < kab.options.length; i++) {
+            if (kab.options[i].value === data.kabupaten) {
+                kab.selectedIndex = i;
+                break;
+            }
+        }
+        loadKecamatan(data.kabupaten);
+        setTimeout(() => {
+            const kec = document.getElementById('kecamatan');
+            for (let i = 0; i < kec.options.length; i++) {
+                if (kec.options[i].value === data.kecamatan) {
+                    kec.selectedIndex = i;
+                    break;
+                }
+            }
+        }, 100);
+    }, 200);
+
+    // Isi field alamat lengkap
+    document.querySelector('textarea').value = data.alamat || '';
+    document.querySelector('select[data-edit-col="2"]').value = data.jenis_alamat || '';
+    
+    // Isi field tambahan: RT, RW, Nomor Telepon, Kelurahan, Kode Pos
+    const inputs = document.querySelectorAll('#alamat-form input[type="text"]');
+    if (inputs.length > 0) inputs[0].value = data.rt || '';
+    if (inputs.length > 1) inputs[1].value = data.rw || '';
+    if (inputs.length > 2) inputs[2].value = data.nomor_telepon || '';
+    if (inputs.length > 3) inputs[3].value = data.kelurahan || '';
+    if (inputs.length > 4) inputs[4].value = data.kode_pos || '';
+    
+    // Isi Home Base
+    document.getElementById('is_homebase_input').value = data.is_homebase ? '1' : '0';
+    document.getElementById('is_homebase_toggle').checked = data.is_homebase == 1;
+    updateHomebaseValue(document.getElementById('is_homebase_toggle'));
+    
+    // Set hidden ID for update (jika ada)
+    document.getElementById('alamat_id_hidden').value = data.id || '';
+
+    // Tampilkan form
+    showAlamatForm();
+}
+
 function showAlamatList(silent){
-    var list = document.getElementById('alamat-list');
-    var form = document.getElementById('alamat-form');
-    var det = document.getElementById('alamat-detail');
-    if(list) list.classList.remove('d-none');
-    if(form) form.classList.add('d-none');
-    if(det) det.classList.add('d-none');
-    if(!silent) setCrumbDetail('Daftar Alamat');
+    fetch('/alamat-data')
+    .then(r => r.json())
+    .then(data => {
+        let html = '';
+        data.forEach((item, i) => {
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.is_homebase ? 'Ya' : 'Bukan'}</td>
+                <td>${item.jenis_alamat || '-'}</td>
+                <td>${item.alamat || '-'}</td>
+                <td>${item.kabupaten || '-'}</td>
+                <td>${item.kecamatan || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    <i class="bi bi-eye" title="Lihat"></i>
+                    <i class="bi bi-pencil" title="Ubah" onclick="editAlamat(${JSON.stringify(item).replace(/"/g, '&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusAlamat(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('alamat-body').innerHTML = html;
+        
+        var list = document.getElementById('alamat-list');
+        var form = document.getElementById('alamat-form');
+        var det = document.getElementById('alamat-detail');
+        if(list) list.classList.remove('d-none');
+        if(form) form.classList.add('d-none');
+        if(det) det.classList.add('d-none');
+        if(!silent) setCrumbDetail('Daftar Alamat');
+    });
+}
+
+const areaData = {
+    'DIY': {
+        'Bantul': ['Bantul', 'Sewon', 'Pleret', 'Banguntapan', 'Piyungan'],
+        'Sleman': ['Depok', 'Mlati', 'Gamping', 'Ngaglik', 'Seyegan'],
+        'Yogyakarta': ['Umbulharjo', 'Kotagede', 'Mantinegaran', 'Danurejan'],
+        'Kulon Progo': ['Wates', 'Sentolo', 'Pengasih'],
+        'Gunung Kidul': ['Wonosari', 'Playen', 'Karangmojo']
+    }
+};
+
+function loadKabupaten(provId) {
+    const kabSelect = document.getElementById('kabupaten');
+    const kecSelect = document.getElementById('kecamatan');
+    kabSelect.innerHTML = '<option value="">Pilih Kabupaten</option>';
+    kecSelect.innerHTML = '<option value="">Pilih Kecamatan</option>';
+    kecSelect.disabled = true;
+
+    if (!provId || !areaData[provId]) {
+        kabSelect.disabled = true;
+        return;
+    }
+
+    Object.keys(areaData[provId]).forEach(kab => {
+        kabSelect.innerHTML += `<option value="${kab}">${kab}</option>`;
+    });
+    kabSelect.disabled = false;
+}
+
+function loadKecamatan(kabId) {
+    const provId = document.getElementById('provinsi').value;
+    const kecSelect = document.getElementById('kecamatan');
+    kecSelect.innerHTML = '<option value="">Pilih Kecamatan</option>';
+
+    if (!kabId || !areaData[provId] || !areaData[provId][kabId]) {
+        kecSelect.disabled = true;
+        return;
+    }
+
+    areaData[provId][kabId].forEach(kec => {
+        kecSelect.innerHTML += `<option value="${kec}">${kec}</option>`;
+    });
+    kecSelect.disabled = false;
+}
+
+function updateHomebaseValue(cb) {
+    let input = document.getElementById('is_homebase_input');
+    input.value = cb.checked ? '1' : '0';
+}
+
+function hapusAlamat(id) {
+    if(!confirm('Anda yakin ingin menghapus data ini?')) return;
+    
+    fetch('/alamat/' + id, {
+        method: 'DELETE',
+        headers: { 
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') 
+        }
+    })
+    .then(r => r.json())
+    .then(res => {
+        if(res.status === 'success') {
+            showAlamatList();
+            alert('Data berhasil dihapus');
+        } else {
+            alert('Gagal menghapus data');
+        }
+    });
 }
 
 function simpanAlamat(){
-    var form = document.getElementById('alamat-form');
-    if(isEditForm(form)){
-        applyEditFormToRow(form);
-        resetEditForm(form);
-        showAlamatList();
-        showAlert('Perubahan daftar alamat berhasil disimpan.');
-    } else {
-        showAlamatList();
-        showAlert('Daftar alamat baru berhasil disimpan.');
+    let form = document.getElementById('alamat-form');
+    let isHomebase = document.getElementById('is_homebase_input').value === '1';
+
+    // Pengecekan sederhana (bisa diperluas ke DB via fetch)
+    // Untuk notifikasi "homebase sudah ada", ini memerlukan pengecekan data di controller
+    
+    let formData = {
+        pegawai_id: 1, 
+        alamat: form.querySelector('textarea').value,
+        provinsi: document.getElementById('provinsi').value,
+        kabupaten: document.getElementById('kabupaten').value,
+        kecamatan: document.getElementById('kecamatan').value,
+        jenis_alamat: form.querySelector('select[data-edit-col="2"]').value,
+        is_homebase: document.getElementById('is_homebase_input').value,
+        rt: form.querySelectorAll('input[type="text"]')[0].value,
+        rw: form.querySelectorAll('input[type="text"]')[1].value,
+        nomor_telepon: form.querySelectorAll('input[type="text"]')[2].value,
+        kelurahan: form.querySelectorAll('input[type="text"]')[3].value,
+        kode_pos: form.querySelectorAll('input[type="text"]')[4].value,
+        alamat_id: document.getElementById('alamat_id_hidden').value
+    };
+
+    if (!formData.provinsi || !formData.kabupaten || !formData.kecamatan) {
+        alert('Harap pilih lokasi lengkap (Propinsi, Kabupaten, Kecamatan).');
+        return;
     }
+
+    let method = formData.alamat_id ? 'PUT' : 'POST';
+    let url = formData.alamat_id ? '/alamat/' + formData.alamat_id : '/alamat';
+
+    fetch(url, {
+        method: method,
+        headers: { 
+            'Content-Type': 'application/json', 
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') 
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(r => {
+        if(!r.ok) throw new Error('HTTP error ' + r.status);
+        return r.json();
+    })
+    .then(res => {
+        if(res.status === 'success') {
+            showAlamatList();
+            alert('Data berhasil disimpan');
+        } else {
+            alert(res.message || 'Gagal menyimpan data');
+        }
+    });
 }
 
 function showKartuForm(){
@@ -6012,29 +6163,117 @@ function showKartuForm(){
     if(list) list.classList.add('d-none');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Kartu</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Kartu</span>';
+    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Kartu</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (document.getElementById('kartu_id_hidden').value ? 'Edit Kartu' : 'Tambah Kartu') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
 
 function showKartuList(silent){
-    var list = document.getElementById('kartu-list');
-    var form = document.getElementById('kartu-form');
-    if(list) list.classList.remove('d-none');
-    if(form) form.classList.add('d-none');
-    if(!silent) setCrumbDetail('Kartu');
+    fetch('/kartu-data')
+    .then(r => r.json())
+    .then(data => {
+        let html = '';
+        data.forEach((item, i) => {
+            const fileLink = item.file_kartu ? `<a href="/storage/${item.file_kartu}" target="_blank" title="Lihat file"><i class="bi bi-file-earmark-text"></i></a>` : '<span class="not-set">(tidak ada)</span>';
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.jenis_kartu || '-'}</td>
+                <td>${item.no_kartu || '-'}</td>
+                <td>${item.keterangan || '<span class="not-set">(tidak diset)</span>'}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.file_kartu ? `<a href="/storage/${item.file_kartu}" target="_blank" title="Dokumen"><i class="bi bi-file-earmark-text"></i></a>` : `<i class="bi bi-file-earmark-text text-muted" title="Dokumen"></i>`}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editKartu(${JSON.stringify(item).replace(/"/g, '&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusKartu(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('kartu-body').innerHTML = html;
+        var countEl = document.getElementById('kartu-count');
+        if(countEl) countEl.innerHTML = 'SHOWING <strong>' + (data.length ? ('1-' + data.length) : '0') + '</strong> OF <strong>' + data.length + '</strong> ITEMS.';
+        var list = document.getElementById('kartu-list');
+        var form = document.getElementById('kartu-form');
+        if(list) list.classList.remove('d-none');
+        if(form) form.classList.add('d-none');
+        if(!silent) setCrumbDetail('Kartu');
+    });
+}
+
+function editKartu(data){
+    document.getElementById('kartu_id_hidden').value = data.id || '';
+    document.getElementById('kartu_jenis').value = data.jenis_kartu || '';
+    document.getElementById('kartu_no').value = data.no_kartu || '';
+    document.getElementById('kartu_keterangan').value = data.keterangan || '';
+    document.getElementById('kartu_file_input').value = '';
+    document.getElementById('kartu_file_label').textContent = data.file_kartu ? data.file_kartu.split('/').pop() : '(Tidak ada edoc)';
+    showKartuForm();
+}
+
+function hapusKartu(id){
+    if(!confirm('Anda yakin ingin menghapus kartu ini?')) return;
+    fetch('/kartu/' + id, {
+        method: 'DELETE',
+        headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') }
+    })
+    .then(r => r.json())
+    .then(res => {
+        if(res.status === 'success'){ showKartuList(); alert('Kartu berhasil dihapus'); }
+        else { alert('Gagal menghapus kartu'); }
+    });
 }
 
 function simpanKartu(){
     var form = document.getElementById('kartu-form');
-    if(isEditForm(form)){
-        applyEditFormToRow(form);
-        resetEditForm(form);
-        showKartuList();
-        showAlert('Perubahan kartu berhasil disimpan.');
-    } else {
-        showKartuList();
-        showAlert('Kartu baru berhasil disimpan.');
-    }
+    var jenis = document.getElementById('kartu_jenis').value;
+    var no = document.getElementById('kartu_no').value;
+    if(!jenis || !no){ alert('Jenis Kartu dan No. Kartu wajib diisi.'); return; }
+
+    var fd = new FormData();
+    fd.append('pegawai_id', 1);
+    fd.append('jenis_kartu', jenis);
+    fd.append('no_kartu', no);
+    fd.append('keterangan', document.getElementById('kartu_keterangan').value);
+    var file = document.getElementById('kartu_file_input').files[0];
+    if(file) fd.append('file_kartu', file);
+    var id = document.getElementById('kartu_id_hidden').value;
+    if(id) fd.append('kartu_id', id);
+
+    fetch('/kartu', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') },
+        body: fd
+    })
+    .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(res => {
+        if(res.status === 'success'){
+            // reset form
+            document.getElementById('kartu_id_hidden').value = '';
+            document.getElementById('kartu_jenis').value = '';
+            document.getElementById('kartu_no').value = '';
+            document.getElementById('kartu_keterangan').value = '';
+            document.getElementById('kartu_file_input').value = '';
+            document.getElementById('kartu_file_label').textContent = '(Tidak ada edoc)';
+            showKartuList();
+            alert(id ? 'Perubahan kartu berhasil disimpan.' : 'Kartu baru berhasil disimpan.');
+        } else {
+            alert(res.message || 'Gagal menyimpan kartu');
+        }
+    })
+    .catch(err => { console.error(err); alert('Gagal menyimpan: ' + err.message); });
+}
+
+function resetPasanganForm(){
+    document.getElementById('pasangan_id_hidden').value='';
+    ['pasangan_tanggal_menikah','pasangan_jabatan','pasangan_instansi','pasangan_alamat_kantor','pasangan_nama','pasangan_nomor_kartu_suami','pasangan_ke','pasangan_tempat_lahir','pasangan_tanggal_lahir','pasangan_no_hp','pasangan_nik'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+    document.getElementById('pasangan_pekerjaan').value='Bapak/Ibu Rumah Tangga';
+    document.getElementById('pasangan_status_perkawinan').value='Kawin';
+    document.getElementById('pasangan_masih_hidup').value='Ya';
+    document.getElementById('pasangan_berhak_tunjangan').value='Ya';
+    document.getElementById('pasangan_agama').value='';
+    document.getElementById('pasangan_pendidikan_terakhir').value='';
+    ['pasangan_buku_nikah','pasangan_ktp_pasangan','pasangan_foto_pasangan'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+    document.getElementById('pasangan_buku_nikah_label').textContent='(Tidak ada edoc)';
+    document.getElementById('pasangan_ktp_label').textContent='(Tidak ada edoc)';
+    document.getElementById('pasangan_foto_label').textContent='(Belum ada foto)';
 }
 
 function showPasanganForm(){
@@ -6043,29 +6282,142 @@ function showPasanganForm(){
     if(list) list.classList.add('d-none');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Pasangan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Pasangan</span>';
+    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Pasangan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (document.getElementById('pasangan_id_hidden').value ? 'Edit Pasangan' : 'Tambah Pasangan') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
 
 function showPasanganList(silent){
-    var list = document.getElementById('pasangan-list');
-    var form = document.getElementById('pasangan-form');
-    if(list) list.classList.remove('d-none');
-    if(form) form.classList.add('d-none');
-    if(!silent) setCrumbDetail('Pasangan');
+    fetch('/pasangan-data')
+    .then(r=>r.json())
+    .then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.nama || '-'}</td>
+                <td>${item.tempat_lahir || '-'}</td>
+                <td>${item.tanggal_lahir || '-'}</td>
+                <td>${item.pekerjaan || '-'}</td>
+                <td>${item.jabatan || '-'}</td>
+                <td>${item.instansi || '-'}</td>
+                <td>${item.alamat_kantor || '-'}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.buku_nikah ? `<a href="/storage/${item.buku_nikah}" target="_blank" title="Lihat Buku Nikah"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-file-earmark-pdf text-muted" title="Buku Nikah (kosong)"></i>`}
+                    ${item.ktp_pasangan ? `<a href="/storage/${item.ktp_pasangan}" target="_blank" title="Lihat KTP Pasangan"><i class="bi bi-person-vcard" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-person-vcard text-muted" title="KTP Pasangan (kosong)"></i>`}
+                    ${item.foto_pasangan ? `<a href="/storage/${item.foto_pasangan}" target="_blank" title="Lihat Foto Pasangan"><i class="bi bi-image" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-image text-muted" title="Foto Pasangan (kosong)"></i>`}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editPasangan(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusPasangan(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('pasangan-body').innerHTML = html;
+        const countEl = document.getElementById('pasangan-count');
+        if(countEl) countEl.innerHTML = 'SHOWING <strong>' + (data.length?('1-'+data.length):'0') + '</strong> OF <strong>' + data.length + '</strong> ITEMS.';
+        var list = document.getElementById('pasangan-list');
+        var form = document.getElementById('pasangan-form');
+        if(list) list.classList.remove('d-none');
+        if(form) form.classList.add('d-none');
+        if(!silent) setCrumbDetail('Pasangan');
+    });
+}
+
+function editPasangan(data){
+    document.getElementById('pasangan_id_hidden').value = data.id || '';
+    document.getElementById('pasangan_tanggal_menikah').value = data.tanggal_menikah || '';
+    document.getElementById('pasangan_pekerjaan').value = data.pekerjaan || 'Bapak/Ibu Rumah Tangga';
+    document.getElementById('pasangan_jabatan').value = data.jabatan || '';
+    document.getElementById('pasangan_instansi').value = data.instansi || '';
+    document.getElementById('pasangan_alamat_kantor').value = data.alamat_kantor || '';
+    document.getElementById('pasangan_nama').value = data.nama || '';
+    document.getElementById('pasangan_nomor_kartu_suami').value = data.nomor_kartu_suami || '';
+    document.getElementById('pasangan_ke').value = data.pasangan_ke || '';
+    document.getElementById('pasangan_status_perkawinan').value = data.status_perkawinan || 'Kawin';
+    document.getElementById('pasangan_masih_hidup').value = data.masih_hidup || 'Ya';
+    document.getElementById('pasangan_berhak_tunjangan').value = data.berhak_tunjangan || 'Ya';
+    document.getElementById('pasangan_tempat_lahir').value = data.tempat_lahir || '';
+    document.getElementById('pasangan_tanggal_lahir').value = data.tanggal_lahir || '';
+    document.getElementById('pasangan_no_hp').value = data.no_hp || '';
+    document.getElementById('pasangan_nik').value = data.nik || '';
+    document.getElementById('pasangan_agama').value = data.agama || '';
+    document.getElementById('pasangan_pendidikan_terakhir').value = data.pendidikan_terakhir || '';
+    ['pasangan_buku_nikah','pasangan_ktp_pasangan','pasangan_foto_pasangan'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+    const setFileLabel = (labelId, path, emptyText) => {
+        const el = document.getElementById(labelId);
+        if(path){ el.innerHTML = `<a href="/storage/${path}" target="_blank" style="color:#2563eb;text-decoration:underline;">${path.split('/').pop()}</a>`; }
+        else { el.textContent = emptyText; }
+    };
+    setFileLabel('pasangan_buku_nikah_label', data.buku_nikah, '(Tidak ada edoc)');
+    setFileLabel('pasangan_ktp_label', data.ktp_pasangan, '(Tidak ada edoc)');
+    setFileLabel('pasangan_foto_label', data.foto_pasangan, '(Belum ada foto)');
+    showPasanganForm();
+}
+
+function hapusPasangan(id){
+    if(!confirm('Anda yakin ingin menghapus data pasangan ini?')) return;
+    fetch('/pasangan/' + id, {
+        method: 'DELETE',
+        headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') }
+    }).then(r=>r.json()).then(res=>{
+        if(res.status==='success'){ showPasanganList(); alert('Data pasangan berhasil dihapus'); }
+        else alert('Gagal menghapus data pasangan');
+    });
 }
 
 function simpanPasangan(){
-    var form = document.getElementById('pasangan-form');
-    if(isEditForm(form)){
-        applyEditFormToRow(form);
-        resetEditForm(form);
-        showPasanganList();
-        showAlert('Perubahan pasangan berhasil disimpan.');
-    } else {
-        showPasanganList();
-        showAlert('Pasangan baru berhasil disimpan.');
-    }
+    var nama = document.getElementById('pasangan_nama').value;
+    if(!nama){ alert('Nama wajib diisi.'); return; }
+    var fd = new FormData();
+    fd.append('pegawai_id', 1);
+    fd.append('tanggal_menikah', document.getElementById('pasangan_tanggal_menikah').value);
+    fd.append('pekerjaan', document.getElementById('pasangan_pekerjaan').value);
+    fd.append('jabatan', document.getElementById('pasangan_jabatan').value);
+    fd.append('instansi', document.getElementById('pasangan_instansi').value);
+    fd.append('alamat_kantor', document.getElementById('pasangan_alamat_kantor').value);
+    fd.append('nama', nama);
+    fd.append('nomor_kartu_suami', document.getElementById('pasangan_nomor_kartu_suami').value);
+    fd.append('pasangan_ke', document.getElementById('pasangan_ke').value);
+    fd.append('status_perkawinan', document.getElementById('pasangan_status_perkawinan').value);
+    fd.append('masih_hidup', document.getElementById('pasangan_masih_hidup').value);
+    fd.append('berhak_tunjangan', document.getElementById('pasangan_berhak_tunjangan').value);
+    fd.append('tempat_lahir', document.getElementById('pasangan_tempat_lahir').value);
+    fd.append('tanggal_lahir', document.getElementById('pasangan_tanggal_lahir').value);
+    fd.append('no_hp', document.getElementById('pasangan_no_hp').value);
+    fd.append('nik', document.getElementById('pasangan_nik').value);
+    fd.append('agama', document.getElementById('pasangan_agama').value);
+    fd.append('pendidikan_terakhir', document.getElementById('pasangan_pendidikan_terakhir').value);
+    var id = document.getElementById('pasangan_id_hidden').value;
+    if(id) fd.append('pasangan_id', id);
+    ['buku_nikah','ktp_pasangan','foto_pasangan'].forEach(f=>{
+        const el = document.getElementById('pasangan_' + f);
+        if(el && el.files[0]) fd.append(f, el.files[0]);
+    });
+
+    fetch('/pasangan', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') },
+        body: fd
+    }).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{
+        if(res.status==='success'){ resetPasanganForm(); showPasanganList(); alert(id ? 'Perubahan pasangan berhasil disimpan.' : 'Pasangan baru berhasil disimpan.'); }
+        else alert(res.message || 'Gagal menyimpan pasangan');
+    }).catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
+}
+
+function resetAnakForm(){
+    document.getElementById('anak_id_hidden').value='';
+    ['anak_ke','anak_nama','anak_tempat_lahir','anak_tanggal_lahir','anak_nik'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+    document.getElementById('anak_hubungan_keluarga').value='Anak Kandung';
+    document.getElementById('anak_pekerjaan').value='Belum Bekerja';
+    document.getElementById('anak_berhak_tunjangan').value='Ya';
+    document.getElementById('anak_status_perkawinan').value='Belum Kawin';
+    document.getElementById('anak_masih_hidup').value='Ya';
+    document.getElementById('anak_jenis_kelamin').value='';
+    document.getElementById('anak_agama').value='';
+    document.getElementById('anak_pendidikan_terakhir').value='';
+    ['anak_akta_lahir','anak_foto_anak'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+    document.getElementById('anak_akta_lahir_label').textContent='(Tidak ada edoc)';
+    document.getElementById('anak_foto_label').textContent='(Tidak ada edoc)';
 }
 
 function showAnakForm(){
@@ -6074,91 +6426,298 @@ function showAnakForm(){
     if(list) list.classList.add('d-none');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Anak</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Anak</span>';
+    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Anak</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (document.getElementById('anak_id_hidden').value ? 'Edit Anak' : 'Tambah Anak') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
 
 function showAnakList(silent){
-    var list = document.getElementById('anak-list');
-    var form = document.getElementById('anak-form');
-    if(list) list.classList.remove('d-none');
-    if(form) form.classList.add('d-none');
-    if(!silent) setCrumbDetail('Anak');
+    fetch('/anak-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.nama || '-'}</td>
+                <td>${item.tempat_lahir || '-'}</td>
+                <td>${item.tanggal_lahir || '-'}</td>
+                <td>${item.pekerjaan || '-'}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.akta_lahir ? `<a href="/storage/${item.akta_lahir}" target="_blank" title="Lihat Akta Lahir"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-file-earmark-pdf text-muted" title="Akta Lahir (kosong)"></i>`}
+                    ${item.foto_anak ? `<a href="/storage/${item.foto_anak}" target="_blank" title="Lihat Foto Anak"><i class="bi bi-image" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-image text-muted" title="Foto Anak (kosong)"></i>`}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editAnak(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusAnak(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('anak-body').innerHTML = html;
+        const countEl = document.getElementById('anak-count');
+        if(countEl) countEl.innerHTML = 'SHOWING <strong>' + (data.length?('1-'+data.length):'0') + '</strong> OF <strong>' + data.length + '</strong> ITEMS.';
+        var list = document.getElementById('anak-list');
+        var form = document.getElementById('anak-form');
+        if(list) list.classList.remove('d-none');
+        if(form) form.classList.add('d-none');
+        if(!silent) setCrumbDetail('Anak');
+    });
+}
+
+function editAnak(data){
+    document.getElementById('anak_id_hidden').value = data.id || '';
+    document.getElementById('anak_hubungan_keluarga').value = data.hubungan_keluarga || 'Anak Kandung';
+    document.getElementById('anak_ke').value = data.anak_ke || '';
+    document.getElementById('anak_pekerjaan').value = data.pekerjaan || 'Belum Bekerja';
+    document.getElementById('anak_nama').value = data.nama || '';
+    document.getElementById('anak_berhak_tunjangan').value = data.berhak_tunjangan || 'Ya';
+    document.getElementById('anak_status_perkawinan').value = data.status_perkawinan || 'Belum Kawin';
+    document.getElementById('anak_masih_hidup').value = data.masih_hidup || 'Ya';
+    document.getElementById('anak_tempat_lahir').value = data.tempat_lahir || '';
+    document.getElementById('anak_tanggal_lahir').value = data.tanggal_lahir || '';
+    document.getElementById('anak_jenis_kelamin').value = data.jenis_kelamin || '';
+    document.getElementById('anak_agama').value = data.agama || '';
+    document.getElementById('anak_nik').value = data.nik || '';
+    document.getElementById('anak_pendidikan_terakhir').value = data.pendidikan_terakhir || '';
+    ['anak_akta_lahir','anak_foto_anak'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+    const setLbl=(id,path,empty)=>{const el=document.getElementById(id); if(path){el.innerHTML=`<a href="/storage/${path}" target="_blank" style="color:#2563eb;text-decoration:underline;">${path.split('/').pop()}</a>`;} else {el.textContent=empty;}};
+    setLbl('anak_akta_lahir_label', data.akta_lahir, '(Tidak ada edoc)');
+    setLbl('anak_foto_label', data.foto_anak, '(Tidak ada edoc)');
+    showAnakForm();
+}
+
+function hapusAnak(id){
+    if(!confirm('Anda yakin ingin menghapus data anak ini?')) return;
+    fetch('/anak/' + id, { method:'DELETE', headers:{ 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') } })
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showAnakList(); alert('Data anak berhasil dihapus'); } else alert('Gagal menghapus data anak'); });
 }
 
 function simpanAnak(){
-    var form = document.getElementById('anak-form');
-    if(isEditForm(form)){
-        applyEditFormToRow(form);
-        resetEditForm(form);
-        showAnakList();
-        showAlert('Perubahan data anak berhasil disimpan.');
-    } else {
-        showAnakList();
-        showAlert('Anak baru berhasil disimpan.');
-    }
+    var nama = document.getElementById('anak_nama').value;
+    var jk = document.getElementById('anak_jenis_kelamin').value;
+    if(!nama || !jk){ alert('Nama dan Jenis Kelamin wajib diisi.'); return; }
+    var fd = new FormData();
+    fd.append('pegawai_id', 1);
+    fd.append('hubungan_keluarga', document.getElementById('anak_hubungan_keluarga').value);
+    fd.append('anak_ke', document.getElementById('anak_ke').value);
+    fd.append('pekerjaan', document.getElementById('anak_pekerjaan').value);
+    fd.append('nama', nama);
+    fd.append('berhak_tunjangan', document.getElementById('anak_berhak_tunjangan').value);
+    fd.append('status_perkawinan', document.getElementById('anak_status_perkawinan').value);
+    fd.append('masih_hidup', document.getElementById('anak_masih_hidup').value);
+    fd.append('tempat_lahir', document.getElementById('anak_tempat_lahir').value);
+    fd.append('tanggal_lahir', document.getElementById('anak_tanggal_lahir').value);
+    fd.append('jenis_kelamin', jk);
+    fd.append('agama', document.getElementById('anak_agama').value);
+    fd.append('nik', document.getElementById('anak_nik').value);
+    fd.append('pendidikan_terakhir', document.getElementById('anak_pendidikan_terakhir').value);
+    var id = document.getElementById('anak_id_hidden').value;
+    if(id) fd.append('anak_id', id);
+    var akta = document.getElementById('anak_akta_lahir').files[0];
+    var foto = document.getElementById('anak_foto_anak').files[0];
+    if(akta) fd.append('akta_lahir', akta);
+    if(foto) fd.append('foto_anak', foto);
+
+    fetch('/anak', { method:'POST', headers:{ 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') }, body: fd })
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetAnakForm(); showAnakList(); alert(id ? 'Perubahan data anak berhasil disimpan.' : 'Data anak berhasil disimpan.'); } else alert(res.message || 'Gagal menyimpan data anak'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
 
+function resetOrtuForm(){
+    document.getElementById('ortu_id_hidden').value='';
+    ['ortu_nama','ortu_tanggal_menikah','ortu_tempat_lahir','ortu_tanggal_lahir','ortu_no_hp','ortu_nik'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+    document.getElementById('ortu_hubungan_keluarga').value='';
+    document.getElementById('ortu_pekerjaan').value='Bapak/Ibu Rumah Tangga';
+    document.getElementById('ortu_masih_hidup').value='Ya';
+    document.getElementById('ortu_status_perkawinan').value='Kawin';
+    document.getElementById('ortu_agama').value='';
+    const f=document.getElementById('ortu_foto'); if(f) f.value='';
+    document.getElementById('ortu_foto_label').textContent='(Tidak ada edoc)';
+}
 function showOrtuForm(){
     var list = document.getElementById('ortu-list');
     var form = document.getElementById('ortu-form');
     if(list) list.classList.add('d-none');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Orang Tua</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Orang Tua</span>';
+    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Orang Tua</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (document.getElementById('ortu_id_hidden').value ? 'Edit Orang Tua' : 'Tambah Orang Tua') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
-
 function showOrtuList(silent){
-    var list = document.getElementById('ortu-list');
-    var form = document.getElementById('ortu-form');
-    if(list) list.classList.remove('d-none');
-    if(form) form.classList.add('d-none');
-    if(!silent) setCrumbDetail('Orang Tua');
+    fetch('/ortu-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.hubungan_keluarga || '-'}</td>
+                <td>${item.nama || '-'}</td>
+                <td>${item.tempat_lahir || '-'}</td>
+                <td>${item.tanggal_lahir || '-'}</td>
+                <td>${item.pekerjaan || '-'}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.foto ? `<a href="/storage/${item.foto}" target="_blank" title="Lihat Foto"><i class="bi bi-image" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-image text-muted" title="Foto (kosong)"></i>`}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editOrtu(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusOrtu(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('ortu-body').innerHTML = html;
+        const countEl=document.getElementById('ortu-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        var list = document.getElementById('ortu-list');
+        var form = document.getElementById('ortu-form');
+        if(list) list.classList.remove('d-none');
+        if(form) form.classList.add('d-none');
+        if(!silent) setCrumbDetail('Orang Tua');
+    });
 }
-
+function editOrtu(data){
+    document.getElementById('ortu_id_hidden').value=data.id||'';
+    document.getElementById('ortu_hubungan_keluarga').value=data.hubungan_keluarga||'';
+    document.getElementById('ortu_pekerjaan').value=data.pekerjaan||'Bapak/Ibu Rumah Tangga';
+    document.getElementById('ortu_nama').value=data.nama||'';
+    document.getElementById('ortu_masih_hidup').value=data.masih_hidup||'Ya';
+    document.getElementById('ortu_status_perkawinan').value=data.status_perkawinan||'Kawin';
+    document.getElementById('ortu_tanggal_menikah').value=data.tanggal_menikah||'';
+    document.getElementById('ortu_tempat_lahir').value=data.tempat_lahir||'';
+    document.getElementById('ortu_tanggal_lahir').value=data.tanggal_lahir||'';
+    document.getElementById('ortu_no_hp').value=data.no_hp||'';
+    document.getElementById('ortu_nik').value=data.nik||'';
+    document.getElementById('ortu_agama').value=data.agama||'';
+    const f=document.getElementById('ortu_foto'); if(f) f.value='';
+    const lbl=document.getElementById('ortu_foto_label');
+    if(data.foto){ lbl.innerHTML=`<a href="/storage/${data.foto}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.foto.split('/').pop()}</a>`; } else { lbl.textContent='(Tidak ada edoc)'; }
+    showOrtuForm();
+}
+function hapusOrtu(id){
+    if(!confirm('Anda yakin ingin menghapus data orang tua ini?')) return;
+    fetch('/ortu/'+id,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showOrtuList(); alert('Data orang tua berhasil dihapus'); } else alert('Gagal menghapus data'); });
+}
 function simpanOrtu(){
-    var form = document.getElementById('ortu-form');
-    if(isEditForm(form)){
-        applyEditFormToRow(form);
-        resetEditForm(form);
-        showOrtuList();
-        showAlert('Perubahan data orang tua berhasil disimpan.');
-    } else {
-        showOrtuList();
-        showAlert('Orang tua baru berhasil disimpan.');
-    }
+    var nama=document.getElementById('ortu_nama').value;
+    var hub=document.getElementById('ortu_hubungan_keluarga').value;
+    if(!nama || !hub){ alert('Hubungan Keluarga dan Nama wajib diisi.'); return; }
+    var fd=new FormData();
+    fd.append('pegawai_id',1);
+    fd.append('hubungan_keluarga',hub);
+    fd.append('pekerjaan',document.getElementById('ortu_pekerjaan').value);
+    fd.append('nama',nama);
+    fd.append('masih_hidup',document.getElementById('ortu_masih_hidup').value);
+    fd.append('status_perkawinan',document.getElementById('ortu_status_perkawinan').value);
+    fd.append('tanggal_menikah',document.getElementById('ortu_tanggal_menikah').value);
+    fd.append('tempat_lahir',document.getElementById('ortu_tempat_lahir').value);
+    fd.append('tanggal_lahir',document.getElementById('ortu_tanggal_lahir').value);
+    fd.append('no_hp',document.getElementById('ortu_no_hp').value);
+    fd.append('nik',document.getElementById('ortu_nik').value);
+    fd.append('agama',document.getElementById('ortu_agama').value);
+    var id=document.getElementById('ortu_id_hidden').value;
+    if(id) fd.append('ortu_id',id);
+    var foto=document.getElementById('ortu_foto').files[0];
+    if(foto) fd.append('foto',foto);
+    fetch('/ortu',{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetOrtuForm(); showOrtuList(); alert(id?'Perubahan data orang tua berhasil disimpan.':'Data orang tua berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
 
-function showSaudaraList(silent){
-    var list = document.getElementById('saudara-list');
-    var form = document.getElementById('saudara-form');
-    if(list) list.classList.remove('d-none');
-    if(form) form.classList.add('d-none');
-    if(!silent) setCrumbDetail('Daftar Saudara');
+function resetSaudaraForm(){
+    document.getElementById('saudara_id_hidden').value='';
+    ['saudara_nama','saudara_tanggal_menikah','saudara_tempat_lahir','saudara_tanggal_lahir','saudara_no_hp','saudara_nik'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+    document.getElementById('saudara_hubungan_keluarga').value='Saudara Kandung';
+    document.getElementById('saudara_pekerjaan').value='Lain-lain';
+    document.getElementById('saudara_masih_hidup').value='Ya';
+    document.getElementById('saudara_status_perkawinan').value='Kawin';
+    document.getElementById('saudara_jenis_kelamin').value='';
+    document.getElementById('saudara_agama').value='';
+    const f=document.getElementById('saudara_foto'); if(f) f.value='';
+    document.getElementById('saudara_foto_label').textContent='(Tidak ada edoc)';
 }
-
 function showSaudaraForm(){
     var list = document.getElementById('saudara-list');
     var form = document.getElementById('saudara-form');
     if(list) list.classList.add('d-none');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Daftar Saudara</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Daftar Saudara</span>';
+    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Daftar Saudara</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (document.getElementById('saudara_id_hidden').value ? 'Edit Saudara' : 'Tambah Saudara') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
-
+function showSaudaraList(silent){
+    fetch('/saudara-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.hubungan_keluarga || '-'}</td>
+                <td>${item.nama || '-'}</td>
+                <td>${item.jenis_kelamin || '-'}</td>
+                <td>${item.pekerjaan || '-'}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.foto ? `<a href="/storage/${item.foto}" target="_blank" title="Lihat Foto"><i class="bi bi-image" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-image text-muted" title="Foto (kosong)"></i>`}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editSaudara(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusSaudara(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('saudara-body').innerHTML = html;
+        const countEl=document.getElementById('saudara-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        var list = document.getElementById('saudara-list');
+        var form = document.getElementById('saudara-form');
+        if(list) list.classList.remove('d-none');
+        if(form) form.classList.add('d-none');
+        if(!silent) setCrumbDetail('Daftar Saudara');
+    });
+}
+function editSaudara(data){
+    document.getElementById('saudara_id_hidden').value=data.id||'';
+    document.getElementById('saudara_hubungan_keluarga').value=data.hubungan_keluarga||'Saudara Kandung';
+    document.getElementById('saudara_pekerjaan').value=data.pekerjaan||'Lain-lain';
+    document.getElementById('saudara_nama').value=data.nama||'';
+    document.getElementById('saudara_masih_hidup').value=data.masih_hidup||'Ya';
+    document.getElementById('saudara_status_perkawinan').value=data.status_perkawinan||'Kawin';
+    document.getElementById('saudara_tanggal_menikah').value=data.tanggal_menikah||'';
+    document.getElementById('saudara_tempat_lahir').value=data.tempat_lahir||'';
+    document.getElementById('saudara_tanggal_lahir').value=data.tanggal_lahir||'';
+    document.getElementById('saudara_jenis_kelamin').value=data.jenis_kelamin||'';
+    document.getElementById('saudara_agama').value=data.agama||'';
+    document.getElementById('saudara_no_hp').value=data.no_hp||'';
+    document.getElementById('saudara_nik').value=data.nik||'';
+    const f=document.getElementById('saudara_foto'); if(f) f.value='';
+    const lbl=document.getElementById('saudara_foto_label');
+    if(data.foto){ lbl.innerHTML=`<a href="/storage/${data.foto}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.foto.split('/').pop()}</a>`; } else { lbl.textContent='(Tidak ada edoc)'; }
+    showSaudaraForm();
+}
+function hapusSaudara(id){
+    if(!confirm('Anda yakin ingin menghapus data saudara ini?')) return;
+    fetch('/saudara/'+id,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showSaudaraList(); alert('Data saudara berhasil dihapus'); } else alert('Gagal menghapus data'); });
+}
 function simpanSaudara(){
-    var form = document.getElementById('saudara-form');
-    if(isEditForm(form)){
-        applyEditFormToRow(form);
-        resetEditForm(form);
-        showSaudaraList();
-        showAlert('Perubahan daftar saudara berhasil disimpan.');
-    } else {
-        showSaudaraList();
-        showAlert('Saudara baru berhasil disimpan.');
-    }
+    var nama=document.getElementById('saudara_nama').value;
+    var jk=document.getElementById('saudara_jenis_kelamin').value;
+    if(!nama||!jk){ alert('Nama dan Jenis Kelamin wajib diisi.'); return; }
+    var fd=new FormData();
+    fd.append('pegawai_id',1);
+    fd.append('hubungan_keluarga',document.getElementById('saudara_hubungan_keluarga').value);
+    fd.append('pekerjaan',document.getElementById('saudara_pekerjaan').value);
+    fd.append('nama',nama);
+    fd.append('masih_hidup',document.getElementById('saudara_masih_hidup').value);
+    fd.append('status_perkawinan',document.getElementById('saudara_status_perkawinan').value);
+    fd.append('tanggal_menikah',document.getElementById('saudara_tanggal_menikah').value);
+    fd.append('tempat_lahir',document.getElementById('saudara_tempat_lahir').value);
+    fd.append('tanggal_lahir',document.getElementById('saudara_tanggal_lahir').value);
+    fd.append('jenis_kelamin',jk);
+    fd.append('agama',document.getElementById('saudara_agama').value);
+    fd.append('no_hp',document.getElementById('saudara_no_hp').value);
+    fd.append('nik',document.getElementById('saudara_nik').value);
+    var id=document.getElementById('saudara_id_hidden').value;
+    if(id) fd.append('saudara_id',id);
+    var foto=document.getElementById('saudara_foto').files[0];
+    if(foto) fd.append('foto',foto);
+    fetch('/saudara',{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetSaudaraForm(); showSaudaraList(); alert(id?'Perubahan data saudara berhasil disimpan.':'Data saudara berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
 
 var EDIT_FORM_LABELS = {
@@ -6187,12 +6746,44 @@ function showFormByList(listId){
     }
 }
 
+function resetPerubahanNamaForm(){
+    document.getElementById('perubahan_nama_id_hidden').value='';
+    document.getElementById('nama_lama').value='';
+    document.getElementById('nama_baru').value='';
+    document.getElementById('nama_no_sk').value='';
+    document.getElementById('nama_tanggal_sk').value='';
+    document.getElementById('nama_tmt_baru').value='';
+    const f=document.getElementById('nama_sk_file'); if(f) f.value='';
+    document.getElementById('nama_sk_label').textContent='(Tidak ada edoc)';
+}
 function showPerubahanNamaList(silent){
-    var list = document.getElementById('perubahan-nama-list');
-    var form = document.getElementById('perubahan-nama-form');
-    if(list) list.classList.remove('d-none');
-    if(form) form.classList.add('d-none');
-    if(!silent) setCrumbDetail('Riwayat Perubahan Nama');
+    fetch('/perubahan-nama-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.nama_lama || '-'}</td>
+                <td>${item.nama_baru || '-'}</td>
+                <td>${item.no_sk || '-'}</td>
+                <td>${item.tanggal_sk || '-'}</td>
+                <td>${item.tmt_nama_baru || '-'}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.sk_file ? `<a href="/storage/${item.sk_file}" target="_blank" title="Lihat SK"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-file-earmark-pdf text-muted" title="SK (kosong)"></i>`}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editPerubahanNama(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusPerubahanNama(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('perubahan-nama-body').innerHTML = html;
+        const countEl=document.getElementById('perubahan-nama-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        var list = document.getElementById('perubahan-nama-list');
+        var form = document.getElementById('perubahan-nama-form');
+        if(list) list.classList.remove('d-none');
+        if(form) form.classList.add('d-none');
+        if(!silent) setCrumbDetail('Riwayat Perubahan Nama');
+    });
 }
 
 function showPerubahanNamaForm(){
@@ -6201,21 +6792,45 @@ function showPerubahanNamaForm(){
     if(list) list.classList.add('d-none');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Perubahan Nama</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Perubahan Nama</span>';
+    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Perubahan Nama</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (document.getElementById('perubahan_nama_id_hidden').value ? 'Edit Perubahan Nama' : 'Tambah Perubahan Nama') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
-
+function editPerubahanNama(data){
+    document.getElementById('perubahan_nama_id_hidden').value=data.id||'';
+    document.getElementById('nama_lama').value=data.nama_lama||'';
+    document.getElementById('nama_baru').value=data.nama_baru||'';
+    document.getElementById('nama_no_sk').value=data.no_sk||'';
+    document.getElementById('nama_tanggal_sk').value=data.tanggal_sk||'';
+    document.getElementById('nama_tmt_baru').value=data.tmt_nama_baru||'';
+    const f=document.getElementById('nama_sk_file'); if(f) f.value='';
+    const lbl=document.getElementById('nama_sk_label');
+    if(data.sk_file){ lbl.innerHTML=`<a href="/storage/${data.sk_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.sk_file.split('/').pop()}</a>`; } else { lbl.textContent='(Tidak ada edoc)'; }
+    showPerubahanNamaForm();
+}
+function hapusPerubahanNama(id){
+    if(!confirm('Anda yakin ingin menghapus data perubahan nama ini?')) return;
+    fetch('/perubahan-nama/'+id,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showPerubahanNamaList(); alert('Data perubahan nama berhasil dihapus'); } else alert('Gagal menghapus data'); });
+}
 function simpanPerubahanNama(){
-    var form = document.getElementById('perubahan-nama-form');
-    if(isEditForm(form)){
-        applyEditFormToRow(form);
-        resetEditForm(form);
-        showPerubahanNamaList();
-        showAlert('Perubahan nama berhasil disimpan.');
-    } else {
-        showPerubahanNamaList();
-        showAlert('Perubahan nama baru berhasil disimpan.');
-    }
+    var lama=document.getElementById('nama_lama').value;
+    var baru=document.getElementById('nama_baru').value;
+    if(!lama||!baru){ alert('Nama Lama dan Nama Baru wajib diisi.'); return; }
+    var fd=new FormData();
+    fd.append('pegawai_id',1);
+    fd.append('nama_lama',lama);
+    fd.append('nama_baru',baru);
+    fd.append('no_sk',document.getElementById('nama_no_sk').value);
+    fd.append('tanggal_sk',document.getElementById('nama_tanggal_sk').value);
+    fd.append('tmt_nama_baru',document.getElementById('nama_tmt_baru').value);
+    var id=document.getElementById('perubahan_nama_id_hidden').value;
+    if(id) fd.append('perubahan_nama_id',id);
+    var sk=document.getElementById('nama_sk_file').files[0];
+    if(sk) fd.append('sk_file',sk);
+    fetch('/perubahan-nama',{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetPerubahanNamaForm(); showPerubahanNamaList(); alert(id?'Perubahan data nama berhasil disimpan.':'Data perubahan nama berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
 
 function showRiwayatPenghargaanList(silent){
@@ -6668,281 +7283,365 @@ document.addEventListener('click', function(e){
     }
 });
 
+function resetCpnsForm(){
+    document.getElementById('cpns_id_hidden').value='';
+    document.querySelectorAll('#cpns-form .cpns-field[data-field]').forEach(f=>{ f.value=''; });
+    const st=document.querySelector('#cpns-form .cpns-field[data-field="status"]'); if(st) st.value='Selesai';
+    const sk=document.getElementById('cpns_sk_cpns_file'); if(sk) sk.value='';
+    const dk=document.getElementById('cpns_dok_file'); if(dk) dk.value='';
+    const sl=document.getElementById('cpns_sk_label'); if(sl) sl.textContent='(Tidak ada edoc)';
+    const dl=document.getElementById('cpns_dok_label'); if(dl) dl.textContent='(Tidak ada edoc)';
+}
 function showCpnsList(silent){
-    ['cpns-view','cpns-edit','cpns-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
+    fetch('/cpns-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.jenis_nip || '-'}</td>
+                <td>${item.nip || '-'}</td>
+                <td>${item.tahun || '-'}</td>
+                <td>${item.tmt || '-'}</td>
+                <td><span class="badge-terverifikasi">${item.status || 'Selesai'}</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.sk_cpns_file ? `<a href="/storage/${item.sk_cpns_file}" target="_blank" title="Lihat SK CPNS"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : ``}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editCpns(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusCpns(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('cpns-body').innerHTML = html;
+        const countEl=document.getElementById('cpns-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        ['cpns-view','cpns-edit','cpns-form'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('d-none'); });
+        var list = document.getElementById('cpns-list');
+        if(list) list.classList.remove('d-none');
+        if(!silent) setCrumbDetail('Riwayat CPNS');
     });
-    var list = document.getElementById('cpns-list');
-    if(list) list.classList.remove('d-none');
-    if(!silent) setCrumbDetail('Riwayat CPNS');
 }
-
-function showCpnsView(idx){
-    ['cpns-list','cpns-edit','cpns-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
+function showCpnsView(idx){ showCpnsList(); }
+function showCpnsEdit(idx){ showCpnsList(); }
+function editCpns(data){
+    resetCpnsForm();
+    document.getElementById('cpns_id_hidden').value=data.id||'';
+    document.querySelectorAll('#cpns-form .cpns-field[data-field]').forEach(f=>{
+        const k=f.getAttribute('data-field'); if(data[k] !== undefined && data[k] !== null) f.value = data[k];
     });
-    var view = document.getElementById('cpns-view');
-    if(view) view.classList.remove('d-none');
-    setCrumbDetail('Detail CPNS');
+    const sl=document.getElementById('cpns_sk_label');
+    if(data.sk_cpns_file){ sl.innerHTML=`<a href="/storage/${data.sk_cpns_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.sk_cpns_file.split('/').pop()}</a>`; } else { sl.textContent='(Tidak ada edoc)'; }
+    const dl=document.getElementById('cpns_dok_label');
+    if(data.dok_persetujuan_teknis_file){ dl.innerHTML=`<a href="/storage/${data.dok_persetujuan_teknis_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.dok_persetujuan_teknis_file.split('/').pop()}</a>`; } else { dl.textContent='(Tidak ada edoc)'; }
+    showCpnsForm(true);
 }
-
-function showCpnsEdit(idx){
-    ['cpns-list','cpns-view','cpns-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
-    var edit = document.getElementById('cpns-edit');
-    if(edit) edit.classList.remove('d-none');
-    setCrumbDetail('Detail CPNS');
-}
-
-function showCpnsForm(){
-    ['cpns-list','cpns-view','cpns-edit'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
+function showCpnsForm(isEdit){
+    ['cpns-list','cpns-view','cpns-edit'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('d-none'); });
     var form = document.getElementById('cpns-form');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = '<span class="cg-seg">CPNS</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah CPNS</span>';
+    const editing = isEdit === true || !!document.getElementById('cpns_id_hidden').value;
+    if(el) el.innerHTML = '<span class="cg-seg">CPNS</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (editing ? 'Edit CPNS' : 'Tambah CPNS') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
-
+function hapusCpns(id){
+    if(!confirm('Anda yakin ingin menghapus data CPNS ini?')) return;
+    fetch('/cpns/'+id,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showCpnsList(); alert('Data CPNS berhasil dihapus'); } else alert('Gagal menghapus data'); });
+}
 function simpanCpns(){
     var form = document.getElementById('cpns-form');
     var ok = true;
     form.querySelectorAll('.cpns-field[required]').forEach(function(f){
         var field = f.closest('.af-field');
-        if(!f.value){
-            field.classList.add('invalid-field');
-            ok = false;
-        } else {
-            field.classList.remove('invalid-field');
-        }
+        if(!f.value){ field.classList.add('invalid-field'); ok = false; } else { field.classList.remove('invalid-field'); }
     });
-    if(!ok) return;
-    showCpnsList();
-    showAlert('CPNS baru berhasil disimpan.');
+    if(!ok){ alert('Lengkapi field wajib CPNS.'); return; }
+    var fd = new FormData();
+    fd.append('pegawai_id', 1);
+    var id = document.getElementById('cpns_id_hidden').value;
+    if(id) fd.append('cpns_id', id);
+    form.querySelectorAll('.cpns-field[data-field]').forEach(function(f){ fd.append(f.getAttribute('data-field'), f.value); });
+    var sk=document.getElementById('cpns_sk_cpns_file').files[0]; if(sk) fd.append('sk_cpns_file', sk);
+    var dk=document.getElementById('cpns_dok_file').files[0]; if(dk) fd.append('dok_persetujuan_teknis_file', dk);
+    fetch('/cpns',{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetCpnsForm(); showCpnsList(); alert(id?'Perubahan CPNS berhasil disimpan.':'CPNS baru berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
+function simpanCpnsEdit(){ simpanCpns(); }
 
-function simpanCpnsEdit(){
-    showCpnsView(0);
-    showAlert('Perubahan CPNS berhasil disimpan.');
+function resetPnsForm(){
+    document.getElementById('pns_id_hidden').value='';
+    document.querySelectorAll('#pns-form .pns-field[data-field]').forEach(f=>{ f.value=''; });
+    const st=document.querySelector('#pns-form .pns-field[data-field="status"]'); if(st) st.value='Selesai';
+    const sk=document.getElementById('pns_sk_pns_file'); if(sk) sk.value='';
+    const dk=document.getElementById('pns_dok_file'); if(dk) dk.value='';
+    const sl=document.getElementById('pns_sk_label'); if(sl) sl.textContent='(Tidak ada edoc)';
+    const dl=document.getElementById('pns_dok_label'); if(dl) dl.textContent='(Tidak ada edoc)';
 }
-
 function showPnsList(silent){
-    ['pns-view','pns-edit','pns-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
+    fetch('/pns-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.jenis_nip || '-'}</td>
+                <td>${item.nip || '-'}</td>
+                <td>${item.tahun || '-'}</td>
+                <td>${item.tmt || '-'}</td>
+                <td><span class="badge-terverifikasi">${item.status || 'Selesai'}</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.sk_pns_file ? `<a href="/storage/${item.sk_pns_file}" target="_blank" title="Lihat SK PNS"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : ``}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editPns(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusPns(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('pns-body').innerHTML = html;
+        const countEl=document.getElementById('pns-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        ['pns-view','pns-edit','pns-form'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('d-none'); });
+        var list = document.getElementById('pns-list');
+        if(list) list.classList.remove('d-none');
+        if(!silent) setCrumbDetail('Riwayat PNS');
     });
-    var list = document.getElementById('pns-list');
-    if(list) list.classList.remove('d-none');
-    if(!silent) setCrumbDetail('Riwayat PNS');
 }
-
-function showPnsView(idx){
-    ['pns-list','pns-edit','pns-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
+function showPnsView(idx){ showPnsList(); }
+function showPnsEdit(idx){ showPnsList(); }
+function editPns(data){
+    resetPnsForm();
+    document.getElementById('pns_id_hidden').value=data.id||'';
+    document.querySelectorAll('#pns-form .pns-field[data-field]').forEach(f=>{
+        const k=f.getAttribute('data-field'); if(data[k] !== undefined && data[k] !== null) f.value = data[k];
     });
-    var view = document.getElementById('pns-view');
-    if(view) view.classList.remove('d-none');
-    setCrumbDetail('Detail PNS');
+    const sl=document.getElementById('pns_sk_label');
+    if(data.sk_pns_file){ sl.innerHTML=`<a href="/storage/${data.sk_pns_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.sk_pns_file.split('/').pop()}</a>`; } else { sl.textContent='(Tidak ada edoc)'; }
+    const dl=document.getElementById('pns_dok_label');
+    if(data.dok_persetujuan_teknis_file){ dl.innerHTML=`<a href="/storage/${data.dok_persetujuan_teknis_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.dok_persetujuan_teknis_file.split('/').pop()}</a>`; } else { dl.textContent='(Tidak ada edoc)'; }
+    showPnsForm(true);
 }
-
-function showPnsEdit(idx){
-    ['pns-list','pns-view','pns-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
-    var edit = document.getElementById('pns-edit');
-    if(edit) edit.classList.remove('d-none');
-    setCrumbDetail('Detail PNS');
-}
-
-function showPnsForm(){
-    ['pns-list','pns-view','pns-edit'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
+function showPnsForm(isEdit){
+    ['pns-list','pns-view','pns-edit'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('d-none'); });
     var form = document.getElementById('pns-form');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = '<span class="cg-seg">PNS</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah PNS</span>';
+    const editing = isEdit === true || !!document.getElementById('pns_id_hidden').value;
+    if(el) el.innerHTML = '<span class="cg-seg">PNS</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (editing ? 'Edit PNS' : 'Tambah PNS') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
-
+function hapusPns(id){
+    if(!confirm('Anda yakin ingin menghapus data PNS ini?')) return;
+    fetch('/pns/'+id,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showPnsList(); alert('Data PNS berhasil dihapus'); } else alert('Gagal menghapus data'); });
+}
 function simpanPns(){
     var form = document.getElementById('pns-form');
     var ok = true;
     form.querySelectorAll('.pns-field[required]').forEach(function(f){
         var field = f.closest('.af-field');
-        if(!f.value){
-            field.classList.add('invalid-field');
-            ok = false;
-        } else {
-            field.classList.remove('invalid-field');
-        }
+        if(!f.value){ field.classList.add('invalid-field'); ok = false; } else { field.classList.remove('invalid-field'); }
     });
-    if(!ok) return;
-    showPnsList();
-    showAlert('PNS baru berhasil disimpan.');
+    if(!ok){ alert('Lengkapi field wajib PNS.'); return; }
+    var fd = new FormData();
+    fd.append('pegawai_id', 1);
+    var id = document.getElementById('pns_id_hidden').value;
+    if(id) fd.append('pns_id', id);
+    form.querySelectorAll('.pns-field[data-field]').forEach(function(f){ fd.append(f.getAttribute('data-field'), f.value); });
+    var sk=document.getElementById('pns_sk_pns_file').files[0]; if(sk) fd.append('sk_pns_file', sk);
+    var dk=document.getElementById('pns_dok_file').files[0]; if(dk) fd.append('dok_persetujuan_teknis_file', dk);
+    fetch('/pns',{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetPnsForm(); showPnsList(); alert(id?'Perubahan PNS berhasil disimpan.':'PNS baru berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
+function simpanPnsEdit(){ simpanPns(); }
 
-function simpanPnsEdit(){
-    showPnsView(0);
-    showAlert('Perubahan PNS berhasil disimpan.');
+function resetJabatanForm(){
+    document.getElementById('jabatan_id_hidden').value='';
+    document.querySelectorAll('#jabatan-form .jabatan-field[data-field]').forEach(f=>{ if(f.tagName==='SELECT') f.selectedIndex=0; else f.value=''; });
 }
-
+function resetJabatanPlhForm(){
+    document.getElementById('jabatan_plh_id_hidden').value='';
+    document.querySelectorAll('#jabatan-plh-form .jabatan-plh-field[data-field]').forEach(f=>{ if(f.tagName==='SELECT') f.selectedIndex=0; else f.value=''; });
+    const f=document.getElementById('plh_sk_lainnya_file'); if(f) f.value='';
+    const l=document.getElementById('plh_sk_lainnya_label'); if(l) l.textContent='(Tidak ada edoc)';
+}
+function resetJabatanNonmaForm(){
+    document.getElementById('jabatan_nonma_id_hidden').value='';
+    document.querySelectorAll('#jabatan-nonma-form .jabatan-nonma-field[data-field]').forEach(f=>{ if(f.tagName==='SELECT') f.selectedIndex=0; else f.value=''; });
+    ['nonma_sk_pelepasan_file','nonma_sk_lainnya_file'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+    ['nonma_sk_pelepasan_label','nonma_sk_lainnya_label'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent='(Tidak ada edoc)'; });
+}
 function showJabatanList(silent){
-    ['jabatan-view','jabatan-edit','jabatan-form','jabatan-plh-form','jabatan-nonma-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
+    fetch('/jabatan-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            const tipe=item.tipe||'jabatan';
+            const judul = tipe==='plh' ? (item.jabatan_dipangku||'-') : (tipe==='nonma' ? (item.jabatan_nonma||'-') : (item.jabatan||'-'));
+            const inst = tipe==='plh' ? (item.pejabat_diganti||'-') : (tipe==='nonma' ? (item.nama_instansi||'-') : (item.unit_kerja||'-'));
+            const tgl = tipe==='plh' ? (item.tanggal_sk_plh||'-') : (tipe==='nonma' ? (item.tanggal_sk_nonma||'-') : (item.tanggal_sk||'-'));
+            const tmt = tipe==='plh' ? (item.tmt_mulai||'-') : (tipe==='nonma' ? (item.tmt_mulai_nonma||'-') : (item.tmt_jabatan||item.tmt_sk||'-'));
+            const jenis = tipe==='plh' ? 'PLH/PLT' : (tipe==='nonma' ? 'Non MA' : (item.jenis_mutasi||'Jabatan'));
+            const file = item.sk_lainnya_file || item.sk_pelepasan_file || '';
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${judul}</td>
+                <td>${inst}</td>
+                <td>${tgl}</td>
+                <td>${tmt}</td>
+                <td>${jenis}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${file ? `<a href="/storage/${file}" target="_blank" title="Lihat File"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : ``}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editJabatan(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusJabatan(${item.id},'${tipe}')"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('jabatan-body').innerHTML = html;
+        const countEl=document.getElementById('jabatan-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        ['jabatan-view','jabatan-edit','jabatan-form','jabatan-plh-form','jabatan-nonma-form'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('d-none'); });
+        var list = document.getElementById('jabatan-list');
+        if(list) list.classList.remove('d-none');
+        if(!silent) setCrumbDetail('Riwayat Jabatan');
     });
-    var list = document.getElementById('jabatan-list');
-    if(list) list.classList.remove('d-none');
-    if(!silent) setCrumbDetail('Riwayat Jabatan');
 }
-
-function showJabatanView(idx){
-    ['jabatan-list','jabatan-edit','jabatan-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
-    var view = document.getElementById('jabatan-view');
-    if(view) view.classList.remove('d-none');
-    setCrumbDetail('Detail Jabatan');
-}
-
-function showJabatanEdit(idx){
-    ['jabatan-list','jabatan-view','jabatan-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
-    var edit = document.getElementById('jabatan-edit');
-    if(edit) edit.classList.remove('d-none');
-    setCrumbDetail('Detail Jabatan');
-}
-
-function showJabatanForm(type){
+function showJabatanView(idx){ showJabatanList(); }
+function showJabatanEdit(idx){ showJabatanList(); }
+function showJabatanForm(type, isEdit){
     type = type || 'jabatan';
-    ['jabatan-list','jabatan-view','jabatan-edit','jabatan-form','jabatan-plh-form','jabatan-nonma-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
-    var titles = {
-        'jabatan': 'Tambah Jabatan',
-        'plh': 'Tambah Jabatan PLH/PLT',
-        'nonma': 'Tambah Jabatan Non MA'
-    };
-    var formMap = {
-        'jabatan': 'jabatan-form',
-        'plh': 'jabatan-plh-form',
-        'nonma': 'jabatan-nonma-form'
-    };
-    var formId = formMap[type] || 'jabatan-form';
-    var form = document.getElementById(formId);
+    ['jabatan-list','jabatan-view','jabatan-edit','jabatan-form','jabatan-plh-form','jabatan-nonma-form'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('d-none'); });
+    var titles = { 'jabatan': (isEdit?'Edit Jabatan':'Tambah Jabatan'), 'plh': (isEdit?'Edit Jabatan PLH/PLT':'Tambah Jabatan PLH/PLT'), 'nonma': (isEdit?'Edit Jabatan Non MA':'Tambah Jabatan Non MA') };
+    var formMap = { 'jabatan': 'jabatan-form', 'plh': 'jabatan-plh-form', 'nonma': 'jabatan-nonma-form' };
+    var form = document.getElementById(formMap[type] || 'jabatan-form');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = '<span class="cg-seg">Jabatan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">'+(titles[type] || 'Tambah Jabatan')+'</span>';
+    if(el) el.innerHTML = '<span class="cg-seg">Jabatan</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">'+(titles[type] || titles.jabatan)+'</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
-
-function simpanJabatan(){
-    var form = document.getElementById('jabatan-form');
-    var ok = true;
-    form.querySelectorAll('.jabatan-field[required]').forEach(function(f){
-        var field = f.closest('.af-field');
-        if(!f.value){
-            field.classList.add('invalid-field');
-            ok = false;
-        } else {
-            field.classList.remove('invalid-field');
-        }
-    });
-    if(!ok) return;
-    showJabatanList();
-    showAlert('Jabatan baru berhasil disimpan.');
+function editJabatan(item){
+    const tipe=item.tipe||'jabatan';
+    if(tipe==='plh'){
+        resetJabatanPlhForm();
+        document.getElementById('jabatan_plh_id_hidden').value=item.id||'';
+        document.querySelectorAll('#jabatan-plh-form .jabatan-plh-field[data-field]').forEach(f=>{ const k=f.getAttribute('data-field'); if(item[k]!==undefined&&item[k]!==null) f.value=item[k]; });
+        const l=document.getElementById('plh_sk_lainnya_label');
+        if(item.sk_lainnya_file){ l.innerHTML=`<a href="/storage/${item.sk_lainnya_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${item.sk_lainnya_file.split('/').pop()}</a>`; } else { l.textContent='(Tidak ada edoc)'; }
+        showJabatanForm('plh', true);
+    } else if(tipe==='nonma'){
+        resetJabatanNonmaForm();
+        document.getElementById('jabatan_nonma_id_hidden').value=item.id||'';
+        document.querySelectorAll('#jabatan-nonma-form .jabatan-nonma-field[data-field]').forEach(f=>{ const k=f.getAttribute('data-field'); if(item[k]!==undefined&&item[k]!==null) f.value=item[k]; });
+        const lp=document.getElementById('nonma_sk_pelepasan_label');
+        if(item.sk_pelepasan_file){ lp.innerHTML=`<a href="/storage/${item.sk_pelepasan_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${item.sk_pelepasan_file.split('/').pop()}</a>`; } else { lp.textContent='(Tidak ada edoc)'; }
+        const ll=document.getElementById('nonma_sk_lainnya_label');
+        if(item.sk_lainnya_file){ ll.innerHTML=`<a href="/storage/${item.sk_lainnya_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${item.sk_lainnya_file.split('/').pop()}</a>`; } else { ll.textContent='(Tidak ada edoc)'; }
+        showJabatanForm('nonma', true);
+    } else {
+        resetJabatanForm();
+        document.getElementById('jabatan_id_hidden').value=item.id||'';
+        document.querySelectorAll('#jabatan-form .jabatan-field[data-field]').forEach(f=>{ const k=f.getAttribute('data-field'); if(item[k]!==undefined&&item[k]!==null) f.value=item[k]; });
+        showJabatanForm('jabatan', true);
+    }
 }
-
-function simpanJabatanPLH(){
-    var form = document.getElementById('jabatan-plh-form');
-    var ok = true;
-    form.querySelectorAll('.jabatan-plh-field[required]').forEach(function(f){
-        var field = f.closest('.af-field');
-        if(!f.value){
-            field.classList.add('invalid-field');
-            ok = false;
-        } else {
-            field.classList.remove('invalid-field');
-        }
-    });
-    if(!ok) return;
-    showJabatanList();
-    showAlert('Jabatan PLH/PLT baru berhasil disimpan.');
+function hapusJabatan(id, tipe){
+    if(!confirm('Anda yakin ingin menghapus data jabatan ini?')) return;
+    fetch('/jabatan/'+id+'?tipe='+(tipe||'jabatan'),{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showJabatanList(); alert('Data jabatan berhasil dihapus'); } else alert('Gagal menghapus data'); });
 }
-
-function simpanJabatanNonMA(){
-    var form = document.getElementById('jabatan-nonma-form');
-    var ok = true;
-    form.querySelectorAll('.jabatan-nonma-field[required]').forEach(function(f){
-        var field = f.closest('.af-field');
-        if(!f.value){
-            field.classList.add('invalid-field');
-            ok = false;
-        } else {
-            field.classList.remove('invalid-field');
-        }
-    });
-    if(!ok) return;
-    showJabatanList();
-    showAlert('Jabatan Non MA baru berhasil disimpan.');
+function submitJabatanForm(formId, fieldClass, endpoint, tipe, idHiddenId, fileMap){
+    var form=document.getElementById(formId);
+    var ok=true;
+    form.querySelectorAll('.'+fieldClass+'[required]').forEach(function(f){ var field=f.closest('.af-field'); if(!f.value){ if(field) field.classList.add('invalid-field'); ok=false; } else { if(field) field.classList.remove('invalid-field'); } });
+    if(!ok){ alert('Lengkapi field wajib.'); return; }
+    var fd=new FormData(); fd.append('pegawai_id',1); fd.append('tipe',tipe);
+    var id=document.getElementById(idHiddenId).value; if(id) fd.append('jabatan_id',id);
+    form.querySelectorAll('.'+fieldClass+'[data-field]').forEach(function(f){ fd.append(f.getAttribute('data-field'), f.value); });
+    Object.keys(fileMap||{}).forEach(function(k){ const inp=document.getElementById(k); if(inp && inp.files[0]) fd.append(fileMap[k], inp.files[0]); });
+    fetch(endpoint,{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ if(tipe==='plh') resetJabatanPlhForm(); else if(tipe==='nonma') resetJabatanNonmaForm(); else resetJabatanForm(); showJabatanList(); alert(id?'Perubahan jabatan berhasil disimpan.':'Data jabatan berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
+function simpanJabatan(){ submitJabatanForm('jabatan-form','jabatan-field','/jabatan','jabatan','jabatan_id_hidden',{}); }
+function simpanJabatanPLH(){ submitJabatanForm('jabatan-plh-form','jabatan-plh-field','/jabatan','plh','jabatan_plh_id_hidden',{'plh_sk_lainnya_file':'sk_lainnya_file'}); }
+function simpanJabatanNonMA(){ submitJabatanForm('jabatan-nonma-form','jabatan-nonma-field','/jabatan','nonma','jabatan_nonma_id_hidden',{'nonma_sk_pelepasan_file':'sk_pelepasan_file','nonma_sk_lainnya_file':'sk_lainnya_file'}); }
+function simpanJabatanEdit(){ simpanJabatan(); }
 
-function simpanJabatanEdit(){
-    showJabatanView(0);
-    showAlert('Perubahan Jabatan berhasil disimpan.');
+function resetKgbForm(){
+    document.getElementById('kgb_id_hidden').value='';
+    document.querySelectorAll('#kgb-form .kgb-field[data-field]').forEach(f=>{ if(f.tagName==='SELECT') f.selectedIndex=0; else f.value=''; });
+    [['kgb_sk_file','kgb_sk_label'],['kgb_pertek_file','kgb_pertek_label'],['kgb_sk_lainnya_file','kgb_sk_lainnya_label']].forEach(([i,l])=>{ const fi=document.getElementById(i); if(fi) fi.value=''; const la=document.getElementById(l); if(la) la.textContent='(Tidak ada edoc)'; });
 }
-
 function showKgbList(silent){
-    ['kgb-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
+    fetch('/kgb-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            const masa = ((item.masa_kerja_tahun||0)+' Th ' + (item.masa_kerja_bulan||0)+' Bl');
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.jenis_kgb||'-'}</td>
+                <td>${item.tanggal_sk_kgb||'-'}</td>
+                <td>${item.nomor_sk_kgb||'-'}</td>
+                <td>${item.nomor_pertek_bkn||'-'}</td>
+                <td>${item.tanggal_pertek_bkn||'-'}</td>
+                <td>${item.tmt_kgb||'-'}</td>
+                <td>${masa}</td>
+                <td>${item.golongan_ruang||'-'}</td>
+                <td>${item.gaji_pokok||'-'}</td>
+                <td>${item.peraturan||'-'}</td>
+                <td>${item.besaran_gaji||'-'}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.sk_kgb_file ? `<a href="/storage/${item.sk_kgb_file}" target="_blank" title="Lihat SK KGB"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : ``}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editKgb(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusKgb(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('kgb-body').innerHTML = html || '<tr><td colspan="14">Tidak ada data yang ditemukan.</td></tr>';
+        const countEl=document.getElementById('kgb-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        var list=document.getElementById('kgb-list'); var form=document.getElementById('kgb-form');
+        if(list) list.classList.remove('d-none'); if(form) form.classList.add('d-none');
+        if(!silent) setCrumbDetail('Riwayat KGB');
     });
-    var list = document.getElementById('kgb-list');
-    if(list) list.classList.remove('d-none');
-    if(!silent) setCrumbDetail('Riwayat KGB');
 }
-
-function showKgbForm(){
-    ['kgb-list'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
-    var form = document.getElementById('kgb-form');
-    if(form) form.classList.remove('d-none');
-    var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = '<span class="cg-seg">KGB</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah KGB</span>';
-    window.scrollTo({top: 0, behavior:'smooth'});
+function showKgbForm(isEdit){
+    var list=document.getElementById('kgb-list'); var form=document.getElementById('kgb-form');
+    if(list) list.classList.add('d-none'); if(form) form.classList.remove('d-none');
+    var el=document.getElementById('crumb-detail');
+    const editing = isEdit===true || !!document.getElementById('kgb_id_hidden').value;
+    if(el) el.innerHTML = '<span class="cg-seg">KGB</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">'+(editing?'Edit KGB':'Tambah KGB')+'</span>';
+    window.scrollTo({top:0,behavior:'smooth'});
 }
-
+function editKgb(item){
+    resetKgbForm();
+    document.getElementById('kgb_id_hidden').value=item.id||'';
+    document.querySelectorAll('#kgb-form .kgb-field[data-field]').forEach(f=>{ const k=f.getAttribute('data-field'); if(item[k]!==undefined&&item[k]!==null) f.value=item[k]; });
+    [['sk_kgb_file','kgb_sk_label'],['pertek_bkn_file','kgb_pertek_label'],['sk_lainnya_file','kgb_sk_lainnya_label']].forEach(([k,lid])=>{ const l=document.getElementById(lid); if(item[k]){ l.innerHTML=`<a href="/storage/${item[k]}" target="_blank" style="color:#2563eb;text-decoration:underline;">${item[k].split('/').pop()}</a>`; } else { l.textContent='(Tidak ada edoc)'; } });
+    showKgbForm(true);
+}
+function hapusKgb(id){
+    if(!confirm('Anda yakin ingin menghapus data KGB ini?')) return;
+    fetch('/kgb/'+id,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showKgbList(); alert('Data KGB berhasil dihapus'); } else alert('Gagal menghapus data'); });
+}
 function simpanKgb(){
-    var form = document.getElementById('kgb-form');
-    var ok = true;
-    form.querySelectorAll('.kgb-field[required]').forEach(function(f){
-        var field = f.closest('.af-field');
-        if(!f.value){
-            field.classList.add('invalid-field');
-            ok = false;
-        } else {
-            field.classList.remove('invalid-field');
-        }
-    });
-    if(!ok) return;
-    showKgbList();
-    showAlert('KGB baru berhasil disimpan.');
+    var form=document.getElementById('kgb-form');
+    var ok=true;
+    form.querySelectorAll('.kgb-field[required]').forEach(function(f){ var field=f.closest('.af-field'); if(!f.value){ if(field) field.classList.add('invalid-field'); ok=false; } else { if(field) field.classList.remove('invalid-field'); } });
+    if(!ok){ alert('Lengkapi field wajib KGB.'); return; }
+    var fd=new FormData(); fd.append('pegawai_id',1);
+    var id=document.getElementById('kgb_id_hidden').value; if(id) fd.append('kgb_id',id);
+    form.querySelectorAll('.kgb-field[data-field]').forEach(function(f){ fd.append(f.getAttribute('data-field'), f.value); });
+    const sk=document.getElementById('kgb_sk_file').files[0]; if(sk) fd.append('sk_kgb_file',sk);
+    const pertek=document.getElementById('kgb_pertek_file').files[0]; if(pertek) fd.append('pertek_bkn_file',pertek);
+    const lain=document.getElementById('kgb_sk_lainnya_file').files[0]; if(lain) fd.append('sk_lainnya_file',lain);
+    fetch('/kgb',{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetKgbForm(); showKgbList(); alert(id?'Perubahan KGB berhasil disimpan.':'KGB baru berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
 
 function showPpnList(silent){
@@ -7291,64 +7990,96 @@ function simpanSkp(){
     showAlert('SKP baru berhasil disimpan.');
 }
 
+function resetPangkatForm(){
+    document.getElementById('pangkat_id_hidden').value='';
+    document.querySelectorAll('#pangkat-form .pangkat-field[data-field]').forEach(f=>{ if(f.tagName==='SELECT') f.selectedIndex=0; else f.value=''; });
+    const sk=document.getElementById('pangkat_sk_file'); if(sk) sk.value='';
+    const dk=document.getElementById('pangkat_dok_file'); if(dk) dk.value='';
+    const sl=document.getElementById('pangkat_sk_label'); if(sl) sl.textContent='(Tidak ada edoc)';
+    const dl=document.getElementById('pangkat_dok_label'); if(dl) dl.textContent='(Tidak ada edoc)';
+}
 function showPangkatList(silent){
-    ['pangkat-edit','pangkat-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
+    fetch('/pangkat-data').then(r=>r.json()).then(data=>{
+        let html='';
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.golongan_ruang || '-'}</td>
+                <td>${item.jabatan_penanda || '-'}</td>
+                <td>${item.tmt_golongan || '-'}</td>
+                <td>${item.nomor_sk || '-'}</td>
+                <td>${item.jenis_pangkat || '-'}</td>
+                <td><span class="badge-terverifikasi">Tervalidasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.sk_pangkat_file ? `<a href="/storage/${item.sk_pangkat_file}" target="_blank" title="Lihat SK"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : ``}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editPangkat(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusPangkat(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('pangkat-body').innerHTML = html;
+        const countEl=document.getElementById('pangkat-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        ['pangkat-edit','pangkat-form'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('d-none'); });
+        var list = document.getElementById('pangkat-list');
+        if(list) list.classList.remove('d-none');
+        if(!silent) setCrumbDetail('Detail Pangkat');
     });
-    var list = document.getElementById('pangkat-list');
-    if(list) list.classList.remove('d-none');
-    if(!silent) setCrumbDetail('Detail Pangkat');
 }
-
-function showPangkatEdit(idx){
-    ['pangkat-list','pangkat-form'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
+function showPangkatEdit(idx){ showPangkatList(); }
+function editPangkat(data){
+    resetPangkatForm();
+    document.getElementById('pangkat_id_hidden').value=data.id||'';
+    document.querySelectorAll('#pangkat-form .pangkat-field[data-field]').forEach(f=>{
+        const k=f.getAttribute('data-field'); if(data[k] !== undefined && data[k] !== null) f.value = data[k];
     });
-    var edit = document.getElementById('pangkat-edit');
-    if(edit) edit.classList.remove('d-none');
-    var crumb = document.getElementById('crumb-detail');
-    if(crumb) crumb.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Riwayat Pangkat</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Ubah Riwayat Pangkat</span>';
-    window.scrollTo({top: 0, behavior:'smooth'});
+    const sl=document.getElementById('pangkat_sk_label');
+    if(data.sk_pangkat_file){ sl.innerHTML=`<a href="/storage/${data.sk_pangkat_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.sk_pangkat_file.split('/').pop()}</a>`; } else { sl.textContent='(Tidak ada edoc)'; }
+    const dl=document.getElementById('pangkat_dok_label');
+    if(data.dok_persetujuan_teknis_file){ dl.innerHTML=`<a href="/storage/${data.dok_persetujuan_teknis_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.dok_persetujuan_teknis_file.split('/').pop()}</a>`; } else { dl.textContent='(Tidak ada edoc)'; }
+    showPangkatForm(true);
 }
-
-function simpanPangkatEdit(){
-    showPangkatList();
-    showAlert('Perubahan Riwayat Pangkat berhasil disimpan.');
-}
-
-function showPangkatForm(){
-    ['pangkat-list','pangkat-edit'].forEach(function(id){
-        var el = document.getElementById(id);
-        if(el) el.classList.add('d-none');
-    });
+function showPangkatForm(isEdit){
+    ['pangkat-list','pangkat-edit'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add('d-none'); });
     var form = document.getElementById('pangkat-form');
     if(form) form.classList.remove('d-none');
     var crumb = document.getElementById('crumb-detail');
-    if(crumb) crumb.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Riwayat Pangkat</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Riwayat Pangkat</span>';
+    const editing = isEdit === true || !!document.getElementById('pangkat_id_hidden').value;
+    if(crumb) crumb.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Riwayat Pangkat</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (editing ? 'Ubah Riwayat Pangkat' : 'Tambah Riwayat Pangkat') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
-
+function hapusPangkat(id){
+    if(!confirm('Anda yakin ingin menghapus data pangkat ini?')) return;
+    fetch('/pangkat/'+id,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showPangkatList(); alert('Data pangkat berhasil dihapus'); } else alert('Gagal menghapus data'); });
+}
 function simpanPangkat(){
     var form = document.getElementById('pangkat-form');
+    var required = ['jenis_pangkat','nomor_persetujuan','tanggal_persetujuan_teknis','tingkat_pendidikan','tmt_golongan','golongan_ruang','masa_kerja_tahun','masa_kerja_bulan','tanggal_sk_pangkat','jabatan_penanda'];
     var ok = true;
-    form.querySelectorAll('.pangkat-field[required]').forEach(function(f){
-        if(!f.value){
-            f.closest('.af-field').classList.add('invalid-field');
-            ok = false;
-        } else {
-            f.closest('.af-field').classList.remove('invalid-field');
-        }
+    required.forEach(function(name){
+        var f = form.querySelector('.pangkat-field[data-field="'+name+'"]');
+        if(!f) return;
+        var wrap = f.closest('.af-field');
+        if(!f.value){ if(wrap) wrap.classList.add('invalid-field'); ok=false; } else { if(wrap) wrap.classList.remove('invalid-field'); }
     });
-    if(!ok) return;
-    form.querySelectorAll('.pangkat-field').forEach(function(f){
-        if(f.tagName === 'SELECT') f.selectedIndex = 0;
-        else f.value = '';
-    });
-    showPangkatList();
-    showAlert('Riwayat Pangkat baru berhasil disimpan.');
+    var id = document.getElementById('pangkat_id_hidden').value;
+    var skFile = document.getElementById('pangkat_sk_file').files[0];
+    var skLabel = document.getElementById('pangkat_sk_label');
+    if(!id && !skFile && skLabel && skLabel.textContent.indexOf('Tidak ada') !== -1){ ok=false; alert('SK Pangkat wajib diunggah.'); return; }
+    if(!ok){ alert('Lengkapi field wajib Pangkat.'); return; }
+    var fd = new FormData();
+    fd.append('pegawai_id', 1);
+    if(id) fd.append('pangkat_id', id);
+    form.querySelectorAll('.pangkat-field[data-field]').forEach(function(f){ fd.append(f.getAttribute('data-field'), f.value); });
+    if(skFile) fd.append('sk_pangkat_file', skFile);
+    var dk=document.getElementById('pangkat_dok_file').files[0]; if(dk) fd.append('dok_persetujuan_teknis_file', dk);
+    fetch('/pangkat',{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetPangkatForm(); showPangkatList(); alert(id?'Perubahan Riwayat Pangkat berhasil disimpan.':'Riwayat Pangkat baru berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
+function simpanPangkatEdit(){ simpanPangkat(); }
 
 function showJabatanDetail(){
     ['jabatan-view'].forEach(function(id){
@@ -7361,12 +8092,47 @@ function showJabatanDetail(){
     window.scrollTo({top: 0, behavior:'smooth'});
 }
 
+function resetNipForm(){
+    document.getElementById('nip_id_hidden').value='';
+    document.getElementById('nip_baru').value='';
+    document.getElementById('nip_tanggal_sk').value='';
+    document.getElementById('form-jenis-nip').value='';
+    document.getElementById('nip_alasan_perubahan').value='';
+    document.getElementById('nip_no_sk').value='';
+    document.getElementById('nip_tmt_nip_baru').value='';
+    const f=document.getElementById('nip_sk_file'); if(f) f.value='';
+    document.getElementById('nip_sk_label').textContent='(Tidak ada edoc)';
+}
 function showPerubahanNipList(silent){
-    var list = document.getElementById('perubahan-nip-list');
-    var form = document.getElementById('perubahan-nip-form');
-    if(list) list.classList.remove('d-none');
-    if(form) form.classList.add('d-none');
-    if(!silent) setCrumbDetail('Riwayat Perubahan NIP');
+    fetch('/nip-data').then(r=>r.json()).then(data=>{
+        let html='';
+        if(!data.length){ html='<tr><td colspan="9">Tidak ada data yang ditemukan.</td></tr>'; }
+        data.forEach((item,i)=>{
+            html += `<tr>
+                <td>${i+1}</td>
+                <td>${item.jenis_nip || '-'}</td>
+                <td>-</td>
+                <td>${item.nip_baru || '-'}</td>
+                <td>${item.no_sk || '-'}</td>
+                <td>${item.tanggal_sk || '-'}</td>
+                <td>${item.tmt_nip_baru || '-'}</td>
+                <td><span class="badge-terverifikasi">Terverifikasi</span></td>
+                <td class="aksi" style="white-space:nowrap;">
+                    ${item.sk_file ? `<a href="/storage/${item.sk_file}" target="_blank" title="Lihat SK"><i class="bi bi-file-earmark-pdf" style="color:#f59e0b;"></i></a>` : `<i class="bi bi-file-earmark-pdf text-muted" title="SK (kosong)"></i>`}
+                    <i class="bi bi-pencil" title="Ubah" onclick="editNip(${JSON.stringify(item).replace(/"/g,'&quot;')})"></i>
+                    <i class="bi bi-trash" title="Hapus" onclick="hapusNip(${item.id})"></i>
+                </td>
+            </tr>`;
+        });
+        document.getElementById('nip-body').innerHTML = html;
+        const countEl=document.getElementById('nip-count');
+        if(countEl) countEl.innerHTML='SHOWING <strong>'+(data.length?('1-'+data.length):'0')+'</strong> OF <strong>'+data.length+'</strong> ITEMS.';
+        var list = document.getElementById('perubahan-nip-list');
+        var form = document.getElementById('perubahan-nip-form');
+        if(list) list.classList.remove('d-none');
+        if(form) form.classList.add('d-none');
+        if(!silent) setCrumbDetail('Riwayat Perubahan NIP');
+    });
 }
 
 function showPerubahanNipForm(){
@@ -7375,27 +8141,48 @@ function showPerubahanNipForm(){
     if(list) list.classList.add('d-none');
     if(form) form.classList.remove('d-none');
     var el = document.getElementById('crumb-detail');
-    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Riwayat Perubahan NIP</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">Tambah Riwayat Perubahan NIP</span>';
+    if(el) el.innerHTML = ' &nbsp;&gt;&gt;&nbsp; <span class="cg-seg">Riwayat Perubahan NIP</span> &nbsp;&gt;&gt;&nbsp; <span class="cg-seg-strong">' + (document.getElementById('nip_id_hidden').value ? 'Edit Riwayat Perubahan NIP' : 'Tambah Riwayat Perubahan NIP') + '</span>';
     window.scrollTo({top: 0, behavior:'smooth'});
 }
 
+function editNip(data){
+    document.getElementById('nip_id_hidden').value=data.id||'';
+    document.getElementById('nip_baru').value=data.nip_baru||'';
+    document.getElementById('nip_tanggal_sk').value=data.tanggal_sk||'';
+    document.getElementById('form-jenis-nip').value=data.jenis_nip||'';
+    document.getElementById('nip_alasan_perubahan').value=data.alasan_perubahan||'';
+    document.getElementById('nip_no_sk').value=data.no_sk||'';
+    document.getElementById('nip_tmt_nip_baru').value=data.tmt_nip_baru||'';
+    const f=document.getElementById('nip_sk_file'); if(f) f.value='';
+    const lbl=document.getElementById('nip_sk_label');
+    if(data.sk_file){ lbl.innerHTML=`<a href="/storage/${data.sk_file}" target="_blank" style="color:#2563eb;text-decoration:underline;">${data.sk_file.split('/').pop()}</a>`; } else { lbl.textContent='(Tidak ada edoc)'; }
+    showPerubahanNipForm();
+}
+function hapusNip(id){
+    if(!confirm('Anda yakin ingin menghapus data NIP ini?')) return;
+    fetch('/nip/'+id,{method:'DELETE',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')}})
+    .then(r=>r.json()).then(res=>{ if(res.status==='success'){ showPerubahanNipList(); alert('Data NIP berhasil dihapus'); } else alert('Gagal menghapus data'); });
+}
 function simpanPerubahanNIP(){
-    var sel = document.getElementById('form-jenis-nip');
-    var oldErr = document.getElementById('form-jenis-nip-error');
-    if(oldErr) oldErr.remove();
-    if(sel && sel.value === ''){
-        sel.classList.add('invalid');
-        var err = document.createElement('div');
-        err.className = 'ferror-red';
-        err.id = 'form-jenis-nip-error';
-        err.textContent = 'Jenis NIP tidak boleh kosong.';
-        sel.after(err);
-        sel.focus();
-        return;
-    }
-    if(sel) sel.classList.remove('invalid');
-    showPerubahanNipList();
-    showAlert('Riwayat Perubahan NIP berhasil disimpan.');
+    var nip=document.getElementById('nip_baru').value;
+    var jenis=document.getElementById('form-jenis-nip').value;
+    if(!nip || !jenis){ alert('NIP Baru dan Jenis NIP wajib diisi.'); return; }
+    var fd=new FormData();
+    fd.append('pegawai_id',1);
+    fd.append('nip_baru',nip);
+    fd.append('tanggal_sk',document.getElementById('nip_tanggal_sk').value);
+    fd.append('jenis_nip',jenis);
+    fd.append('alasan_perubahan',document.getElementById('nip_alasan_perubahan').value);
+    fd.append('no_sk',document.getElementById('nip_no_sk').value);
+    fd.append('tmt_nip_baru',document.getElementById('nip_tmt_nip_baru').value);
+    var id=document.getElementById('nip_id_hidden').value;
+    if(id) fd.append('nip_id',id);
+    var sk=document.getElementById('nip_sk_file').files[0];
+    if(sk) fd.append('sk_file',sk);
+    fetch('/nip',{method:'POST',headers:{'X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').getAttribute('content')},body:fd})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(res=>{ if(res.status==='success'){ resetNipForm(); showPerubahanNipList(); alert(id?'Perubahan data NIP berhasil disimpan.':'Data NIP berhasil disimpan.'); } else alert(res.message||'Gagal menyimpan'); })
+    .catch(err=>{ console.error(err); alert('Gagal menyimpan: '+err.message); });
 }
 
 function initPerbarui(){
