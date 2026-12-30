@@ -23,11 +23,13 @@ class JabatanController extends Controller
         'tanggal_sk_nonma','pejabat_penanda_nonma','tmt_sk_nonma'
     ];
 
-    public function indexData()
+    public function indexData(Request $request)
     {
-        $jabatan = DB::table('jabatan_pegawai')->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'jabatan']));
-        $plh = DB::table('jabatan_plh_pegawai')->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'plh']));
-        $nonma = DB::table('jabatan_nonma_pegawai')->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'nonma']));
+        if (!$request->filled('pegawai_id')) return response()->json([]);
+        $pid = $request->pegawai_id;
+        $jabatan = DB::table('jabatan_pegawai')->where('pegawai_id', $pid)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'jabatan']));
+        $plh = DB::table('jabatan_plh_pegawai')->where('pegawai_id', $pid)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'plh']));
+        $nonma = DB::table('jabatan_nonma_pegawai')->where('pegawai_id', $pid)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'nonma']));
         return response()->json($jabatan->concat($plh)->concat($nonma)->values());
     }
 

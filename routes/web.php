@@ -16,6 +16,17 @@ use App\Http\Controllers\PnsController;
 use App\Http\Controllers\PangkatController;
 use App\Http\Controllers\JabatanController;
 use App\Http\Controllers\KgbController;
+use App\Http\Controllers\PpnController;
+use App\Http\Controllers\PensiunController;
+use App\Http\Controllers\PendidikanController;
+use App\Http\Controllers\PengembanganKompetensiController;
+use App\Http\Controllers\TugasBelajarController;
+use App\Http\Controllers\PelatihanController;
+use App\Http\Controllers\SertifikasiController;
+use App\Http\Controllers\SkpController;
+use App\Http\Controllers\PenghargaanController;
+use App\Http\Controllers\LhkpController;
+use App\Http\Controllers\CutiIjinController;
 
 // Halaman Utama & Autentikasi
 Route::get('/', [SimonevWebController::class, 'index'])->name('home');
@@ -32,6 +43,9 @@ Route::middleware(['auth.app'])->group(function () {
     // Master Data Pegawai
     Route::get('/pegawai', [PegawaiController::class, 'index'])->name('pegawai.index');
     Route::post('/pegawai', [PegawaiController::class, 'store'])->name('pegawai.store');
+    Route::get('/pegawai-data', [PegawaiController::class, 'indexData']);
+    Route::post('/pegawai-data', [PegawaiController::class, 'storeData']);
+    Route::delete('/pegawai-data/{id}', [PegawaiController::class, 'destroyData']);
     Route::put('/pegawai/{id}', [PegawaiController::class, 'update'])->name('pegawai.update');
     Route::delete('/pegawai/{id}', [PegawaiController::class, 'destroy'])->name('pegawai.destroy');
     Route::get('/pegawai/{id}', [SimonevWebController::class, 'showPegawai'])->name('pegawai.show');
@@ -89,6 +103,50 @@ Route::middleware(['auth.app'])->group(function () {
     Route::get('/kgb-data', [KgbController::class, 'indexData']);
     Route::post('/kgb', [KgbController::class, 'store']);
     Route::delete('/kgb/{kgb}', [KgbController::class, 'destroy']);
+
+    Route::get('/ppn-data', [PpnController::class, 'indexData']);
+    Route::post('/ppn', [PpnController::class, 'store']);
+    Route::delete('/ppn/{ppn}', [PpnController::class, 'destroy']);
+
+    Route::get('/pensiun-data', [PensiunController::class, 'indexData']);
+    Route::post('/pensiun', [PensiunController::class, 'store']);
+    Route::delete('/pensiun/{pensiun}', [PensiunController::class, 'destroy']);
+
+    Route::get('/pendidikan-data', [PendidikanController::class, 'indexData']);
+    Route::post('/pendidikan', [PendidikanController::class, 'store']);
+    Route::delete('/pendidikan/{pendidikan}', [PendidikanController::class, 'destroy']);
+
+    Route::get('/pengembangan-kompetensi-data', [PengembanganKompetensiController::class, 'indexData']);
+    Route::post('/pengembangan-kompetensi', [PengembanganKompetensiController::class, 'store']);
+    Route::delete('/pengembangan-kompetensi/{id}', [PengembanganKompetensiController::class, 'destroy']);
+
+    Route::get('/tugas-belajar-data', [TugasBelajarController::class, 'indexData']);
+    Route::post('/tugas-belajar', [TugasBelajarController::class, 'store']);
+    Route::delete('/tugas-belajar/{id}', [TugasBelajarController::class, 'destroy']);
+
+    Route::get('/pelatihan-data', [PelatihanController::class, 'indexData']);
+    Route::post('/pelatihan', [PelatihanController::class, 'store']);
+    Route::delete('/pelatihan/{id}', [PelatihanController::class, 'destroy']);
+
+    Route::get('/sertifikasi-data', [SertifikasiController::class, 'indexData']);
+    Route::post('/sertifikasi', [SertifikasiController::class, 'store']);
+    Route::delete('/sertifikasi/{id}', [SertifikasiController::class, 'destroy']);
+
+    Route::get('/skp-data', [SkpController::class, 'indexData']);
+    Route::post('/skp', [SkpController::class, 'store']);
+    Route::delete('/skp/{id}', [SkpController::class, 'destroy']);
+
+    Route::get('/penghargaan-data', [PenghargaanController::class, 'indexData']);
+    Route::post('/penghargaan', [PenghargaanController::class, 'store']);
+    Route::delete('/penghargaan/{id}', [PenghargaanController::class, 'destroy']);
+
+    Route::get('/lhkp-data', [LhkpController::class, 'indexData']);
+    Route::post('/lhkp', [LhkpController::class, 'store']);
+    Route::delete('/lhkp/{id}', [LhkpController::class, 'destroy']);
+
+    Route::get('/cuti-ijin-data', [CutiIjinController::class, 'indexData']);
+    Route::post('/cuti-ijin', [CutiIjinController::class, 'store']);
+    Route::delete('/cuti-ijin/{id}', [CutiIjinController::class, 'destroy']);
 
     // Pelaksanaan Monitoring SIKEP (Form Checklist)
     Route::get('/monitoring', [SimonevWebController::class, 'monitoring'])->name('monitoring.index');

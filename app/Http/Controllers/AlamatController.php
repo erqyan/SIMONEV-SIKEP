@@ -7,9 +7,12 @@ use Illuminate\Support\Facades\DB;
 
 class AlamatController extends Controller
 {
-    public function indexData()
+    public function indexData(Request $request)
     {
-        return response()->json(DB::table('alamat_pegawai')->get());
+        $q = DB::table('alamat_pegawai');
+        if ($request->filled('pegawai_id')) $q->where('pegawai_id', $request->pegawai_id);
+        else return response()->json([]);
+        return response()->json($q->get());
     }
 
     public function store(Request $request)

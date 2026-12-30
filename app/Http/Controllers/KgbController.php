@@ -13,9 +13,12 @@ class KgbController extends Controller
         'masa_kerja_tahun','masa_kerja_bulan','golongan_ruang','gaji_pokok','peraturan','besaran_gaji'
     ];
 
-    public function indexData()
+    public function indexData(Request $request)
     {
-        return response()->json(DB::table('kgb_pegawai')->orderBy('id')->get());
+        $q = DB::table('kgb_pegawai');
+        if ($request->filled('pegawai_id')) $q->where('pegawai_id', $request->pegawai_id);
+        else return response()->json([]);
+        return response()->json($q->orderBy('id')->get());
     }
 
     public function store(Request $request)
