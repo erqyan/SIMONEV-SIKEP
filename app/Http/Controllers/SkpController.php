@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use App\Support\ActivityLog;
 
 class SkpController extends Controller
 {
@@ -16,8 +17,11 @@ class SkpController extends Controller
     public function indexData(Request $request)
     {
         $q = DB::table('skp_pegawai');
-        if ($request->filled('pegawai_id')) $q->where('pegawai_id', $request->pegawai_id);
-        else return response()->json([]);
+        $ids = $request->input('pegawai_ids', $request->input('pegawai_id'));
+        if (is_string($ids)) $ids = array_filter(explode(',', $ids));
+        if (is_array($ids)) $ids = array_values(array_filter($ids, fn($v)=>$v!==null && $v!==''));
+        if (empty($ids)) return response()->json([]);
+        $q->whereIn('pegawai_id', $ids);
         return response()->json($q->orderBy('id', 'desc')->get());
     }
 
@@ -31,12 +35,15 @@ class SkpController extends Controller
             }
         }
         if ($request->skp_id) {
+            $old = (array) DB::table('skp_pegawai')->where('id', $request->skp_id)->first();
             $data['updated_at'] = now();
             DB::table('skp_pegawai')->where('id', $request->skp_id)->update($data);
+            ActivityLog::record($request->pegawai_id ?? ($old['pegawai_id'] ?? null), 'SKP', 'Ubah', $old, $data);
             return response()->json(['status' => 'success']);
         }
         $data['created_at'] = now();
         DB::table('skp_pegawai')->insert($data);
+        ActivityLog::record($request->pegawai_id ?? null, 'SKP', 'Tambah', null, $data);
         return response()->json(['status' => 'success']);
     }
 
@@ -48,6 +55,7 @@ class SkpController extends Controller
                 if ($row->$f) Storage::disk('public')->delete($row->$f);
             }
         }
+                ActivityLog::record($row->pegawai_id ?? null, 'SKP', 'Hapus', (array)$row, null);
         DB::table('skp_pegawai')->where('id', $id)->delete();
         return response()->json(['status' => 'success', 'message' => 'Data berhasil dihapus']);
     }

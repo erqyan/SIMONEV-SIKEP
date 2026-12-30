@@ -158,6 +158,8 @@ Route::middleware(['auth.app'])->group(function () {
 
     // Riwayat Pembaruan Data & Audit Trail
     Route::get('/pembaruan-data', [SimonevWebController::class, 'pembaruan'])->name('pembaruan.index');
+    Route::get('/pembaruan-data/export', [SimonevWebController::class, 'exportPembaruan'])->name('pembaruan.export');
+    Route::get('/pembaruan-data/cetak', [SimonevWebController::class, 'cetakPembaruan'])->name('pembaruan.cetak');
 
     // Ruang Verifikasi & Approval Pimpinan
     Route::get('/verifikasi', [SimonevWebController::class, 'verifikasi'])->name('verifikasi.index');

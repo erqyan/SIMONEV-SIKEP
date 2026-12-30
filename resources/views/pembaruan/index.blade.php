@@ -5,452 +5,155 @@
 @section('content')
 <div class="container-fluid px-0">
 
-    <!-- Page Header (like dashboard profile-banner) -->
     <div class="profile-banner" style="background: linear-gradient(135deg, var(--ma-dark) 0%, var(--ma-navy) 60%, var(--ma-teal-deep) 100%);">
         <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
             <div class="bp-photo" style="width:62px; height:62px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:1.8rem; color:#1B2F4B; border:2px solid rgba(255,255,255,0.35); flex-shrink: 0;">
                 <i class="bi bi-graph-up-arrow"></i>
             </div>
             <div style="min-width: 0;">
-                <h1 class="bp-name mb-1" style="font-family:'Outfit',sans-serif; font-size:1.15rem; font-weight:700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Riwayat Pembaruan Data SIKEP</h1>
-                <div style="font-size:0.82rem; color:#FCD34D; font-weight:500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Audit Trail &amp; Grafik Perubahan Data Kepegawaian</div>
+                <h1 class="bp-name mb-1" style="font-family:'Outfit',sans-serif; font-size:1.15rem; font-weight:700;">Riwayat Pembaruan Data SIKEP</h1>
+                <div style="font-size:0.82rem; color:#FCD34D; font-weight:500;">Audit Trail nyata dari aktivitas tambah / ubah / hapus data modul</div>
             </div>
         </div>
     </div>
 
-    <!-- Gold Breadcrumb (like dashboard crumb-gold) -->
-    <div class="crumb-gold">
-        <span class="cg-text" style="display: inline-flex; overflow: hidden;">
-            <span class="cg-seg">Dashboard</span>
-            &nbsp;&gt;&gt;&nbsp;
-            <span class="cg-seg-strong">Riwayat Pembaruan</span>
-        </span>
+    <div class="row g-3 mb-3">
+        <div class="col-md-3 col-6"><div class="daftar-panel" style="padding:14px;"><div class="small text-muted">Total Aktivitas</div><div style="font-size:1.6rem;font-weight:700;color:#1B2F4B;">{{ $total }}</div></div></div>
+        <div class="col-md-2 col-6"><div class="daftar-panel" style="padding:14px;"><div class="small text-muted">Tambah</div><div style="font-size:1.6rem;font-weight:700;color:#10B981;">{{ $totalTambah }}</div></div></div>
+        <div class="col-md-2 col-6"><div class="daftar-panel" style="padding:14px;"><div class="small text-muted">Ubah</div><div style="font-size:1.6rem;font-weight:700;color:#D97706;">{{ $totalUbah }}</div></div></div>
+        <div class="col-md-2 col-6"><div class="daftar-panel" style="padding:14px;"><div class="small text-muted">Hapus</div><div style="font-size:1.6rem;font-weight:700;color:#EF4444;">{{ $totalHapus }}</div></div></div>
+        <div class="col-md-3 col-6"><div class="daftar-panel" style="padding:14px;"><div class="small text-muted">Pegawai Terdampak</div><div style="font-size:1.6rem;font-weight:700;color:#2563EB;">{{ $totalPegawai }}</div></div></div>
     </div>
 
-    <!-- Header + Toolbar -->
-    <div class="table-card mb-3">
-        <div class="table-toolbar mb-0" style="flex-wrap: wrap; gap: 0.5rem;">
-            <div class="left" style="min-width: 0;">
-                <h2 class="h5 fw-bold mb-0" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Riwayat Pembaruan Data SIKEP <span class="badge-code badge badge-status ms-2">Audit Trail</span></h2>
-                <small class="text-muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; max-width: 100%;">Catatan kronologis mutasi &amp; perubahan data kepegawaian beserta dokumen pendukung sah</small>
+
+    <div class="daftar-panel" style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:12px;">
+            <div>
+                <h6 style="font-weight:700;color:#1B2F4B;margin:0;">Log Aktivitas Data</h6>
+                <div class="small text-muted">Sumber: tabel <code>riwayat_pembaruan</code> (otomatis saat simpan/ubah/hapus modul).</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                    <a class="btn btn-sm btn-outline-success" href="{{ route('pembaruan.export', request()->query()) }}"><i class="bi bi-file-earmark-spreadsheet"></i> Export CSV</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{{ route('pembaruan.cetak', request()->query()) }}" target="_blank"><i class="bi bi-printer"></i> Cetak / PDF</a>
+                </div>
             </div>
-            <div class="right" style="flex-shrink: 0;">
-                <span class="period-pill">Semester I 2026</span>
-            </div>
+            <form method="GET" action="{{ route('pembaruan.index') }}" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;">
+                <div>
+                    <label class="small text-muted">Modul</label>
+                    <select name="modul" class="form-control form-control-sm">
+                        <option value="">Semua</option>
+                        @foreach($modulList as $m)
+                            <option value="{{ $m }}" {{ request('modul')==$m?'selected':'' }}>{{ $m }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="small text-muted">Aksi</label>
+                    <select name="aksi" class="form-control form-control-sm">
+                        <option value="">Semua</option>
+                        @foreach(['Tambah','Ubah','Hapus'] as $a)
+                            <option value="{{ $a }}" {{ request('aksi')==$a?'selected':'' }}>{{ $a }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="small text-muted">Cari</label>
+                    <input type="text" name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="pegawai/modul/nilai...">
+                </div>
+                <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-funnel"></i> Filter</button>
+                <a class="btn btn-sm btn-outline-secondary" href="{{ route('pembaruan.index') }}">Reset</a>
+            </form>
         </div>
 
-        <!-- alert integritas -->
-        <div style="display:flex; align-items:center; gap:0.85rem; padding:0.85rem 1rem; border-top:1px solid var(--ma-border); background:#ECFDF5; color:#047857; flex-wrap: wrap;">
-            <i class="bi bi-shield-check" style="font-size:1.4rem; flex-shrink: 0;"></i>
-            <div class="small" style="min-width: 0;">
-                <strong>Integritas Audit Trail Terjamin:</strong> Seluruh riwayat perubahan pada halaman ini bersifat <em>immutable</em> (tidak dapat diubah atau dihapus) guna menjamin akuntabilitas pengawasan internal Mahkamah Agung RI.
-            </div>
-        </div>
-    </div>
-
-    <!-- KPI kecil -->
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="card-stat" style>
-                <div class="d-flex justify-content-between align-items-center" style="flex-wrap: wrap;">
-                    <div style="min-width: 0;">
-                        <div class="card-stat-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Total Pembaruan Tercatat</div>
-                        <div class="card-stat-value">28</div>
-                        <div class="card-stat-sub">Semester I 2026</div>
-                    </div>
-                    <div class="card-stat-icon bg-primary" style="flex-shrink: 0;"><i class="bi bi-journals"></i></div>
-                </div>
-                <div class="card-stat-progress" style="width:100%;"></div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card-stat" style>
-                <div class="d-flex justify-content-between align-items-center" style="flex-wrap: wrap;">
-                    <div style="min-width: 0;">
-                        <div class="card-stat-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Diverifikasi Pimpinan</div>
-                        <div class="card-stat-value text-success">22</div>
-                        <div class="card-stat-sub">79% dari total tercatat</div>
-                    </div>
-                    <div class="card-stat-icon bg-success" style="flex-shrink: 0;"><i class="bi bi-patch-check-fill"></i></div>
-                </div>
-                <div class="card-stat-progress" style="width:79%; background:var(--ma-success);"></div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card-stat" style>
-                <div class="d-flex justify-content-between align-items-center" style="flex-wrap: wrap;">
-                    <div style="min-width: 0;">
-                        <div class="card-stat-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Menunggu Verifikasi</div>
-                        <div class="card-stat-value">6</div>
-                        <div class="card-stat-sub">Dalam antrean reviewer</div>
-                    </div>
-                    <div class="card-stat-icon" style="flex-shrink: 0;"><i class="bi bi-hourglass-split"></i></div>
-                </div>
-                <div class="card-stat-progress" style="width:21%;"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Grafik Pembaruan per Modul Data -->
-    <div class="row g-3 mb-4">
-        <div class="col-lg-7">
-            <div class="table-card">
-                <div class="table-toolbar mb-0" style="flex-wrap: wrap;">
-                    <div class="left">
-                        <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-line-fill me-2" style="color:var(--ma-teal);"></i>Tren Pembaruan per Modul (6 Bulan Terakhir)</h6>
-                    </div>
-                    <div class="right">
-                        <select id="chartPeriod" class="form-select form-select-sm" style="width:auto; min-width:160px; font-size:0.78rem;" onchange="updateChartPeriod(this.value)">
-                            <option value="6">6 Bulan</option>
-                            <option value="12">12 Bulan</option>
-                            <option value="24">24 Bulan</option>
-                        </select>
-                    </div>
-                </div>
-                <div style="padding:1.25rem; position:relative; height:360px;">
-                    <canvas id="chartModulTrend" style="width:100%; height:100%;">
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-5">
-            <div class="table-card">
-                <div class="table-toolbar mb-0">
-                    <div class="left">
-                        <h6 class="fw-bold mb-0"><i class="bi bi-pie-chart-fill me-2" style="color:var(--ma-teal);"></i>Distribusi Pembaruan per Modul</h6>
-                    </div>
-                </div>
-                <div style="padding:1.25rem; position:relative; height:360px;">
-                    <canvas id="chartModulDist" style="width:100%; height:100%;">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Grafik Status Verifikasi Bulanan -->
-    <div class="row g-3 mb-4">
-        <div class="col-lg-6">
-            <div class="table-card">
-                <div class="table-toolbar mb-0">
-                    <div class="left">
-                        <h6 class="fw-bold mb-0"><i class="bi bi-graph-up me-2" style="color:var(--ma-teal);"></i>Tren Verifikasi Bulanan</h6>
-                    </div>
-                </div>
-                <div style="padding:1.25rem; position:relative; height:280px;">
-                    <canvas id="chartVerifTrend" style="width:100%; height:100%;">
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="table-card">
-                <div class="table-toolbar mb-0">
-                    <div class="left">
-                        <h6 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-2" style="color:var(--ma-teal);"></i>Rata-rata Waktu Verifikasi (Hari)</h6>
-                    </div>
-                </div>
-                <div style="padding:1.25rem; position:relative; height:280px;">
-                    <canvas id="chartAvgVerif" style="width:100%; height:100%;">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Tabel audit trail -->
-    <div class="table-card">
-        <div class="table-toolbar mb-0" style="flex-wrap: wrap; display: flex; justify-content: space-between; align-items: center;">
-            <div class="left">
-                <h6 class="fw-bold mb-0"><i class="bi bi-clock-history me-2" style="color:var(--ma-teal);"></i>Histori Perubahan Data</h6>
-            </div>
-            <div class="right" style="display: flex; align-items: center; gap: 1rem;">
-                <span class="text-muted small">Menampilkan <strong>4</strong> dari <strong style="color:var(--ma-teal);">28</strong> pembaruan</span>
-                <button class="btn btn-sm btn-teal" style="background:#1B2F4B; color:#fff; border:none; padding: 4px 12px; font-size: 0.78rem;" onclick="alert('Log audit trail berhasil diekspor.');">
-                    <i class="bi bi-file-earmark-excel me-2"></i> Ekspor Log
-                </button>
-            </div>
-        </div>
-        <div class="table-responsive" style="overflow-x: auto;">
-            <table class="table table-custom mb-0" style="min-width: 800px;">
+        <div class="table-responsive">
+            <table class="table-daftar" style="width:100%;min-width:1100px;">
                 <thead>
                     <tr>
-                        <th style="width:45px;">No</th>
-                        <th>Pegawai Terkait</th>
-                        <th>Bidang Data</th>
-                        <th>Nilai Data Lama</th>
-                        <th>Nilai Data Baru</th>
-                        <th>Dasar Dokumen / SK</th>
-                        <th>Petugas &amp; Tanggal</th>
-                        <th>Status</th>
+                        <th style="width:50px;">NO</th>
+                        <th style="width:160px;">WAKTU</th>
+                        <th>PEGAWAI</th>
+                        <th style="width:180px;">MODUL</th>
+                        <th style="width:90px;">AKSI</th>
+                        <th>NILAI LAMA</th>
+                        <th>NILAI BARU</th>
+                        <th style="width:140px;">PETUGAS</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td class="text-muted">1</td>
-                        <td>
-                            <div class="fw-bold">Ahmad Fauzi, S.H.</div>
-                            <div class="small text-muted">NIP: 198504122011011003</div>
-                        </td>
-                        <td><span class="badge badge-kelompok">Pendidikan Formal</span></td>
-                        <td><span style="color:var(--ma-danger);"><del>S1 Hukum</del></span></td>
-                        <td><span class="fw-bold" style="color:var(--ma-success);">S2 Magister Hukum</span></td>
-                        <td>
-                            <div class="small fw-semibold">SK Pencantuman Gelar BKN</div>
-                            <div class="small text-muted">No: 128/PG/BKN/2026</div>
-                        </td>
-                        <td>
-                            <div class="small fw-semibold">Admin Kepegawaian</div>
-                            <div class="small text-muted">18 Okt 2026, 10:15 WIB</div>
-                        </td>
-                        <td><span class="badge-status badge-proses">Diajukan</span></td>
-                    </tr>
-                    <tr>
-                        <td class="text-muted">2</td>
-                        <td>
-                            <div class="fw-bold">Budi Santoso, S.H., M.H.</div>
-                            <div class="small text-muted">NIP: 198003112006041008</div>
-                        </td>
-                        <td><span class="badge badge-kelompok">Data Pokok / Pasangan</span></td>
-                        <td><span style="color:var(--ma-danger);"><del>3201xxxxxxxx00 (14 Digit)</del></span></td>
-                        <td><span class="fw-bold" style="color:var(--ma-success);">3201025508820002 (16 Digit)</span></td>
-                        <td>
-                            <div class="small fw-semibold">e-KTP &amp; Kartu Keluarga</div>
-                            <div class="small text-muted">Kec. Cibinong No: 3201/KK/2024</div>
-                        </td>
-                        <td>
-                            <div class="small fw-semibold">Operator SIKEP</div>
-                            <div class="small text-muted">15 Okt 2026, 14:40 WIB</div>
-                        </td>
-                        <td><span class="badge-status badge-diverifikasi"><i class="bi bi-patch-check-fill"></i> Diverifikasi</span></td>
-                    </tr>
-                    <tr>
-                        <td class="text-muted">3</td>
-                        <td>
-                            <div class="fw-bold">Siti Aminah, A.Md.</div>
-                            <div class="small text-muted">NIP: 199009182015032004</div>
-                        </td>
-                        <td><span class="badge badge-kelompok">Pangkat / Golongan</span></td>
-                        <td><span style="color:var(--ma-danger);"><del>TMT 01/10/2024</del></span></td>
-                        <td><span class="fw-bold" style="color:var(--ma-success);">TMT 01/04/2024</span></td>
-                        <td>
-                            <div class="small fw-semibold">SK Kenaikan Pangkat BKN</div>
-                            <div class="small text-muted">No: 00452/BKN/KP/2024</div>
-                        </td>
-                        <td>
-                            <div class="small fw-semibold">Admin Kepegawaian</div>
-                            <div class="small text-muted">13 Okt 2026, 09:20 WIB</div>
-                        </td>
-                        <td><span class="badge-status badge-diverifikasi"><i class="bi bi-patch-check-fill"></i> Diverifikasi</span></td>
-                    </tr>
-                    <tr>
-                        <td class="text-muted">4</td>
-                        <td>
-                            <div class="fw-bold">Hendrawan, S.Kom.</div>
-                            <div class="small text-muted">NIP: 199305142019031005</div>
-                        </td>
-                        <td><span class="badge badge-kelompok">Pelatihan &amp; Diklat</span></td>
-                        <td><span class="small text-muted">(Kosong / Belum Ada)</span></td>
-                        <td><span class="fw-bold" style="color:var(--ma-success);">Diklat Cyber Security BSSN</span></td>
-                        <td>
-                            <div class="small fw-semibold">Sertifikat Pusdiklat MA</div>
-                            <div class="small text-muted">No: STTPL-892/MA/2026</div>
-                        </td>
-                        <td>
-                            <div class="small fw-semibold">Admin Kepegawaian</div>
-                            <div class="small text-muted">11 Okt 2026, 11:05 WIB</div>
-                        </td>
-                        <td><span class="badge-status badge-diverifikasi"><i class="bi bi-patch-check-fill"></i> Diverifikasi</span></td>
-                    </tr>
+                    @forelse($rows as $i => $r)
+                        @php
+                            $aksiColor = $r->aksi==='Tambah' ? '#10B981' : ($r->aksi==='Hapus' ? '#EF4444' : '#D97706');
+                            $decode = function($v){
+                                if(!$v) return [];
+                                $d = json_decode($v, true);
+                                return is_array($d) ? $d : ['nilai' => (string)$v];
+                            };
+                            $oldArr = $decode($r->nilai_lama);
+                            $newArr = $decode($r->nilai_baru);
+                            $ignore = ['id','pegawai_id','created_at','updated_at','deleted_at'];
+                            $norm = function($v){
+                                if(is_array($v)) return json_encode($v, JSON_UNESCAPED_UNICODE);
+                                if(is_bool($v)) return $v ? '1':'0';
+                                if($v===null) return '';
+                                $s = trim((string)$v);
+                                if(preg_match('/^\d{4}-\d{2}-\d{2}/',$s)){ $ts=strtotime($s); if($ts!==false) $s=date('Y-m-d H:i:s',$ts); }
+                                return $s;
+                            };
+                            $changes = [];
+                            $keys = array_keys($newArr); // hanya atribut yang dikirim/diubah
+                            if(empty($keys)) $keys = array_keys($oldArr);
+                            foreach($keys as $k){
+                                if(in_array($k,$ignore,true)) continue;
+                                $ov = $norm($oldArr[$k] ?? null);
+                                $nv = $norm($newArr[$k] ?? null);
+                                if($ov === $nv) continue;
+                                $label = ucwords(str_replace('_',' ',$k));
+                                $changes[] = ['label'=>$label,'old'=>$ov,'new'=>$nv];
+                            }
+                            $ringkasLama = '-';
+                            $ringkasBaru = '-';
+                            if($r->aksi === 'Tambah'){
+                                $ringkasLama = '-';
+                                $pairs = [];
+                                foreach($newArr as $k=>$v){ if(in_array($k,$ignore,true)) continue; $vv=$norm($v); if($vv==='') continue; $pairs[] = ucwords(str_replace('_',' ',$k)).': '.$vv; if(count($pairs)>=6) break; }
+                                $ringkasBaru = $pairs ? implode(', ', $pairs) : (\Illuminate\Support\Str::limit((string)$r->nilai_baru, 180) ?: '-');
+                            } elseif($r->aksi === 'Hapus'){
+                                $pairs = [];
+                                foreach($oldArr as $k=>$v){ if(in_array($k,$ignore,true)) continue; $vv=$norm($v); if($vv==='') continue; $pairs[] = ucwords(str_replace('_',' ',$k)).': '.$vv; if(count($pairs)>=6) break; }
+                                $ringkasLama = $pairs ? implode(', ', $pairs) : (\Illuminate\Support\Str::limit((string)$r->nilai_lama, 180) ?: '-');
+                                $ringkasBaru = '-';
+                            } else {
+                                if($changes){
+                                    $ringkasLama = collect($changes)->take(6)->map(fn($c)=>$c['label'].': '.($c['old']!==''?$c['old']:'(kosong)'))->implode("\n");
+                                    $ringkasBaru = collect($changes)->take(6)->map(fn($c)=>$c['label'].': '.($c['new']!==''?$c['new']:'(kosong)'))->implode("\n");
+                                    if(count($changes) > 6){ $ringkasLama .= "\n..."; $ringkasBaru .= "\n..."; }
+                                } else {
+                                    $ringkasLama = '(tidak ada perubahan data)';
+                                    $ringkasBaru = '(tidak ada perubahan data)';
+                                }
+                            }
+                        @endphp
+                        <tr class="{{ $i%2===0 ? 'da-row-gray' : '' }}">
+                            <td>{{ $i+1 }}</td>
+                            <td class="small">{{ $r->created_at ? \Carbon\Carbon::parse($r->created_at)->format('d M Y H:i:s') : '-' }}</td>
+                            <td>
+                                <div class="fw-bold">{{ $r->pegawai_nama ?: '-' }}</div>
+                                <div class="small text-muted">ID: {{ $r->pegawai_id ?: '-' }}</div>
+                            </td>
+                            <td><span class="badge badge-kelompok">{{ $r->modul ?: '-' }}</span></td>
+                            <td><span style="font-weight:700;color:{{ $aksiColor }};">{{ $r->aksi ?: '-' }}</span></td>
+                            <td class="small" style="max-width:280px;white-space:pre-line;word-break:break-word;color:#6b7280;">{{ $ringkasLama }}</td>
+                            <td class="small" style="max-width:280px;white-space:pre-line;word-break:break-word;">{{ $ringkasBaru }}</td>
+                            <td class="small">{{ $r->petugas ?: '-' }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="8" style="text-align:center;color:#888;padding:18px;">Belum ada riwayat aktivitas. Tambah/ubah/hapus data modul dulu, lalu refresh halaman ini.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
-
+        <div class="small text-muted mt-2">Menampilkan maksimal 500 aktivitas terbaru.</div>
     </div>
-
 </div>
-
 @endsection
-@push('scripts')
-<script>
-// Chart.js data
-const chartData = {
-    labels6: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
-    labels12: ['Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
-    modul: {
-        'Biodata': { color: '#1B2F4B', data6: [5, 3, 4, 6, 2, 4], data12: [4, 5, 3, 4, 6, 2, 5, 3, 4, 6, 2, 4] },
-        'Pendidikan': { color: '#2563EB', data6: [2, 1, 3, 2, 4, 1], data12: [1, 2, 1, 3, 2, 4, 1, 2, 1, 3, 2, 4] },
-        'Pangkat': { color: '#0EA5E9', data6: [3, 2, 1, 4, 3, 2], data12: [2, 3, 2, 3, 2, 1, 4, 3, 2, 1, 4, 3] },
-        'Jabatan': { color: '#D97706', data6: [4, 5, 3, 2, 6, 4], data12: [3, 4, 5, 3, 4, 5, 3, 4, 5, 3, 2, 2] },
-        'KGB': { color: '#10B981', data6: [1, 2, 2, 1, 3, 2], data12: [2, 1, 2, 2, 1, 3, 2, 1, 2, 2, 1, 3] },
-        'PPN': { color: '#8B5CF6', data6: [0, 1, 0, 1, 0, 1], data12: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0] },
-        'Pensiun': { color: '#EF4444', data6: [0, 0, 1, 0, 1, 0], data12: [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0] },
-        'Pelatihan': { color: '#F59E0B', data6: [2, 3, 4, 3, 5, 3], data12: [3, 2, 3, 4, 3, 5, 3, 2, 3, 4, 3, 5] },
-        'Sertifikasi': { color: '#EC4899', data6: [1, 0, 1, 2, 1, 1], data12: [0, 1, 0, 1, 2, 1, 1, 0, 1, 0, 1, 2] }
-    },
-    verif: {
-        diverifikasi: [18, 22, 20, 25, 28, 22],
-        menunggu: [10, 6, 8, 3, 2, 6],
-        ditolak: [2, 1, 1, 0, 1, 0]
-    },
-    avgVerif: [4.2, 3.8, 4.5, 3.2, 2.9, 3.5]
-};
 
-let chartModulTrend, chartModulDist, chartVerifTrend, chartAvgVerif;
 
-function getModulData(period) {
-    const labels = period === '12' ? chartData.labels12 : chartData.labels6;
-    const datasets = [];
-    Object.entries(chartData.modul).forEach(([key, val]) => {
-        datasets.push({
-            label: key,
-            data: period === '12' ? val.data12 : val.data6,
-            borderColor: val.color,
-            backgroundColor: val.color + '20',
-            fill: true,
-            tension: 0.3,
-            pointRadius: 4,
-            pointHoverRadius: 6
-        });
-    });
-    return { labels, datasets };
-}
-
-function initCharts() {
-    // Chart 1: Tren Pembaruan per Modul (Line Chart)
-    const ctx1 = document.getElementById('chartModulTrend').getContext('2d');
-    const md1 = getModulData('6');
-    chartModulTrend = new Chart(ctx1, {
-        type: 'line',
-        data: { labels: md1.labels, datasets: md1.datasets },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-                legend: { position: 'bottom', labels: { font: { size: 10 }, usePointStyle: true, padding: 15 } },
-                tooltip: { backgroundColor: '#1B2F4B', titleFont: { size: 11 }, bodyFont: { size: 10 }, padding: 10 }
-            },
-            scales: {
-                x: { grid: { display: false }, ticks: { font: { size: 10 } } },
-                y: { beginAtZero: true, grid: { color: '#E5E7EB' }, ticks: { font: { size: 10 }, stepSize: 1 } }
-            }
-        }
-    });
-
-    // Chart 2: Distribusi Pembaruan per Modul (Doughnut Chart)
-    const ctx2 = document.getElementById('chartModulDist').getContext('2d');
-    const totalPerModul = {};
-    Object.entries(chartData.modul).forEach(([key, val]) => {
-        totalPerModul[key] = val.data6.reduce((a,b) => a+b, 0);
-    });
-    chartModulDist = new Chart(ctx2, {
-        type: 'doughnut',
-        data: {
-            labels: Object.keys(totalPerModul),
-            datasets: [{
-                data: Object.values(totalPerModul),
-                backgroundColor: Object.entries(chartData.modul).map(([_,v]) => v.color),
-                borderWidth: 0,
-                hoverOffset: 8
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '65%',
-            plugins: {
-                legend: { position: 'right', labels: { font: { size: 10 }, usePointStyle: true, padding: 12 } },
-                tooltip: { backgroundColor: '#1B2F4B', titleFont: { size: 11 }, bodyFont: { size: 10 }, padding: 10,
-                    callbacks: {
-                        label: function(context) {
-                            const total = context.dataset.data.reduce((a,b) => a+b, 0);
-                            const pct = ((context.raw / total) * 100).toFixed(1);
-                            return context.label + ': ' + context.raw + ' (' + pct + '%)';
-                        }
-                    }
-                }
-            }
-        }
-    });
-
-    // Chart 3: Tren Verifikasi Bulanan (Stacked Bar)
-    const ctx3 = document.getElementById('chartVerifTrend').getContext('2d');
-    chartVerifTrend = new Chart(ctx3, {
-        type: 'bar',
-        data: {
-            labels: chartData.labels6,
-            datasets: [
-                { label: 'Diverifikasi', data: chartData.verif.diverifikasi, backgroundColor: '#10B981' },
-                { label: 'Menunggu', data: chartData.verif.menunggu, backgroundColor: '#F59E0B' },
-                { label: 'Ditolak', data: chartData.verif.ditolak, backgroundColor: '#EF4444' }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'bottom', labels: { font: { size: 10 }, usePointStyle: true, padding: 15 } },
-                tooltip: { backgroundColor: '#1B2F4B', titleFont: { size: 11 }, bodyFont: { size: 10 } }
-            },
-            scales: {
-                x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
-                y: { stacked: true, beginAtZero: true, grid: { color: '#E5E7EB' }, ticks: { font: { size: 10 }, stepSize: 5 } }
-            }
-        }
-    });
-
-    // Chart 4: Rata-rata Waktu Verifikasi (Line Chart)
-    const ctx4 = document.getElementById('chartAvgVerif').getContext('2d');
-    chartAvgVerif = new Chart(ctx4, {
-        type: 'line',
-        data: {
-            labels: chartData.labels6,
-            datasets: [{
-                label: 'Rata-rata Hari',
-                data: chartData.avgVerif,
-                borderColor: '#D97706',
-                backgroundColor: '#FEF3C7',
-                fill: true,
-                tension: 0.3,
-                pointRadius: 5,
-                pointBackgroundColor: '#D97706',
-                pointBorderColor: '#fff',
-                pointBorderWidth: 2,
-                pointHoverRadius: 7
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: { backgroundColor: '#1B2F4B', titleFont: { size: 11 }, bodyFont: { size: 10 },
-                    callbacks: {
-                        label: function(context) {
-                            return 'Rata-rata: ' + context.raw.toFixed(1) + ' hari';
-                        }
-                    }
-                }
-            },
-            scales: {
-                x: { grid: { display: false }, ticks: { font: { size: 10 } } },
-                y: { beginAtZero: true, min: 0, max: 6, grid: { color: '#E5E7EB' }, ticks: { font: { size: 10 }, stepSize: 1, callback: v => v + ' h' } }
-            }
-        }
-    });
-
-    // Force resize on load to ensure proper rendering
-    setTimeout(() => {
-        [chartModulTrend, chartModulDist, chartVerifTrend, chartAvgVerif].forEach(c => c && c.resize());
-    }, 100);
-}
-
-function updateChartPeriod(period) {
-    const md = getModulData(period);
-    chartModulTrend.data.labels = md.labels;
-    chartModulTrend.data.datasets.forEach((ds, i) => {
-        ds.data = md.datasets[i].data;
-    });
-    chartModulTrend.update();
-}
-
-document.addEventListener('DOMContentLoaded', initCharts);
-</script>
-@endpush

@@ -15,6 +15,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([DummySeeder::class]);
+        $this->call([
+            DataPegawaiJsonSeeder::class,
+            RiwayatPembaruanSeeder::class,
+        ]);
     }
 }

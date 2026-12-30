@@ -4,14 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Support\ActivityLog;
 
 class AlamatController extends Controller
 {
     public function indexData(Request $request)
     {
         $q = DB::table('alamat_pegawai');
-        if ($request->filled('pegawai_id')) $q->where('pegawai_id', $request->pegawai_id);
-        else return response()->json([]);
+        $ids = $request->input('pegawai_ids', $request->input('pegawai_id'));
+        if (is_string($ids)) $ids = array_filter(explode(',', $ids));
+        if (is_array($ids)) $ids = array_values(array_filter($ids, fn($v)=>$v!==null && $v!==''));
+        if (empty($ids)) return response()->json([]);
+        $q->whereIn('pegawai_id', $ids);
         return response()->json($q->get());
     }
 
@@ -35,7 +39,8 @@ class AlamatController extends Controller
                 }
             }
 
-            DB::table('alamat_pegawai')->where('id', $request->alamat_id)->update([
+            $old = (array) DB::table('alamat_pegawai')->where('id', $request->alamat_id)->first();
+            $data = [
                 'pegawai_id' => $request->pegawai_id,
                 'alamat' => $request->alamat,
                 'provinsi' => $request->provinsi,
@@ -50,7 +55,9 @@ class AlamatController extends Controller
                 'kelurahan' => $request->kelurahan,
                 'kode_pos' => $request->kode_pos,
                 'updated_at' => now(),
-            ]);
+            ];
+            DB::table('alamat_pegawai')->where('id', $request->alamat_id)->update($data);
+            ActivityLog::record($request->pegawai_id ?? ($old['pegawai_id'] ?? null), 'Alamat', 'Ubah', $old, $data);
             return response()->json(['status' => 'success']);
         }
 
@@ -69,7 +76,7 @@ class AlamatController extends Controller
             }
         }
 
-        DB::table('alamat_pegawai')->insert([
+        $data = [
             'pegawai_id' => $request->pegawai_id,
             'alamat' => $request->alamat,
             'provinsi' => $request->provinsi,
@@ -84,13 +91,16 @@ class AlamatController extends Controller
             'kelurahan' => $request->kelurahan,
             'kode_pos' => $request->kode_pos,
             'created_at' => now(),
-        ]);
+        ];
+        DB::table('alamat_pegawai')->insert($data);
+        ActivityLog::record($request->pegawai_id ?? null, 'Alamat', 'Tambah', null, $data);
         return response()->json(['status' => 'success']);
     }
 
     public function update(Request $request, $id)
     {
-        DB::table('alamat_pegawai')->where('id', $id)->update([
+        $old = (array) DB::table('alamat_pegawai')->where('id', $id)->first();
+        $data = [
             'alamat' => $request->alamat,
             'provinsi' => $request->provinsi,
             'kabupaten' => $request->kabupaten,
@@ -101,12 +111,16 @@ class AlamatController extends Controller
             'kelurahan' => $request->kelurahan,
             'kode_pos' => $request->kode_pos,
             'updated_at' => now(),
-        ]);
+        ];
+        DB::table('alamat_pegawai')->where('id', $id)->update($data);
+        ActivityLog::record($old['pegawai_id'] ?? null, 'Alamat', 'Ubah', $old, $data);
         return back()->with('success', 'Alamat diupdate');
     }
 
     public function destroy($id)
     {
+        $row = DB::table('alamat_pegawai')->where('id', $id)->first();
+                ActivityLog::record($row->pegawai_id ?? null, 'Alamat', 'Hapus', (array)$row, null);
         DB::table('alamat_pegawai')->where('id', $id)->delete();
         return response()->json(['status' => 'success', 'message' => 'Alamat berhasil dihapus']);
     }

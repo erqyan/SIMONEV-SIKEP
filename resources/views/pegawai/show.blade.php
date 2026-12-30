@@ -177,14 +177,15 @@
         <div class="module-detail-panel mb-3" id="pegawai-user-panel">
             <div class="mdp-toolbar">
                 <div class="mdp-title"><i class="bi bi-people"></i> Daftar User / Pegawai</div>
-                <div style="margin-left:auto;font-size:12px;color:#374151;">Pegawai aktif: <strong id="active-pegawai-label">-</strong></div>
+                <div style="margin-left:auto;font-size:12px;color:#fff;">Pegawai aktif: <strong id="active-pegawai-label">-</strong></div>
             </div>
             <div style="padding:12px 14px;">
                 <div style="margin-bottom:10px;">
                     <div style="font-size:12px;color:#6b7280;line-height:1.6;margin-bottom:10px;">Tambah user/pegawai dulu, lalu pilih pegawai untuk mengisi data modul (Alamat, Kartu, Pasangan, Anak, Orang Tua, Saudara, Perubahan NIP/Nama, CPNS, PNS, Pangkat, Jabatan, KGB, PPN, Pensiun/Berhenti, Pengembangan Kompetensi, Pendidikan, Tugas Belajar, Pelatihan, Sertifikasi, SKP, Penghargaan, LHKP, Cuti/Ijin).</div>
                     <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;align-items:center;">
                         <span style="font-size:11px;color:#6b7280;margin-right:auto;">Centang beberapa user untuk mode broadcast (simpan 1 data ke banyak user).</span>
-                        <button type="button" class="daftar-btn" title="Bersihkan Pilihan" onclick="clearBroadcastSelection()"><i class="bi bi-x-circle"></i> Bersihkan Pilihan</button>
+                        <button type="button" class="daftar-btn" title="Pilih Semua" onclick="selectAllPegawaiUsers()"><i class="bi bi-check2-square"></i> Pilih Semua</button>
+                        <button type="button" class="daftar-btn" title="Bersihkan Pilihan" onclick="clearBroadcastSelection()"><i class="bi bi-x-circle"></i> Batal Pilih Semua</button>
                         <button type="button" class="daftar-btn primary" title="Tambah User" onclick="resetPegawaiUserForm();showPegawaiUserForm()"><i class="bi bi-plus"></i> Tambah User</button>
                         <button type="button" class="daftar-btn" title="Refresh" onclick="loadPegawaiUserList()"><i class="bi bi-arrow-repeat"></i></button>
                     </div>
@@ -5467,6 +5468,16 @@ function clearBroadcastSelection(){
     window.ACTIVE_PEGAWAI_IDS=[]; window.ACTIVE_PEGAWAI_NAMES=[]; window.ACTIVE_PEGAWAI_ID=0; window.ACTIVE_PEGAWAI_NAMA='';
     persistActivePegawai(); loadPegawaiUserList();
 }
+function selectAllPegawaiUsers(){
+    const data = window.__PEGAWAI_USER_CACHE || [];
+    if(!data.length){ alert('Data user belum dimuat.'); return; }
+    window.ACTIVE_PEGAWAI_IDS = data.map(x=>parseInt(x.id,10)).filter(Boolean);
+    window.ACTIVE_PEGAWAI_NAMES = data.map(x=>x.nama || ('User #'+x.id));
+    window.ACTIVE_PEGAWAI_ID = window.ACTIVE_PEGAWAI_IDS[0] || 0;
+    window.ACTIVE_PEGAWAI_NAMA = window.ACTIVE_PEGAWAI_NAMES[0] || '';
+    persistActivePegawai();
+    loadPegawaiUserList();
+}
 
 function editPegawaiUser(item){
     showPegawaiUserForm();
@@ -5613,7 +5624,7 @@ function showAlamatList(silent){
         const f=document.getElementById('alamat-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/alamat-data?pegawai_id='+getActivePegawaiId())
+    fetch('/alamat-data?pegawai_ids='+getActivePegawaiIds().join(','))
     .then(r => r.json())
     .then(data => {
         let html = '';
@@ -5841,7 +5852,7 @@ function showKartuList(silent){
         const f=document.getElementById('kartu-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/kartu-data?pegawai_id='+getActivePegawaiId())
+    fetch('/kartu-data?pegawai_ids='+getActivePegawaiIds().join(','))
     .then(r => r.json())
     .then(data => {
         let html = '';
@@ -5968,7 +5979,7 @@ function showPasanganList(silent){
         const f=document.getElementById('pasangan-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/pasangan-data?pegawai_id='+getActivePegawaiId())
+    fetch('/pasangan-data?pegawai_ids='+getActivePegawaiIds().join(','))
     .then(r=>r.json())
     .then(data=>{
         let html='';
@@ -6120,7 +6131,7 @@ function showAnakList(silent){
         const f=document.getElementById('anak-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/anak-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/anak-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -6238,7 +6249,7 @@ function showOrtuList(silent){
         const f=document.getElementById('orangtua-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/ortu-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/ortu-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -6346,7 +6357,7 @@ function showSaudaraList(silent){
         const f=document.getElementById('saudara-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/saudara-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/saudara-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -6469,7 +6480,7 @@ function showPerubahanNamaList(silent){
         const f=document.getElementById('perubahan-nama-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/perubahan-nama-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/perubahan-nama-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -6561,7 +6572,7 @@ function showPenghargaanList(silent){
         const f=document.getElementById('penghargaan-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/penghargaan-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/penghargaan-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr class="${i%2===0?'da-row-gray':''}">
@@ -6662,7 +6673,7 @@ function showIhkpList(silent){
         const f=document.getElementById('ihkp-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/lhkp-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/lhkp-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr class="${i%2===0?'da-row-gray':''}">
@@ -6747,7 +6758,7 @@ function showCutiIjinList(silent){
         const f=document.getElementById('cuti-ijin-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/cuti-ijin-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/cuti-ijin-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             const periode = (item.tanggal_mulai||'-') + ' - ' + (item.tanggal_selesai||'-');
@@ -6869,7 +6880,7 @@ function showPengembanganList(silent){
         const f=document.getElementById('pengembangan-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/pengembangan-kompetensi-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/pengembangan-kompetensi-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             const statusBadge = (item.status==='Selesai')
@@ -7205,7 +7216,7 @@ function showCpnsList(silent){
         const f=document.getElementById('cpns-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/cpns-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/cpns-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -7300,7 +7311,7 @@ function showPnsList(silent){
         const f=document.getElementById('pns-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/pns-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/pns-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -7402,7 +7413,7 @@ function showJabatanList(silent){
         const f=document.getElementById('jabatan-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/jabatan-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/jabatan-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             const tipe=item.tipe||'jabatan';
@@ -7514,7 +7525,7 @@ function showKgbList(silent){
         const f=document.getElementById('kgb-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/kgb-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/kgb-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             const masa = ((item.masa_kerja_tahun||0)+' Th ' + (item.masa_kerja_bulan||0)+' Bl');
@@ -7598,7 +7609,7 @@ function showPpnList(silent){
         const f=document.getElementById('ppn-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/ppn-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/ppn-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -7674,7 +7685,7 @@ function showPensiunList(silent){
         const f=document.getElementById('pensiun-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/pensiun-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/pensiun-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -7789,7 +7800,7 @@ function showPendidikanList(silent){
         const f=document.getElementById('pendidikan-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/pendidikan-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/pendidikan-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr class="${i%2===0?'da-row-gray':''}">
@@ -7882,7 +7893,7 @@ function showTugasBelajarList(silent){
         const f=document.getElementById('tugasbelajar-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/tugas-belajar-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/tugas-belajar-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             const statusBadge = item.status ? `<span class="badge-mdp done">${item.status}</span>` : '-';
@@ -7971,7 +7982,7 @@ function showPelatihanList(silent){
         const f=document.getElementById('pelatihan-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/pelatihan-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/pelatihan-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr class="${i%2===0?'da-row-gray':''}">
@@ -8068,7 +8079,7 @@ function showSertifikasiList(silent){
         const f=document.getElementById('sertifikasi-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/sertifikasi-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/sertifikasi-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr class="${i%2===0?'da-row-gray':''}">
@@ -8171,7 +8182,7 @@ function showSkpList(silent){
         const f=document.getElementById('skp-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/skp-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/skp-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             const pred = (item.nilai_kinerja||item.predikat) ? `<span class="text-success fw-bold">${item.nilai_kinerja||'-'} / ${item.predikat||'-'}</span>` : '-';
@@ -8266,7 +8277,7 @@ function showPangkatList(silent){
         const f=document.getElementById('pangkat-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/pangkat-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/pangkat-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         data.forEach((item,i)=>{
             html += `<tr>
@@ -8380,7 +8391,7 @@ function showPerubahanNipList(silent){
         const f=document.getElementById('nip-form'); if(f) f.classList.add('d-none');
         return;
     }
-    fetch('/nip-data?pegawai_id='+getActivePegawaiId()).then(r=>r.json()).then(data=>{
+    fetch('/nip-data?pegawai_ids='+getActivePegawaiIds().join(',')).then(r=>r.json()).then(data=>{
         let html='';
         if(!data.length){ html='<tr><td colspan="9">Tidak ada data yang ditemukan.</td></tr>'; }
         data.forEach((item,i)=>{

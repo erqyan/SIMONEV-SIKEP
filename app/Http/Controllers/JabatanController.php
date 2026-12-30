@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use App\Support\ActivityLog;
 
 class JabatanController extends Controller
 {
@@ -25,11 +26,13 @@ class JabatanController extends Controller
 
     public function indexData(Request $request)
     {
-        if (!$request->filled('pegawai_id')) return response()->json([]);
-        $pid = $request->pegawai_id;
-        $jabatan = DB::table('jabatan_pegawai')->where('pegawai_id', $pid)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'jabatan']));
-        $plh = DB::table('jabatan_plh_pegawai')->where('pegawai_id', $pid)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'plh']));
-        $nonma = DB::table('jabatan_nonma_pegawai')->where('pegawai_id', $pid)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'nonma']));
+        $ids = $request->input('pegawai_ids', $request->input('pegawai_id'));
+        if (is_string($ids)) $ids = array_filter(explode(',', $ids));
+        if (is_array($ids)) $ids = array_values(array_filter($ids, fn($v)=>$v!==null && $v!==''));
+        if (empty($ids)) return response()->json([]);
+        $jabatan = DB::table('jabatan_pegawai')->whereIn('pegawai_id', $ids)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'jabatan']));
+        $plh = DB::table('jabatan_plh_pegawai')->whereIn('pegawai_id', $ids)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'plh']));
+        $nonma = DB::table('jabatan_nonma_pegawai')->whereIn('pegawai_id', $ids)->orderBy('id')->get()->map(fn($r)=>array_merge((array)$r,['tipe'=>'nonma']));
         return response()->json($jabatan->concat($plh)->concat($nonma)->values());
     }
 
@@ -37,9 +40,9 @@ class JabatanController extends Controller
     {
         $tipe = $request->input('tipe', 'jabatan');
         $map = [
-            'jabatan' => ['table'=>'jabatan_pegawai','fields'=>$this->jabatanFields,'idKey'=>'jabatan_id','files'=>[]],
-            'plh' => ['table'=>'jabatan_plh_pegawai','fields'=>$this->plhFields,'idKey'=>'jabatan_id','files'=>['sk_lainnya_file']],
-            'nonma' => ['table'=>'jabatan_nonma_pegawai','fields'=>$this->nonmaFields,'idKey'=>'jabatan_id','files'=>['sk_pelepasan_file','sk_lainnya_file']],
+            'jabatan' => ['table'=>'jabatan_pegawai','fields'=>$this->jabatanFields,'idKey'=>'jabatan_id','files'=>[],'label'=>'Jabatan'],
+            'plh' => ['table'=>'jabatan_plh_pegawai','fields'=>$this->plhFields,'idKey'=>'jabatan_id','files'=>['sk_lainnya_file'],'label'=>'Jabatan PLH/PLT'],
+            'nonma' => ['table'=>'jabatan_nonma_pegawai','fields'=>$this->nonmaFields,'idKey'=>'jabatan_id','files'=>['sk_pelepasan_file','sk_lainnya_file'],'label'=>'Jabatan Non MA'],
         ];
         $cfg = $map[$tipe] ?? $map['jabatan'];
         $data = ['pegawai_id' => $request->pegawai_id];
@@ -49,12 +52,15 @@ class JabatanController extends Controller
         }
         $id = $request->input($cfg['idKey']);
         if ($id) {
+            $old = (array) DB::table($cfg['table'])->where('id', $id)->first();
             $data['updated_at'] = now();
             DB::table($cfg['table'])->where('id', $id)->update($data);
+            ActivityLog::record($request->pegawai_id ?? ($old['pegawai_id'] ?? null), $cfg['label'], 'Ubah', $old, $data);
             return response()->json(['status' => 'success']);
         }
         $data['created_at'] = now();
         DB::table($cfg['table'])->insert($data);
+        ActivityLog::record($request->pegawai_id ?? null, $cfg['label'], 'Tambah', null, $data);
         return response()->json(['status' => 'success']);
     }
 
@@ -62,15 +68,16 @@ class JabatanController extends Controller
     {
         $tipe = $request->query('tipe', 'jabatan');
         $map = [
-            'jabatan' => ['table'=>'jabatan_pegawai','files'=>[]],
-            'plh' => ['table'=>'jabatan_plh_pegawai','files'=>['sk_lainnya_file']],
-            'nonma' => ['table'=>'jabatan_nonma_pegawai','files'=>['sk_pelepasan_file','sk_lainnya_file']],
+            'jabatan' => ['table'=>'jabatan_pegawai','files'=>[],'label'=>'Jabatan'],
+            'plh' => ['table'=>'jabatan_plh_pegawai','files'=>['sk_lainnya_file'],'label'=>'Jabatan PLH/PLT'],
+            'nonma' => ['table'=>'jabatan_nonma_pegawai','files'=>['sk_pelepasan_file','sk_lainnya_file'],'label'=>'Jabatan Non MA'],
         ];
         $cfg = $map[$tipe] ?? $map['jabatan'];
         $row = DB::table($cfg['table'])->where('id', $id)->first();
         if ($row) {
             foreach ($cfg['files'] as $f) { if (!empty($row->$f)) Storage::disk('public')->delete($row->$f); }
         }
+        ActivityLog::record($row->pegawai_id ?? null, $cfg['label'], 'Hapus', (array)$row, null);
         DB::table($cfg['table'])->where('id', $id)->delete();
         return response()->json(['status' => 'success', 'message' => 'Data jabatan berhasil dihapus']);
     }

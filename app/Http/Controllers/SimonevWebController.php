@@ -90,9 +90,110 @@ class SimonevWebController extends Controller
         return view('temuan.show', ['id' => $id]);
     }
 
-    public function pembaruan(): View
+    private function pembaruanQuery(Request $request)
     {
-        return view('pembaruan.index');
+        $q = \DB::table('riwayat_pembaruan')->orderByDesc('id');
+        if ($request->filled('modul')) $q->where('modul', $request->modul);
+        if ($request->filled('aksi')) $q->where('aksi', $request->aksi);
+        if ($request->filled('pegawai_id')) $q->where('pegawai_id', $request->pegawai_id);
+        if ($request->filled('q')) {
+            $s = $request->q;
+            $q->where(function($w) use ($s){
+                $w->where('pegawai_nama','like',"%$s%")
+                  ->orWhere('modul','like',"%$s%")
+                  ->orWhere('nilai_baru','like',"%$s%")
+                  ->orWhere('nilai_lama','like',"%$s%")
+                  ->orWhere('petugas','like',"%$s%");
+            });
+        }
+        return $q;
+    }
+
+    private function diffRingkas($oldVal, $newVal, $aksi): array
+    {
+        $decode = function($v){
+            if(!$v) return [];
+            $d = json_decode($v, true);
+            return is_array($d) ? $d : ['nilai'=>(string)$v];
+        };
+        $oldArr = $decode($oldVal); $newArr = $decode($newVal);
+        $ignore = ['id','pegawai_id','created_at','updated_at','deleted_at'];
+        $norm = function($v){
+            if(is_array($v)) return json_encode($v, JSON_UNESCAPED_UNICODE);
+            if(is_bool($v)) return $v ? '1':'0';
+            if($v===null) return '';
+            $s = trim((string)$v);
+            if(preg_match('/^\d{4}-\d{2}-\d{2}/',$s)){ $ts=strtotime($s); if($ts!==false) $s=date('Y-m-d H:i:s',$ts); }
+            return $s;
+        };
+        $keys = array_keys($newArr); if(empty($keys)) $keys = array_keys($oldArr);
+        $lama=[]; $baru=[];
+        foreach($keys as $k){
+            if(in_array($k,$ignore,true)) continue;
+            $ov=$norm($oldArr[$k]??null); $nv=$norm($newArr[$k]??null);
+            $label = ucwords(str_replace('_',' ',$k));
+            if($aksi==='Tambah'){ if($nv!=='') $baru[]=$label.': '.$nv; }
+            elseif($aksi==='Hapus'){ if($ov!=='') $lama[]=$label.': '.$ov; }
+            else { if($ov!==$nv){ $lama[]=$label.': '.($ov!==''?$ov:'(kosong)'); $baru[]=$label.': '.($nv!==''?$nv:'(kosong)'); } }
+        }
+        return [implode('; ', $lama) ?: '-', implode('; ', $baru) ?: '-'];
+    }
+
+    public function pembaruan(Request $request): View
+    {
+        $q = $this->pembaruanQuery($request);
+        $rows = (clone $q)->limit(500)->get();
+        $base = \DB::table('riwayat_pembaruan');
+        $total = (clone $base)->count();
+        $totalTambah = (clone $base)->where('aksi','Tambah')->count();
+        $totalUbah = (clone $base)->where('aksi','Ubah')->count();
+        $totalHapus = (clone $base)->where('aksi','Hapus')->count();
+        $totalPegawai = (clone $base)->whereNotNull('pegawai_id')->distinct()->count('pegawai_id');
+        $modulList = \DB::table('riwayat_pembaruan')->whereNotNull('modul')->distinct()->orderBy('modul')->pluck('modul');
+        $perModul = collect(); $perBulan = collect();
+        return view('pembaruan.index', compact('rows','total','totalTambah','totalUbah','totalHapus','totalPegawai','modulList','perModul','perBulan'));
+    }
+
+    public function exportPembaruan(Request $request)
+    {
+        $rows = $this->pembaruanQuery($request)->get();
+        $filename = 'riwayat-pembaruan-'.now()->format('Ymd-His').'.csv';
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+        ];
+        return response()->stream(function() use ($rows){
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['No','Waktu','Pegawai','ID Pegawai','Modul','Aksi','Nilai Lama (atribut diubah)','Nilai Baru (atribut diubah)','Petugas']);
+            foreach($rows as $i => $r){
+                [$lama,$baru] = $this->diffRingkas($r->nilai_lama, $r->nilai_baru, $r->aksi ?? '');
+                fputcsv($out, [
+                    $i+1,
+                    $r->created_at ? \Carbon\Carbon::parse($r->created_at)->format('d/m/Y H:i:s') : '',
+                    $r->pegawai_nama,
+                    $r->pegawai_id,
+                    $r->modul,
+                    $r->aksi,
+                    $lama,
+                    $baru,
+                    $r->petugas,
+                ]);
+            }
+            fclose($out);
+        }, 200, $headers);
+    }
+
+    public function cetakPembaruan(Request $request): View
+    {
+        $rows = $this->pembaruanQuery($request)->get();
+        $rows = $rows->map(function($r){
+            [$lama,$baru] = $this->diffRingkas($r->nilai_lama, $r->nilai_baru, $r->aksi ?? '');
+            $r->ringkas_lama = $lama;
+            $r->ringkas_baru = $baru;
+            return $r;
+        });
+        return view('pembaruan.cetak', compact('rows'));
     }
 
     public function verifikasi(): View|RedirectResponse

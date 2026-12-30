@@ -5,14 +5,18 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use App\Support\ActivityLog;
 
 class OrangTuaController extends Controller
 {
     public function indexData(Request $request)
     {
         $q = DB::table('orangtua_pegawai');
-        if ($request->filled('pegawai_id')) $q->where('pegawai_id', $request->pegawai_id);
-        else return response()->json([]);
+        $ids = $request->input('pegawai_ids', $request->input('pegawai_id'));
+        if (is_string($ids)) $ids = array_filter(explode(',', $ids));
+        if (is_array($ids)) $ids = array_values(array_filter($ids, fn($v)=>$v!==null && $v!==''));
+        if (empty($ids)) return response()->json([]);
+        $q->whereIn('pegawai_id', $ids);
         return response()->json($q->orderBy('id')->get());
     }
 
@@ -36,12 +40,15 @@ class OrangTuaController extends Controller
             $data['foto'] = $request->file('foto')->store('orangtua', 'public');
         }
         if ($request->ortu_id) {
+            $old = (array) DB::table('orangtua_pegawai')->where('id', $request->ortu_id)->first();
             $data['updated_at'] = now();
             DB::table('orangtua_pegawai')->where('id', $request->ortu_id)->update($data);
+            ActivityLog::record($request->pegawai_id ?? ($old['pegawai_id'] ?? null), 'Orang Tua', 'Ubah', $old, $data);
             return response()->json(['status' => 'success']);
         }
         $data['created_at'] = now();
         DB::table('orangtua_pegawai')->insert($data);
+        ActivityLog::record($request->pegawai_id ?? null, 'Orang Tua', 'Tambah', null, $data);
         return response()->json(['status' => 'success']);
     }
 
@@ -49,6 +56,7 @@ class OrangTuaController extends Controller
     {
         $row = DB::table('orangtua_pegawai')->where('id', $id)->first();
         if ($row && $row->foto) Storage::disk('public')->delete($row->foto);
+                ActivityLog::record($row->pegawai_id ?? null, 'Orang Tua', 'Hapus', (array)$row, null);
         DB::table('orangtua_pegawai')->where('id', $id)->delete();
         return response()->json(['status' => 'success', 'message' => 'Data orang tua berhasil dihapus']);
     }
